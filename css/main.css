@@ -1,14 +1,4 @@
 @import url('vars.css');
 @import url('body.css');
 @import url('general.css');
-@import url('section_main.css');
-@import url('section_events.css');
-@import url('section_charts.css');
-@import url('section_edit.css');
-@import url('section_data.css');
-@import url('section_extras.css');
-@import url('section_extras_main.css');
-@import url('section_extras_storage.css');
-@import url('section_extras_raw_data.css');
-@import url('section_extras_settings.css');
-@import url('section_extras_developer.css');
+@import url('section/main.css');
