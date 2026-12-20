@@ -228,8 +228,6 @@ export class EventManager {
     return deepClone(this.#events[index]);
   }
   
-  // TODO: deepClone
-  
   async getAllEvents() {
     await this.#loadIfNotAlready();
     return deepClone(this.#events);
@@ -339,7 +337,7 @@ export class EventManager {
   }
   
   async getLatestVisibleEvent() {
-    let index = await this.getLatestVisibleEventIndex();
+    const index = await this.getLatestVisibleEventIndex();
     
     if (index >= 0) {
       return await this.getEventByIndex(index);
@@ -353,7 +351,7 @@ export class EventManager {
     if (estimate == null) estimate = false;
     if (visible == null) visible = true;
     
-    let eventTimeString = dateToFullString(eventTime);
+    const eventTimeString = dateToFullString(eventTime);
     
     await this.appendEvent([eventTimeString, eventName, visible, estimate]);
   }
@@ -377,9 +375,9 @@ export class EventManager {
   async getRemovedEventIndices(start, end) {
     [ start, end ] = normalizeSlice(start, end, await this.getNumEvents());
     
-    let events = await this.getEventsSlice(start, end);
+    const events = await this.getEventsSlice(start, end);
     
-    let removedEventIndices = events.map((x, i) => !x[2] ? i : null).filter(x => x != null);
+    const removedEventIndices = events.map((x, i) => !x[2] ? i : null).filter(x => x != null);
     
     return removedEventIndices;
   }
@@ -387,17 +385,17 @@ export class EventManager {
   async getBacktemporalEventIndices(start, end) {
     [ start, end ] = normalizeSlice(start, end, await this.getNumEvents());
     
-    let events = await this.getEventsSlice(start, end);
+    const events = await this.getEventsSlice(start, end);
     
     let lastEventTime = null, lastRemovedEventTime = null;
     
-    let backtemporalEventIndices = [];
+    const backtemporalEventIndices = [];
     
     for (let i = events.length - 1; i >= 0; i--) {
-      let event = events[i];
+      const event = events[i];
       
-      let eventTime = dateStringToDate(event[0]).getTime();
-      let eventVisible = event[2];
+      const eventTime = dateStringToDate(event[0]).getTime();
+      const eventVisible = event[2];
       
       if (eventVisible) {
         // normal event
@@ -443,3 +441,5 @@ export class EventManager {
     return this.#jsEventTarget.dispatchEvent(evt);
   }
 }
+
+// TODO: deepClone, normalizeSlice, dateStringToDate
