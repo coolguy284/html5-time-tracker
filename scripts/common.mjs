@@ -3,7 +3,7 @@ function dateToFullString(dateObj) {
 }
 
 // tz offset is in minutes. UTC-XX:XX is negative. this is the opposite of Date.getTimezoneOffset()
-function dateToFullStringWithOffset(dateObj, offset) {
+export function dateToFullStringWithOffset(dateObj, offset) {
   dateObj = new Date(dateObj.getTime() + offset * 60000);
   
   return `${dateObj.getUTCFullYear()}-${(dateObj.getUTCMonth() + 1 + '').padStart(2, '0')}-${(dateObj.getUTCDate() + '').padStart(2, '0')} ${((dateObj.getUTCHours() % 12 + 11) % 12 + 1 + '').padStart(2, '0')}:${(dateObj.getUTCMinutes() + '').padStart(2, '0')}:${(dateObj.getUTCSeconds() + '').padStart(2, '0')}.${(dateObj.getUTCMilliseconds() + '').padStart(3, '0')} ${dateObj.getUTCHours() >= 12 ? 'PM' : 'AM'} UTC${offset > 0 ? '+' : '-'}${(Math.floor(Math.abs(offset) / 60) + '').padStart(2, '0')}:${(Math.abs(offset) % 60 + '').padStart(2, '0')}`;
@@ -13,16 +13,18 @@ function dateToDateString(dateObj) {
   return `${dateObj.getFullYear()}-${(dateObj.getMonth() + 1 + '').padStart(2, '0')}-${(dateObj.getDate() + '').padStart(2, '0')}`;
 }
 
-function dateStringToDate(dateStr) {
-  let dateStrSplit = dateStr.split(' ');
-  let dateStrTimeSplit = dateStrSplit[1].split(':');
-  let hoursUnclocked = dateStrTimeSplit[0] == '12' ? 0 : dateStrTimeSplit[0];
+export function dateStringToDate(dateStr) {
+  const dateStrSplit = dateStr.split(' ');
+  const dateStrTimeSplit = dateStrSplit[1].split(':');
+  const hoursUnclocked = dateStrTimeSplit[0] == '12' ? 0 : dateStrTimeSplit[0];
+  
   return new Date(new Date(`${dateStrSplit[0]}T${((dateStrSplit[2] == 'PM' ? parseInt(hoursUnclocked) + 12 : hoursUnclocked) + '').padStart(2, '0')}:${dateStrTimeSplit[1]}:${dateStrTimeSplit[2]}Z`).getTime() + (dateStrSplit[3][3] == '-' ? -1 : 1) * (parseInt(dateStrSplit[3].slice(4, 6)) * 60 + parseInt(dateStrSplit[3].slice(7, 9))) * -60_000);
 }
 
 // returns tz offset in minutes. UTC-XX:XX is negative. this is the opposite of Date.getTimezoneOffset()
-function dateStringToTZOffset(dateStr) {
-  let dateStrSplit = dateStr.split(' ');
+export function dateStringToTZOffset(dateStr) {
+  const dateStrSplit = dateStr.split(' ');
+  
   return (dateStrSplit[3][3] == '-' ? -1 : 1) * (parseInt(dateStrSplit[3].slice(4, 6)) * 60 + parseInt(dateStrSplit[3].slice(7, 9)));
 }
 
@@ -65,7 +67,7 @@ function getEvents(eventName) {
 }
 
 function getEventGroups(eventName) {
-  let eventToGroupMapping = eventMappings[event_mappings_select.value].eventToGroup;
+  const eventToGroupMapping = eventMappings[event_mappings_select.value].eventToGroup;
   
   return getEvents(eventName).map(eventNameEntry => {
     if (eventNameEntry in eventToGroupMapping) {
@@ -77,7 +79,7 @@ function getEventGroups(eventName) {
 }
 
 function getEventGroup(eventNameSingle) {
-  let eventToGroupMapping = eventMappings[event_mappings_select.value].eventToGroup;
+  const eventToGroupMapping = eventMappings[event_mappings_select.value].eventToGroup;
   
   if (eventNameSingle in eventToGroupMapping) {
     return eventToGroupMapping[eventNameSingle];
@@ -100,7 +102,7 @@ function getEventGroupColors(groupNames) {
 }
 
 function getEventGroupColor(groupName) {
-  let groupToColorMapping = eventMappings[event_mappings_select.value].groupToColor;
+  const groupToColorMapping = eventMappings[event_mappings_select.value].groupToColor;
   
   if (groupName in groupToColorMapping) {
     return groupToColorMapping[groupName];
@@ -110,7 +112,7 @@ function getEventGroupColor(groupName) {
 }
 
 function getEventColors(eventName) {
-  let eventColors = getEventGroupColors(getEventGroups(eventName));
+  const eventColors = getEventGroupColors(getEventGroups(eventName));
   
   if (eventColors.length == 0) {
     return eventColors;
@@ -162,3 +164,12 @@ function normalizeSlice(start, end, length) {
   
   return [start, end];
 }
+
+// todo:
+// toggleEventsSet
+// eventMappings
+// eventPriorities
+// MULTI_EVENT_SPLIT
+// EVENT_MAPPINGS_DEFAULT_EVENT_GROUP
+// EVENT_MAPPINGS_DEFAULT_EVENT_GROUP_COLOR
+// EVENT_NOTHING

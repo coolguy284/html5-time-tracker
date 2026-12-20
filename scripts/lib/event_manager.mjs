@@ -1,3 +1,5 @@
+import { VersionTransmuter } from './version_transmuter.mjs';
+
 export class EventManager {
   // instance fields
   
@@ -29,7 +31,7 @@ export class EventManager {
   // static methods
   
   static getLatestVer() {
-    let latestVer = VersionTransmuter.getLatestVer();
+    const latestVer = VersionTransmuter.getLatestVer();
     
     return {
       major: latestVer.major,
@@ -62,7 +64,7 @@ export class EventManager {
   
   // fill events with default option
   #fillWithDefault() {
-    let defaultContents = VersionTransmuter.getDefaultContents();
+    const defaultContents = VersionTransmuter.getDefaultContents();
     
     this.#eventButtons = defaultContents.data.eventButtons;
     this.#eventPriorities = defaultContents.data.eventPriorities;
@@ -81,14 +83,14 @@ export class EventManager {
       return false;
     }
     
-    let versionLoader = new VersionTransmuter();
+    const versionLoader = new VersionTransmuter();
     
-    let mediumText = await this.#storageManager.getDataAsUtf16();
+    const mediumText = await this.#storageManager.getDataAsUtf16();
     
-    let successfulRead = versionLoader.setData(mediumText);
+    const successfulRead = versionLoader.setData(mediumText);
     
     if (successfulRead) {
-      let storageVersion = versionLoader.getVersion();
+      const storageVersion = versionLoader.getVersion();
       
       versionLoader.transmuteVersion({
         major: 3,
@@ -96,7 +98,7 @@ export class EventManager {
         format: 'memory',
       });
       
-      let data = versionLoader.getData();
+      const data = versionLoader.getData();
       
       this.#eventButtons = data.eventButtons;
       this.#eventPriorities = data.eventPriorities;
@@ -133,7 +135,7 @@ export class EventManager {
       throw new Error('medium not set');
     }
     
-    let data = {
+    const data = {
       majorVer: 3,
       minorVer: 0,
       eventButtons: this.#eventButtons,
@@ -143,7 +145,7 @@ export class EventManager {
       compressed: this.#compressed,
     };
     
-    let versionSaver = new VersionTransmuter();
+    const versionSaver = new VersionTransmuter();
     
     if (!versionSaver.setData(data)) {
       throw new Error('cannot save as persistent data invalid');
@@ -155,7 +157,7 @@ export class EventManager {
       format: this.#mediumFormat,
     });
     
-    let localStorageString = versionSaver.getData();
+    const localStorageString = versionSaver.getData();
     
     await this.#storageManager.setDataAsUtf16(localStorageString);
     
@@ -225,6 +227,8 @@ export class EventManager {
     await this.#loadIfNotAlready();
     return deepClone(this.#events[index]);
   }
+  
+  // TODO: deepClone
   
   async getAllEvents() {
     await this.#loadIfNotAlready();

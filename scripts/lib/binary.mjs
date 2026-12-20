@@ -11,26 +11,26 @@ function binaryStringToUint8Array(inputString) {
 // string has 0 or 1 added to beginning, depending on if the input array has an even (0) or odd (1) number of bytes
 function uint8ArrayToPackedUtf16BE(inputArray) {
   // array for string output
-  let charArray = [];
+  const charArray = [];
   
   // string prefix of 0 or 1 based on if input array's length is even (0) or odd (1)
-  let outputStringPrefix = inputArray.length % 2 ? '1' : '0';
+  const outputStringPrefix = inputArray.length % 2 ? '1' : '0';
   
   charArray.push(outputStringPrefix);
   
   // array length rounded down to an even number, for the main bulk of the generated unicode characters
-  let evenArrayLength = Math.floor(inputArray.length / 2) * 2;
+  const evenArrayLength = Math.floor(inputArray.length / 2) * 2;
   
   // generate output string characters
   for (let i = 0; i < evenArrayLength; i += 2) {
-    let charCode = inputArray[i] * 256 + inputArray[i + 1];
+    const charCode = inputArray[i] * 256 + inputArray[i + 1];
     
     charArray.push(String.fromCharCode(charCode));
   }
   
   // add the one extra byte if input array has an odd length
   if (inputArray.length % 2 == 1) {
-    let charCode = inputArray[inputArray.length - 1] * 256;
+    const charCode = inputArray[inputArray.length - 1] * 256;
     
     charArray.push(String.fromCharCode(charCode));
   }
@@ -40,11 +40,11 @@ function uint8ArrayToPackedUtf16BE(inputArray) {
 
 // converts a utf16be string to a uint8array
 // see above for format specifications
-function packedUtf16BEToUint8Array(inputString) {
+export function packedUtf16BEToUint8Array(inputString) {
   // calculate length of uint8array
   let outputArrayLength;
   
-  let outputArrayHasOddLength = inputString[0] == '1';
+  const outputArrayHasOddLength = inputString[0] == '1';
   
   if (outputArrayHasOddLength) {
     outputArrayLength = (inputString.length - 1) * 2 - 1;
@@ -53,7 +53,7 @@ function packedUtf16BEToUint8Array(inputString) {
   }
   
   // create output array
-  let outputArray = new Uint8Array(outputArrayLength);
+  const outputArray = new Uint8Array(outputArrayLength);
   
   // fill output array
   let evenStringLength;
@@ -65,14 +65,14 @@ function packedUtf16BEToUint8Array(inputString) {
   }
   
   for (let i = 0; i < evenStringLength; i++) {
-    let charCode = inputString.charCodeAt(i + 1);
+    const charCode = inputString.charCodeAt(i + 1);
     
     outputArray[i * 2] = Math.floor(charCode / 256);
     outputArray[i * 2 + 1] = charCode % 256;
   }
   
   if (outputArrayHasOddLength) {
-    let charCode = inputString.charCodeAt(inputString.length - 1);
+    const charCode = inputString.charCodeAt(inputString.length - 1);
     
     outputArray[outputArrayLength - 1] = Math.floor(charCode / 256);
   }
@@ -84,11 +84,11 @@ function packedUtf16BEToUint8Array(inputString) {
 // each char code corresponds to 2 bytes, big endian
 function uint8ArrayToUtf16BE(inputArray) {
   // array for string output
-  let charArray = [];
+  const charArray = [];
   
   // generate output string characters
   for (let i = 0; i < inputArray.length; i += 2) {
-    let charCode = inputArray[i] * 256 + inputArray[i + 1];
+    const charCode = inputArray[i] * 256 + inputArray[i + 1];
     
     charArray.push(String.fromCharCode(charCode));
   }
@@ -100,14 +100,14 @@ function uint8ArrayToUtf16BE(inputArray) {
 // see above for format specifications
 function utf16BEToUint8Array(inputString) {
   // calculate length of uint8array
-  let outputArrayLength = inputString.length * 2;
+  const outputArrayLength = inputString.length * 2;
   
   // create output array
-  let outputArray = new Uint8Array(outputArrayLength);
+  const outputArray = new Uint8Array(outputArrayLength);
   
   // fill output array
   for (let i = 0; i < inputString.length; i++) {
-    let charCode = inputString.charCodeAt(i);
+    const charCode = inputString.charCodeAt(i);
     
     outputArray[i * 2] = Math.floor(charCode / 256);
     outputArray[i * 2 + 1] = charCode % 256;
@@ -131,22 +131,22 @@ function codePointToSurrogatePair(codePoint) {
     throw new Error('code point not in surrogate pair range');
   }
   
-  codePoint -= 0x10000;
+  const adjustedCodePoint = codePoint - 0x10000;
   
-  return [0xd800 + Math.floor(codePoint / 1024), 0xdc00 + codePoint % 1024];
+  return [0xd800 + Math.floor(adjustedCodePoint / 1024), 0xdc00 + adjustedCodePoint % 1024];
 }
 
 function utf16BEStringToCodePointArray(utf16String) {
   // surrogates: d800-dbff dc00-dfff (1024 is the range of each)
   
-  let codePointArray = [];
+  const codePointArray = [];
   
   let lastCharCode;
   
   let lastCharIsHighSurrogate = false;
   
   for (let i = 0; i < utf16String.length; i++) {
-    let charCode = utf16String.charCodeAt(i);
+    const charCode = utf16String.charCodeAt(i);
     
     if (charCode >= 0xd800 && charCode <= 0xdbff) {
       // high surrogate
@@ -183,10 +183,10 @@ function utf16BEStringToCodePointArray(utf16String) {
   return codePointArray;
 }
 
-function codePointArrayToUtf16BEString(codePointArray) {
-  let utf16StringArray = [];
+export function codePointArrayToUtf16BEString(codePointArray) {
+  const utf16StringArray = [];
   
-  for (let codePoint of codePointArray) {
+  for (const codePoint of codePointArray) {
     if (codePoint > 1048576) {
       // codepoint is too big for utf16be
       throw new Error('Codepoint is too big for utf16be');
@@ -206,38 +206,38 @@ function codePointArrayToUtf16BEString(codePointArray) {
 }
 
 function codePointArrayToUtf8Bytes(codePointArray) {
-  let utf8Bytes = [];
+  const utf8Bytes = [];
   
-  for (let codePoint of codePointArray) {
+  for (const codePoint of codePointArray) {
     if (codePoint >= 2 ** 42) {
       // codepoint too high
       throw new Error('Codepoint is too big for utf-8');
     } else if (codePoint >= 2 ** 36) {
       // 8 byte codepoint (not really valid utf-8)
-      codePoint = BigInt(codePoint);
+      const bigIntCodePoint = BigInt(codePoint);
       
       utf8Bytes.push(...[
         0b11111111n,
-        0b10000000n | codePoint >> 36n & 0b00111111n,
-        0b10000000n | codePoint >> 30n & 0b00111111n,
-        0b10000000n | codePoint >> 24n & 0b00111111n,
-        0b10000000n | codePoint >> 18n & 0b00111111n,
-        0b10000000n | codePoint >> 12n & 0b00111111n,
-        0b10000000n | codePoint >> 6n & 0b00111111n,
-        0b10000000n | codePoint & 0b00111111n
+        0b10000000n | bigIntCodePoint >> 36n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 30n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 24n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 18n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 12n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 6n & 0b00111111n,
+        0b10000000n | bigIntCodePoint & 0b00111111n
       ].map(x => Number(x)));
     } else if (codePoint >= 2 ** (30 + 1)) {
       // 7 byte codepoint (not really valid utf-8)
-      codePoint = BigInt(codePoint);
+      const bigIntCodePoint = BigInt(codePoint);
       
       utf8Bytes.push(...[
         0b11111110n,
-        0b10000000n | codePoint >> 30n & 0b00111111n,
-        0b10000000n | codePoint >> 24n & 0b00111111n,
-        0b10000000n | codePoint >> 18n & 0b00111111n,
-        0b10000000n | codePoint >> 12n & 0b00111111n,
-        0b10000000n | codePoint >> 6n & 0b00111111n,
-        0b10000000n | codePoint & 0b00111111n
+        0b10000000n | bigIntCodePoint >> 30n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 24n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 18n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 12n & 0b00111111n,
+        0b10000000n | bigIntCodePoint >> 6n & 0b00111111n,
+        0b10000000n | bigIntCodePoint & 0b00111111n
       ].map(x => Number(x)));
     } else if (codePoint >= 2 ** (24 + 2)) {
       // 6 byte codepoint
@@ -291,15 +291,15 @@ function codePointArrayToUtf8Bytes(codePointArray) {
   return new Uint8Array(utf8Bytes);
 }
 
-function utf8BytesToCodePointArray(utf8Bytes) {
-  let codePointArray = [];
+export function utf8BytesToCodePointArray(utf8Bytes) {
+  const codePointArray = [];
   
-  let partialCodePointUnits = [];
+  const partialCodePointUnits = [];
   let inMultiByteSequence = false;
   let multiByteSequenceSize;
   let multiByteSequenceIndex;
   
-  for (let byte of utf8Bytes) {
+  for (const byte of utf8Bytes) {
     if ((byte & 0b10000000) == 0) {
       // 1 byte codepoint
       codePointArray.push(byte);
