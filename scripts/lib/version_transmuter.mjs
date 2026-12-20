@@ -1,4 +1,11 @@
-class VersionTransmuter {
+import {
+  EVENT_INITIAL_TIMESTAMP,
+  EVENT_MAPPINGS_DEFAULT_EVENT_GROUP,
+  EVENT_NOTHING,
+  PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT,
+} from '../constants.mjs';
+
+export class VersionTransmuter {
   #data = null;
   
   /*
@@ -128,7 +135,7 @@ class VersionTransmuter {
   
   static #getVersionIndex(major, minor) {
     for (let i = 0; i < VersionTransmuter.#versionIndices.length; i++) {
-      let validVersion = VersionTransmuter.#versionIndices[i];
+      const validVersion = VersionTransmuter.#versionIndices[i];
       
       if (validVersion.major == major && validVersion.minor == minor) {
         return i;
@@ -173,19 +180,19 @@ class VersionTransmuter {
       if (this.#data[0] == '0' || this.#data[0] == '1') {
         // binary data
         
-        let firstChar = String.fromCharCode(Math.floor(this.#data.charCodeAt(1) / 256));
+        const firstChar = String.fromCharCode(Math.floor(this.#data.charCodeAt(1) / 256));
         
         if (firstChar == '{' || firstChar == '[') {
           // binary data represents json most likely
           
-          let bytes = packedUtf16BEToUint8Array(this.#data);
-          let codePoints = utf8BytesToCodePointArray(bytes);
-          let string = codePointArrayToUtf16BEString(codePoints);
+          const bytes = packedUtf16BEToUint8Array(this.#data);
+          const codePoints = utf8BytesToCodePointArray(bytes);
+          const string = codePointArrayToUtf16BEString(codePoints);
           
           try {
-            let parsed = JSON.parse(string);
+            const parsed = JSON.parse(string);
             
-            let format = VersionTransmuter.#detectMemoryObjFormat(parsed);
+            const format = VersionTransmuter.#detectMemoryObjFormat(parsed);
             
             if (format == false) {
               return false;
@@ -209,9 +216,9 @@ class VersionTransmuter {
         
         // try json
         try {
-          let parsed = JSON.parse(this.#data);
+          const parsed = JSON.parse(this.#data);
           
-          let format = VersionTransmuter.#detectMemoryObjFormat(parsed);
+          const format = VersionTransmuter.#detectMemoryObjFormat(parsed);
           
           if (format == false) {
             return false;
@@ -229,7 +236,7 @@ class VersionTransmuter {
     } else {
       // memory versions
       
-      let format = VersionTransmuter.#detectMemoryObjFormat(this.#data);
+      const format = VersionTransmuter.#detectMemoryObjFormat(this.#data);
       
       if (format == false) {
         return false;
@@ -300,7 +307,7 @@ class VersionTransmuter {
     }
     
     let currentVersionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
-    let newVersionIndex = VersionTransmuter.#getVersionIndex(version.major, version.minor);
+    const newVersionIndex = VersionTransmuter.#getVersionIndex(version.major, version.minor);
     
     if (currentVersionIndex < newVersionIndex) {
       while (currentVersionIndex < newVersionIndex) {
@@ -335,7 +342,7 @@ class VersionTransmuter {
       throw new Error('cannot upgrade non memory version');
     }
     
-    let versionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
+    const versionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
     
     if (versionIndex >= VersionTransmuter.#versionIndices.length - 1) {
       throw new Error('cannot upgrade version past max');
@@ -359,7 +366,7 @@ class VersionTransmuter {
       throw new Error('cannot downgrade non memory version');
     }
     
-    let versionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
+    const versionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
     
     if (versionIndex <= 0) {
       throw new Error('cannot downgrade version past 0');
@@ -379,7 +386,7 @@ class VersionTransmuter {
   }
   
   #transmuteJSONToMemory() {
-    let parsed = JSON.parse(this.#data);
+    const parsed = JSON.parse(this.#data);
     
     if (this.#majorVer == 1 && this.#minorVer == 0) {
       this.#data = parsed;
@@ -391,12 +398,12 @@ class VersionTransmuter {
         events: parsed.events,
       };
     } else if (this.#majorVer == 3 && this.#minorVer == 0) {
-      let eventNamesList = parsed.eventNamesList;
-      let eventButtonsKeyList = parsed.eventButtonsKeyList;
+      const eventNamesList = parsed.eventNamesList;
+      const eventButtonsKeyList = parsed.eventButtonsKeyList;
       
-      let eventButtons = VersionTransmuter.#v3_parseEventButtons(parsed.eventButtons, eventNamesList, eventButtonsKeyList);
-      let eventPriorities = parsed.eventPriorities.map(x => VersionTransmuter.#v3_getEventByIndex(x, eventNamesList));
-      let eventMappings = VersionTransmuter.#v3_parseEventMappings(parsed.eventMappings, eventNamesList);
+      const eventButtons = VersionTransmuter.#v3_parseEventButtons(parsed.eventButtons, eventNamesList, eventButtonsKeyList);
+      const eventPriorities = parsed.eventPriorities.map(x => VersionTransmuter.#v3_getEventByIndex(x, eventNamesList));
+      const eventMappings = VersionTransmuter.#v3_parseEventMappings(parsed.eventMappings, eventNamesList);
       
       let events;
       
@@ -409,7 +416,7 @@ class VersionTransmuter {
         events = VersionTransmuter.#v3_parseEvents(parsed.events, eventNamesList);
       }
       
-      let compressed = parsed.compressed;
+      const compressed = parsed.compressed;
       
       this.#data = {
         eventButtons,
@@ -426,9 +433,9 @@ class VersionTransmuter {
   }
   
   #transmuteJSONUTF8ToJSON() {
-    let bytes = packedUtf16BEToUint8Array(this.#data);
-    let codePoints = utf8BytesToCodePointArray(bytes);
-    let string = codePointArrayToUtf16BEString(codePoints);
+    const bytes = packedUtf16BEToUint8Array(this.#data);
+    const codePoints = utf8BytesToCodePointArray(bytes);
+    const string = codePointArrayToUtf16BEString(codePoints);
     this.#data = string;
   }
   
@@ -449,13 +456,13 @@ class VersionTransmuter {
         events: this.#data.events,
       });
     } else if (this.#majorVer == 3 && this.#minorVer == 0) {
-      let eventNamesList = VersionTransmuter.v3_getAllEventNames(this.#data.events, this.#data.eventButtons, this.#data.eventPriorities, this.#data.eventMappings);
-      let eventButtonsKeyList = Array.from(VersionTransmuter.#v3_getAllEventButtonKeys(this.#data.eventButtons));
+      const eventNamesList = VersionTransmuter.v3_getAllEventNames(this.#data.events, this.#data.eventButtons, this.#data.eventPriorities, this.#data.eventMappings);
+      const eventButtonsKeyList = Array.from(VersionTransmuter.#v3_getAllEventButtonKeys(this.#data.eventButtons));
       
-      let eventButtons = VersionTransmuter.#v3_getEventButtonsArr(this.#data.eventButtons, eventNamesList, eventButtonsKeyList);
-      let eventPriorities = this.#data.eventPriorities.map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
-      let eventMappings = VersionTransmuter.#v3_getEventMappingsArr(this.#data.eventMappings, eventNamesList);
-      let events = VersionTransmuter.#v3_getEventsArr(this.#data.events, eventNamesList);
+      const eventButtons = VersionTransmuter.#v3_getEventButtonsArr(this.#data.eventButtons, eventNamesList, eventButtonsKeyList);
+      const eventPriorities = this.#data.eventPriorities.map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
+      const eventMappings = VersionTransmuter.#v3_getEventMappingsArr(this.#data.eventMappings, eventNamesList);
+      const events = VersionTransmuter.#v3_getEventsArr(this.#data.events, eventNamesList);
       
       this.#data = JSON.stringify({
         majorVer: 3,
@@ -477,9 +484,9 @@ class VersionTransmuter {
   }
   
   #transmuteJSONToJSONUTF8() {
-    let codePoints = utf16BEStringToCodePointArray(this.#data);
-    let bytes = codePointArrayToUtf8Bytes(codePoints);
-    let packedString = uint8ArrayToPackedUtf16BE(bytes);
+    const codePoints = utf16BEStringToCodePointArray(this.#data);
+    const bytes = codePointArrayToUtf8Bytes(codePoints);
+    const packedString = uint8ArrayToPackedUtf16BE(bytes);
     this.#data = packedString;
   }
   
@@ -488,7 +495,7 @@ class VersionTransmuter {
   }
   
   #transmuteMemoryV1toV2() {
-    let defaultContents = VersionTransmuter.getDefaultContents();
+    const defaultContents = VersionTransmuter.getDefaultContents();
     
     this.#data = {
       eventButtons: defaultContents.data.eventButtons,
@@ -505,7 +512,7 @@ class VersionTransmuter {
   }
   
   #transmuteMemoryV2toV3() {
-    let defaultContents = VersionTransmuter.getDefaultContents();
+    const defaultContents = VersionTransmuter.getDefaultContents();
     
     this.#data = {
       eventButtons: this.#data.eventButtons,
@@ -650,13 +657,13 @@ class VersionTransmuter {
   
   static #v3_parseEventMappings(eventMappingsArr, eventNamesList) {
     return Object.fromEntries(eventMappingsArr.map(entry => {
-      let mappingName = entry[0];
-      let groupNamesList = entry[1];
-      let eventToGroup = Object.fromEntries(
+      const mappingName = entry[0];
+      const groupNamesList = entry[1];
+      const eventToGroup = Object.fromEntries(
         entry[2].map(x => [VersionTransmuter.#v3_getEventByIndex(x[0], eventNamesList), VersionTransmuter.#v3_getGroupByIndex(x[1], groupNamesList)])
       );
-      let groupToColor = Object.fromEntries(entry[3].map(x => {
-        let groupName = VersionTransmuter.#v3_getGroupByIndex(x[0], groupNamesList);
+      const groupToColor = Object.fromEntries(entry[3].map(x => {
+        const groupName = VersionTransmuter.#v3_getGroupByIndex(x[0], groupNamesList);
         let cssColor;
         switch (x[1]) {
           case 0:
@@ -687,13 +694,13 @@ class VersionTransmuter {
   
   static #v3_parseEvents(eventsArr, eventNamesList) {
     return eventsArr.map(entry => {
-      let visible = entry[0];
-      let manual = entry[1];
-      let hasAnnotation = entry[2];
+      const visible = entry[0];
+      const manual = entry[1];
+      const hasAnnotation = entry[2];
       
-      let timestamp = new Date(new Date('2023-08-23').getTime() + entry[3]);
-      let timestampOffset = entry[4];
-      let timestampString = dateToFullStringWithOffset(timestamp, timestampOffset);
+      const timestamp = new Date(EVENT_INITIAL_TIMESTAMP + entry[3]);
+      const timestampOffset = entry[4];
+      const timestampString = dateToFullStringWithOffset(timestamp, timestampOffset);
       
       let eventString;
       
@@ -704,7 +711,7 @@ class VersionTransmuter {
       }
       
       if (hasAnnotation) {
-        let annotation = entry[6];
+        const annotation = entry[6];
         
         return [
           timestampString,
@@ -749,28 +756,28 @@ class VersionTransmuter {
   }
   
   static v3_getAllEventNames(events, eventButtons, eventPriorities, eventMappings) {
-    let eventNames = new Set();
+    const eventNames = new Set();
     
     VersionTransmuter.#v3_getAllEventNamesForButton(eventButtons, eventNames);
     
-    for (let event of eventPriorities) {
+    for (const event of eventPriorities) {
       if (event != EVENT_NOTHING) {
         eventNames.add(event);
       }
     }
     
-    for (let mapping of Object.values(eventMappings)) {
-      for (let event of Object.keys(mapping.eventToGroup)) {
+    for (const mapping of Object.values(eventMappings)) {
+      for (const event of Object.keys(mapping.eventToGroup)) {
         if (event != EVENT_NOTHING) {
           eventNames.add(event);
         }
       }
     }
     
-    for (let eventEntry of events) {
-      let eventString = eventEntry[1];
+    for (const eventEntry of events) {
+      const eventString = eventEntry[1];
       
-      for (let event of eventString.split(MULTI_EVENT_SPLIT)) {
+      for (const event of eventString.split(MULTI_EVENT_SPLIT)) {
         if (event != EVENT_NOTHING) {
           eventNames.add(event);
         }
@@ -785,7 +792,7 @@ class VersionTransmuter {
       eventButtonsKeyList = new Set();
     }
     
-    for (let entry of Object.entries(eventButtons)) {
+    for (const entry of Object.entries(eventButtons)) {
       let objectType;
       
       if (typeof entry[1] == 'string') {
@@ -859,13 +866,13 @@ class VersionTransmuter {
   }
   
   static #v3_getColorParameters(cssColor) {
-    let colorsListIndex = CSS_COLORS_LIST.indexOf(cssColor);
+    const colorsListIndex = CSS_COLORS_LIST.indexOf(cssColor);
     
     if (colorsListIndex >= 0) {
       return [0, colorsListIndex];
     }
     
-    let rgbExec = /^rgb\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
+    const rgbExec = /^rgb\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
     
     if (rgbExec) {
       return [
@@ -876,7 +883,7 @@ class VersionTransmuter {
       ];
     }
     
-    let rgbaExec = /^rgba\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
+    const rgbaExec = /^rgba\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
     
     if (rgbaExec) {
       return [
@@ -893,18 +900,18 @@ class VersionTransmuter {
   
   static #v3_getEventMappingsArr(eventMappings, eventNamesList) {
     return Object.entries(eventMappings).map(entry => {
-      let mappingName = entry[0];
-      let groupNamesList = Array.from(new Set([
+      const mappingName = entry[0];
+      const groupNamesList = Array.from(new Set([
         ...Object.values(entry[1].eventToGroup),
         ...Object.keys(entry[1].groupToColor),
       ]));
-      let eventToGroup = Object.entries(entry[1].eventToGroup).map(evtEntry => {
+      const eventToGroup = Object.entries(entry[1].eventToGroup).map(evtEntry => {
         return [
           VersionTransmuter.#v3_getEventIndex(evtEntry[0], eventNamesList),
           VersionTransmuter.#v3_getGroupIndex(evtEntry[1], groupNamesList),
         ];
       });
-      let groupToColor = Object.entries(entry[1].groupToColor).map(grpEntry => {
+      const groupToColor = Object.entries(entry[1].groupToColor).map(grpEntry => {
         return [
           VersionTransmuter.#v3_getGroupIndex(grpEntry[0], groupNamesList),
           ...VersionTransmuter.#v3_getColorParameters(grpEntry[1]),
@@ -922,20 +929,20 @@ class VersionTransmuter {
   
   static #v3_getEventsArr(events, eventNamesList) {
     return events.map(entry => {
-      let visible = entry[2];
-      let manual = entry[3] ?? false;
-      let hasAnnotation = entry.length > 4;
+      const visible = entry[2];
+      const manual = entry[3] ?? false;
+      const hasAnnotation = entry.length > 4;
       
-      let timestampString = entry[0];
-      let timestamp = dateStringToDate(timestampString).getTime() - new Date('2023-08-23').getTime();
-      let timestampOffset = dateStringToTZOffset(timestampString);
+      const timestampString = entry[0];
+      const timestamp = dateStringToDate(timestampString).getTime() - EVENT_INITIAL_TIMESTAMP;
+      const timestampOffset = dateStringToTZOffset(timestampString);
       
-      let eventString = entry[1];
+      const eventString = entry[1];
       
-      let eventsArr = eventString.split(MULTI_EVENT_SPLIT).filter(x => x != EVENT_NOTHING).map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
+      const eventsArr = eventString.split(MULTI_EVENT_SPLIT).filter(x => x != EVENT_NOTHING).map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
       
       if (hasAnnotation) {
-        let annotation = entry[4];
+        const annotation = entry[4];
         
         return [
           visible,
@@ -960,20 +967,20 @@ class VersionTransmuter {
   }
   
   static transitionHasDataLoss(oldVersion, newVersion) {
-    let oldVersionIndex = VersionTransmuter.#getVersionIndex(oldVersion.major, oldVersion.minor);
-    let newVersionIndex = VersionTransmuter.#getVersionIndex(newVersion.major, newVersion.minor);
+    const oldVersionIndex = VersionTransmuter.#getVersionIndex(oldVersion.major, oldVersion.minor);
+    const newVersionIndex = VersionTransmuter.#getVersionIndex(newVersion.major, newVersion.minor);
     
-    let worstPossibleDataLossNum = 0;
+    const worstPossibleDataLossNum = 0;
     
     if (oldVersionIndex < newVersionIndex) {
       while (oldVersionIndex < newVersionIndex) {
-        let newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].up;
+        const newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].up;
         worstPossibleDataLossNum = Math.max(worstPossibleDataLossNum, newDataLoss);
         oldVersionIndex++;
       }
     } else if (oldVersionIndex > newVersionIndex) {
       while (oldVersionIndex > newVersionIndex) {
-        let newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].down;
+        const newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].down;
         worstPossibleDataLossNum = Math.max(worstPossibleDataLossNum, newDataLoss);
         oldVersionIndex--;
       }
