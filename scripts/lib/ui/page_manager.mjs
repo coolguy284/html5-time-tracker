@@ -1,3 +1,5 @@
+import { PAGE_MANAGER_HIDE_PAGE_ON_NULL } from '../../constants.mjs';
+
 class PageManager {
   #dirtyBits = new Set();
   #pages = new Map();

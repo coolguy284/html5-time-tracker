@@ -1,3 +1,6 @@
+import { prettifyBytes } from '../../common.mjs';
+import { MeterManager } from './meter_manager.mjs';
+
 class StorageMeterManager {
   #meterManager;
   #totalText;

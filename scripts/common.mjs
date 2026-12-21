@@ -30,7 +30,7 @@ export function dateStringToTZOffset(dateStr) {
   return (dateStrSplit[3][3] == '-' ? -1 : 1) * (parseInt(dateStrSplit[3].slice(4, 6)) * 60 + parseInt(dateStrSplit[3].slice(7, 9)));
 }
 
-function prettifyBytes(bytes) {
+export function prettifyBytes(bytes) {
   if (bytes < 2 ** 10 * 15) {
     return commaifyDecimal(bytes, 0) + ' B';
   } else if (bytes < 2 ** 20 * 15) {

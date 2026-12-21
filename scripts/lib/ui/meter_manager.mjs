@@ -1,4 +1,4 @@
-class MeterManager {
+export class MeterManager {
   #value;
   #meterDivElem;
   #colorMap;

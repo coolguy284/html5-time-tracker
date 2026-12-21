@@ -13,7 +13,7 @@ class AsyncManager {
   }
   
   #checkIfGroupLive(groupName) {
-    for (let [ taskName, taskObj ] of this.#currentTasks) {
+    for (let [ _taskName, taskObj ] of this.#currentTasks) {
       if (taskObj.groupNames.has(groupName)) {
         return true;
       }

@@ -14,7 +14,7 @@ let OPFS_MAIN_STORAGE_FILE = 'events_arr';
 export const PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT = true;
 
 // render constants
-let PAGE_MANAGER_HIDE_PAGE_ON_NULL = false;
+export const PAGE_MANAGER_HIDE_PAGE_ON_NULL = false;
 
 // page constants
 button_developer_mode.checked = false;
