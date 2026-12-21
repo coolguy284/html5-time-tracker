@@ -146,7 +146,7 @@ function getEventColor(eventName) {
   return getEventGroupColor(getEventGroupSingle(eventName));
 }
 
-function eventArrOnlyToggles(eventNames) {
+export function eventArrOnlyToggles(eventNames) {
   return eventNames.reduce((a, c) => toggleEventsSet.has(c) ? a + 1 : a, 0) == eventNames.length;
 }
 

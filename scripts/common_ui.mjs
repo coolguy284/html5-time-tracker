@@ -1,4 +1,4 @@
-function removeAllChildren(elem) {
+export function removeAllChildren(elem) {
   // https://stackoverflow.com/questions/3955229/remove-all-child-elements-of-a-dom-node-in-javascript/3955238#3955238
   while (elem.firstChild) {
     elem.removeChild(elem.lastChild);

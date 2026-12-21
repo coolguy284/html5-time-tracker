@@ -101,14 +101,20 @@ let tableTds = Array.from(schedule_table_main_section.children).slice(1);
 export const toggleInputs = [];
 export let toggleInputsObject = {};
 export let toggleEventsSet = new Set();
-let eventButtons = {};
+export let eventButtons = {};
 export const eventPriorities = {};
 export const eventMappings = {};
-let currentHighlightedEvent = null;
+export let currentHighlightedEvent = null;
 
 export function recalculateToggleInputsVars() {
   toggleInputsObject = Object.fromEntries(toggleInputs);
   toggleEventsSet = new Set(toggleInputs.map(x => x[0]));
+}
+
+export function resetEventInfo() {
+  toggleInputs.length = 0;
+  eventButtons = {};
+  currentHighlightedEvent = null;
 }
 
 

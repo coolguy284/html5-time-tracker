@@ -1,7 +1,21 @@
-import { CURRENT_EVENT_TEXT } from './constant_elems.mjs';
+import { eventArrOnlyToggles } from './common.mjs';
+import { removeAllChildren } from './common_ui.mjs';
 import {
+  MULTI_EVENT_SPLIT,
+  EVENT_NOTHING,
+} from './constants.mjs';
+import {
+  BUTTON_DEVELOPER_MODE,
+  CURRENT_EVENT_TEXT,
+  EVENTS_SECTION_DIV,
+} from './constant_elems.mjs';
+import { addEvent } from './func_events.mjs';
+import {
+  currentHighlightedEvent,
+  eventButtons,
   eventManager,
   recalculateToggleInputsVars,
+  resetEventInfo,
   toggleInputs,
 } from './globals.mjs';
 
@@ -17,15 +31,12 @@ async function updateTopBanner() {
 
 async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
   if (!parentElem) {
-    parentElem = events_section_div;
+    parentElem = EVENTS_SECTION_DIV;
     eventButtonsSubset = await eventManager.getEventButtons();
-    
-    toggleInputs.length = 0;
-    eventButtons = {};
-    currentHighlightedEvent = null;
+    resetEventInfo();
   }
   
-  if (parentElem == events_section_div) {
+  if (parentElem == EVENTS_SECTION_DIV) {
     removeAllChildren(parentElem);
   }
   
@@ -97,13 +108,13 @@ async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
     }
   }
   
-  if (parentElem == events_section_div) {
+  if (parentElem == EVENTS_SECTION_DIV) {
     recalculateToggleInputsVars();
   
     await updateCurrentEventCheckboxes();
     await updateCurrentEventButtonHighlight();
     
-    if (button_developer_mode.checked) {
+    if (BUTTON_DEVELOPER_MODE.checked) {
       // fieldset setup
       let fieldsetElem = document.createElement('fieldset');
       
@@ -209,13 +220,13 @@ async function updateCurrentEventButtonHighlight() {
     let currentHighlightedEventSet = new Set(currentHighlightedEventSplit);
     let currentEventSet = new Set(currentEventSplit);
     
-    for (highlightedEvent of currentHighlightedEventSet) {
+    for (const highlightedEvent of currentHighlightedEventSet) {
       if (!currentEventSet.has(highlightedEvent) && highlightedEvent in eventButtons) {
         eventButtons[highlightedEvent].classList.remove('current_event');
       }
     }
     
-    for (newEvent of currentEventSet) {
+    for (const newEvent of currentEventSet) {
       if (!currentHighlightedEventSet.has(newEvent) && newEvent in eventButtons) {
         eventButtons[newEvent].classList.add('current_event');
       }
@@ -291,9 +302,9 @@ async function updateChartsSectionMainEventsUpdate() {
 }
 
 function updateChartsSectionMappingSelect() {
-  let oldValue = event_mappings_select.value;
+  let oldValue = EVENT_MAPPINGS_SELECT.value;
   
-  removeAllChildren(event_mappings_select);
+  removeAllChildren(EVENT_MAPPINGS_SELECT);
   
   for (let eventMapping in eventMappings) {
     let mappingOption = document.createElement('option');
@@ -303,16 +314,16 @@ function updateChartsSectionMappingSelect() {
       mappingOption.setAttribute('selected', '');
     }
     
-    event_mappings_select.appendChild(mappingOption);
+    EVENT_MAPPINGS_SELECT.appendChild(mappingOption);
   }
   
-  event_mappings_select.value = oldValue;
+  EVENT_MAPPINGS_SELECT.value = oldValue;
   
-  if (event_mappings_select.value == '' && oldValue != '') {
+  if (EVENT_MAPPINGS_SELECT.value == '' && oldValue != '') {
     let eventMappingsArr = Object.keys(eventMappings);
     
     if (eventMappingsArr.length > 0) {
-      event_mappings_select.value = eventMappingsArr[0];
+      EVENT_MAPPINGS_SELECT.value = eventMappingsArr[0];
     }
   }
 }
@@ -321,7 +332,7 @@ function updateChartsSectionMappingSelect() {
 
 let updateChartsSection = asyncManager.wrapAsyncFunctionWithButton(
   'updateChartsSection',
-  refresh_charts_button,
+  REFRESH_CHARTS_BUTTON,
   async () => {
     await fillParsedEvents();
     updateWeekSelect();
@@ -331,7 +342,7 @@ let updateChartsSection = asyncManager.wrapAsyncFunctionWithButton(
 
 function updateWeekSelect() {
   // clear out select
-  removeAllChildren(week_picker_div_select);
+  removeAllChildren(WEEK_PICKER_DIV_SELECT);
   
   for (let weekIndex = 0; weekIndex < parsedEvents.weekly_stats.length; weekIndex++) {
     let weekDateString = parsedEvents.weekly_stats[weekIndex][0];
@@ -343,7 +354,7 @@ function updateWeekSelect() {
       weekOption.setAttribute('selected', '');
     }
     
-    week_picker_div_select.appendChild(weekOption);
+    WEEK_PICKER_DIV_SELECT.appendChild(weekOption);
   }
 }
 
@@ -353,7 +364,7 @@ function updateChartsSectionRenderingOnly() {
 }
 
 export function updateTableAndWeekStatsDisplay() {
-  let weekData = parsedEvents.weekly_stats[week_picker_div_select.value];
+  let weekData = parsedEvents.weekly_stats[WEEK_PICKER_DIV_SELECT.value];
   
   let startDayMiddleMillis = new Date(weekData[0]).getTime() + 12 * 3600 * 1000;
   
@@ -404,13 +415,13 @@ export function updateTableAndWeekStatsDisplay() {
   
   let totalTimeSeconds = updateStatsDisplay_Helper(weekData[1], stats_div);
   
-  total_time_p.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7 * 100).toFixed(3).padStart(6, '0')}% (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')} / 168:00)`;
+  TOTAL_TIME_P.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7 * 100).toFixed(3).padStart(6, '0')}% (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')} / 168:00)`;
 }
 
 function updateAllStatsDisplay() {
-  let totalTimeSeconds = updateStatsDisplay_Helper(parsedEvents.all_time_stats, all_time_stats_div);
+  let totalTimeSeconds = updateStatsDisplay_Helper(parsedEvents.all_time_stats, ALL_TIME_STATS_DIV);
   
-  all_time_total_time_p.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7).toFixed(3)} weeks (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')})`;
+  ALL_TIME_TOTAL_TIME_P.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7).toFixed(3)} weeks (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')})`;
 }
 
 function updateStatsDisplay_Helper_RecalculatePercentages(statsArr) {
@@ -508,7 +519,7 @@ function updateStatsDisplay_Helper(statsArr, statsElem) {
 
 let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
   'updateDataSectionDisplay',
-  data_section_show_duplicates,
+  DATA_SECTION_SHOW_DUPLICATES,
   async () => {
     // put array contents on data_div
     let eventsArr, backtemporalEvents;
@@ -544,12 +555,12 @@ let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
       let processedEventsArr = eventsArr;
       
       // hide deleted events
-      if (!data_section_show_removed.checked) {
+      if (!DATA_SECTION_SHOW_REMOVED.checked) {
         processedEventsArr = processedEventsArr.filter(x => x[2]);
       }
       
       // hide duplicates
-      if (!data_section_show_duplicates.checked) {
+      if (!DATA_SECTION_SHOW_DUPLICATES.checked) {
         let newProcessedEventsArr = [];
         
         let lastEventName = null, lastEventAnnotation = null, lastEventVisible = null;
@@ -567,11 +578,11 @@ let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
       }
       
       // hide backtemporal events
-      if (!data_section_show_backtemporal.checked) {
+      if (!DATA_SECTION_SHOW_BACKTEMPORAL.checked) {
         processedEventsArr = processedEventsArr.filter(x => !backtemporalEvents.has(x));
       }
       
-      removeAllChildren(data_div);
+      removeAllChildren(DATA_DIV);
       
       let eventSpanText = '';
       let lastHidden = null, lastBacktemporal = null;
@@ -595,7 +606,7 @@ let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
         
         eventSpan.textContent = eventSpanText;
         
-        data_div.appendChild(eventSpan);
+        DATA_DIV.appendChild(eventSpan);
         
         eventSpanText = '';
       };
@@ -633,7 +644,7 @@ let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
       
       addSpan();
     } else {
-      data_div.textContent = 'No Events';
+      DATA_DIV.textContent = 'No Events';
     }
     
     checkDataSectionScrollHeight();
@@ -650,18 +661,18 @@ let refreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   exclusive: 'group',
   enterHandlers: [
     () => {
-      storage_refresh_view_btn.setAttribute('disabled', '');
-      storage_recalculate_max_btn.setAttribute('disabled', '');
-      all_storage_refresh_view_btn.setAttribute('disabled', '');
-      all_storage_recalculate_max_btn.setAttribute('disabled', '');
+      STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
     },
   ],
   exitHandlers: [
     () => {
-      storage_refresh_view_btn.removeAttribute('disabled');
-      storage_recalculate_max_btn.removeAttribute('disabled');
-      all_storage_refresh_view_btn.removeAttribute('disabled');
-      all_storage_recalculate_max_btn.removeAttribute('disabled');
+      STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
+      ALL_STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
     },
   ],
 }, async () => {
@@ -689,18 +700,18 @@ let resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   exclusive: 'group',
   enterHandlers: [
     () => {
-      storage_refresh_view_btn.setAttribute('disabled', '');
-      storage_recalculate_max_btn.setAttribute('disabled', '');
-      all_storage_refresh_view_btn.setAttribute('disabled', '');
-      all_storage_recalculate_max_btn.setAttribute('disabled', '');
+      STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
     },
   ],
   exitHandlers: [
     () => {
-      storage_refresh_view_btn.removeAttribute('disabled');
-      storage_recalculate_max_btn.removeAttribute('disabled');
-      all_storage_refresh_view_btn.removeAttribute('disabled');
-      all_storage_recalculate_max_btn.removeAttribute('disabled');
+      STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
+      ALL_STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
     },
   ],
 }, async () => {
@@ -737,18 +748,18 @@ let refreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   exclusive: 'group',
   enterHandlers: [
     () => {
-      storage_refresh_view_btn.setAttribute('disabled', '');
-      storage_recalculate_max_btn.setAttribute('disabled', '');
-      all_storage_refresh_view_btn.setAttribute('disabled', '');
-      all_storage_recalculate_max_btn.setAttribute('disabled', '');
+      STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
     },
   ],
   exitHandlers: [
     () => {
-      storage_refresh_view_btn.removeAttribute('disabled');
-      storage_recalculate_max_btn.removeAttribute('disabled');
-      all_storage_refresh_view_btn.removeAttribute('disabled');
-      all_storage_recalculate_max_btn.removeAttribute('disabled');
+      STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
+      ALL_STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
     },
   ],
 }, async () => {
@@ -778,18 +789,18 @@ let resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   exclusive: 'group',
   enterHandlers: [
     () => {
-      storage_refresh_view_btn.setAttribute('disabled', '');
-      storage_recalculate_max_btn.setAttribute('disabled', '');
-      all_storage_refresh_view_btn.setAttribute('disabled', '');
-      all_storage_recalculate_max_btn.setAttribute('disabled', '');
+      STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_REFRESH_VIEW_BTN.setAttribute('disabled', '');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.setAttribute('disabled', '');
     },
   ],
   exitHandlers: [
     () => {
-      storage_refresh_view_btn.removeAttribute('disabled');
-      storage_recalculate_max_btn.removeAttribute('disabled');
-      all_storage_refresh_view_btn.removeAttribute('disabled');
-      all_storage_recalculate_max_btn.removeAttribute('disabled');
+      STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
+      ALL_STORAGE_REFRESH_VIEW_BTN.removeAttribute('disabled');
+      ALL_STORAGE_RECALCULATE_MAX_BTN.removeAttribute('disabled');
     },
   ],
 }, async () => {
@@ -848,19 +859,19 @@ async function refreshTotalStorageCapacityView() {
   let totalDays = days / percentFull;
   let daysTillFull = totalDays - days;
   
-  storage_data_events.textContent = `${commaifyDecimal(numEvents)} events`;
-  storage_data_days.textContent = `${commaifyDecimal(days, 3)} days`;
-  storage_data_events_per_day.textContent = `${commaifyDecimal(numEvents / days, 3)} events / day`;
-  storage_data_characters.textContent = `${commaifyDecimal(chars)} chars`;
-  storage_data_bytes.textContent = `${commaifyDecimal(bytes)} bytes`;
-  storage_data_bytes_on_disk.textContent = `${commaifyDecimal(bytesDisk)} bytes`;
-  storage_data_available_bytes.textContent = `${commaifyDecimal(availableBytes)} bytes`;
-  storage_data_total_bytes.textContent = `${commaifyDecimal(totalBytes)} bytes`;
-  storage_data_bytes_per_event.textContent = `${commaifyDecimal(bytes / numEvents, 3)} bytes / event`;
-  storage_data_bytes_per_day.textContent = `${commaifyDecimal(bytes / days, 3)} bytes / day`;
-  storage_data_percent_full.textContent = `${commaifyDecimal(percentFull * 100, 5)}%`;
-  storage_data_days_till_full.textContent = `${commaifyDecimal(daysTillFull, 3)} days`;
-  storage_data_total_days_till_full.textContent = `${commaifyDecimal(totalDays, 3)} days`;
+  STORAGE_DATA_EVENTS.textContent = `${commaifyDecimal(numEvents)} events`;
+  STORAGE_DATA_DAYS.textContent = `${commaifyDecimal(days, 3)} days`;
+  STORAGE_DATA_EVENTS_PER_DAY.textContent = `${commaifyDecimal(numEvents / days, 3)} events / day`;
+  STORAGE_DATA_CHARACTERS.textContent = `${commaifyDecimal(chars)} chars`;
+  STORAGE_DATA_BYTES.textContent = `${commaifyDecimal(bytes)} bytes`;
+  STORAGE_DATA_BYTES_ON_DISK.textContent = `${commaifyDecimal(bytesDisk)} bytes`;
+  STORAGE_DATA_AVAILABLE_BYTES.textContent = `${commaifyDecimal(availableBytes)} bytes`;
+  STORAGE_DATA_TOTAL_BYTES.textContent = `${commaifyDecimal(totalBytes)} bytes`;
+  STORAGE_DATA_BYTES_PER_EVENT.textContent = `${commaifyDecimal(bytes / numEvents, 3)} bytes / event`;
+  STORAGE_DATA_BYTES_PER_DAY.textContent = `${commaifyDecimal(bytes / days, 3)} bytes / day`;
+  STORAGE_DATA_PERCENT_FULL.textContent = `${commaifyDecimal(percentFull * 100, 5)}%`;
+  STORAGE_DATA_DAYS_TILL_FULL.textContent = `${commaifyDecimal(daysTillFull, 3)} days`;
+  STORAGE_DATA_TOTAL_DAYS_TILL_FULL.textContent = `${commaifyDecimal(totalDays, 3)} days`;
 }
 
 // extras > raw data page updates
@@ -877,11 +888,11 @@ async function updateSettingsPageMediumSelect() {
   
   switch (medium) {
     case 'LocalStorage':
-      storage_medium_select.value = 'LocalStorage';
+      STORAGE_MEDIUM_SELECT.value = 'LocalStorage';
       break;
     
     case 'OPFS':
-      storage_medium_select.value = 'Origin Private File System';
+      STORAGE_MEDIUM_SELECT.value = 'Origin Private File System';
       break;
   }
 }
@@ -890,19 +901,19 @@ function updateSettingsPageVersionSelect() {
   let version = eventManager.getMediumVer();
   
   if (version.major == 1 && version.minor == 0 && version.format == 'json') {
-    storage_version_select.value = 'V1';
+    STORAGE_VERSION_SELECT.value = 'V1';
   } else if (version.major == 1 && version.minor == 0 && version.format == 'json utf-8') {
-    storage_version_select.value = 'V1 UTF-8';
+    STORAGE_VERSION_SELECT.value = 'V1 UTF-8';
   } else if (version.major == 2 && version.minor == 0 && version.format == 'json') {
-    storage_version_select.value = 'V2';
+    STORAGE_VERSION_SELECT.value = 'V2';
   } else if (version.major == 2 && version.minor == 0 && version.format == 'json utf-8') {
-    storage_version_select.value = 'V2 UTF-8';
+    STORAGE_VERSION_SELECT.value = 'V2 UTF-8';
   } else if (version.major == 3 && version.minor == 0 && version.format == 'json') {
-    storage_version_select.value = 'V3';
+    STORAGE_VERSION_SELECT.value = 'V3';
   } else if (version.major == 3 && version.minor == 0 && version.format == 'json utf-8') {
-    storage_version_select.value = 'V3 UTF-8';
+    STORAGE_VERSION_SELECT.value = 'V3 UTF-8';
   }/* else if (version.major == 3 && version.minor == 0 && version.format == 'binary') {
-    storage_version_select.value = 'V3 Binary';
+    STORAGE_VERSION_SELECT.value = 'V3 Binary';
   }*/
 }
 
@@ -943,7 +954,7 @@ function switchExtrasPage(buttonElem) {
 // scroll button functions
 
 function checkDataSectionScrollHeight() {
-  if (data_section_div.scrollHeight >= SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT) {
+  if (DATA_SECTION_DIV.scrollHeight >= SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT) {
     showScrollButtons();
   } else {
     hideScrollButtons();
@@ -951,13 +962,13 @@ function checkDataSectionScrollHeight() {
 }
 
 function showScrollButtons() {
-  scroll_to_top_button.style.display = '';
-  scroll_to_bottom_button.style.display = '';
+  SCROLL_TO_TOP_BUTTON.style.display = '';
+  SCROLL_TO_BUTTON_BUTTON.style.display = '';
 }
 
 function hideScrollButtons() {
-  scroll_to_top_button.style.display = 'none';
-  scroll_to_bottom_button.style.display = 'none';
+  SCROLL_TO_TOP_BUTTON.style.display = 'none';
+  SCROLL_TO_BUTTON_BUTTON.style.display = 'none';
 }
 
 function performScrollToTop() {

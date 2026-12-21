@@ -26,7 +26,7 @@ import {
   toggleInputsObject,
 } from './globals.mjs';
 
-async function addEvent(elem) {
+export async function addEvent(elem) {
   // get data
   
   let eventTime = new Date();
