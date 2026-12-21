@@ -253,7 +253,7 @@ let rawDataImportFromFileUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButto
   }
 );
 
-function prettifyJson(jsonValue, depth) {
+export function prettifyJson(jsonValue, depth) {
   if (depth == null) depth = 0;
   
   let json;

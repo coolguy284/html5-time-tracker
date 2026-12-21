@@ -33,7 +33,7 @@ let STATS_ENTRY_GAP_WIDTH = 0.3; // in units of rem
 let DATA_VIEW_ADDL_INFO_BIG_INDENT = false;
 
 // page constants > edit page
-let EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY = 15;
+export const EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY = 15;
 
 // page constants > extras > main & storage pages
 let STORAGE_METER_STEPS = [

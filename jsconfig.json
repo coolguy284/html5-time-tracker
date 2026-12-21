@@ -1,3 +1,4 @@
+/* https://stackoverflow.com/questions/36235242/visual-studio-code-intellisense-not-working-for-javascript/36235539#36235539 */
 {
   "compilerOptions": {
     "module": "esnext",

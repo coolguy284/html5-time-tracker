@@ -4,6 +4,7 @@ import {
   dateToFullString,
 } from './common.mjs';
 import { WEEK_PICKER_DIV_SELECT } from './constant_elems.mjs';
+import { updateTableAndWeekStatsDisplay } from './func_ui_updates.mjs';
 import {
   eventManager,
   parsedEvents,

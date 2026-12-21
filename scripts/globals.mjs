@@ -114,7 +114,7 @@ let allStorageErrorPrinted = false;
 let storageManager = new StorageManager();
 export const eventManager = new EventManager(storageManager);
 export const criticalCodeManager = new CriticalCodeManager();
-let asyncManager = new AsyncManager();
+export const asyncManager = new AsyncManager();
 let storageUsedMeter = new StorageMeterManager(
   {
     meterDiv: storage_used_meter_div,
@@ -151,7 +151,7 @@ let totalStorageUsedMeter = new StorageMeterManager(
     calcProgressText: null,
   }
 );
-let editPageEventsShown = new IntegerSelectWithCustom(
+export const editPageEventsShown = new IntegerSelectWithCustom(
   events_shown,
   events_shown_custom,
   'Custom',

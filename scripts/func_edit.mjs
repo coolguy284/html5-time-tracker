@@ -1,3 +1,22 @@
+import {
+  EDIT_SHOW_EVENTS,
+  EDIT_SHOW_OTHER_DATA,
+  PSEUDO_RAW_DATA_TEXT,
+  RENDER_MODE,
+  SET_PSEUDO_RAW_DATA_BTN,
+} from './constant_elems.mjs';
+import { EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY } from './constants.mjs';
+import {
+  asyncManager,
+  editPageEventsShown,
+  eventManager,
+} from './globals.mjs';
+import { prettifyJson } from './func_raw_data.mjs';
+import {
+  scrollToBottom,
+  scrollToTop,
+} from './lib/ui/funcs.mjs';
+
 let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   taskName: 'getPseudoRawDataFromStorage',
   groupNames: ['storage'],
@@ -32,7 +51,7 @@ let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   
   return {
     ...(
-      edit_show_other_data.checked ?
+      EDIT_SHOW_OTHER_DATA.checked ?
         {
           eventButtons: await eventManager.getEventButtons(),
           eventPriorities: await eventManager.getEventPriorities(),
@@ -41,7 +60,7 @@ let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
         {}
     ),
     ...(
-      edit_show_events.checked ?
+      EDIT_SHOW_EVENTS.checked ?
         { events } :
         {}
     ),
@@ -94,8 +113,8 @@ let setPseudoRawDataInStorage = asyncManager.wrapAsyncFunction({
     eventsChecked = true;
   }
   
-  edit_show_events.checked = eventsChecked;
-  edit_show_other_data.checked = otherDataChecked;
+  EDIT_SHOW_EVENTS.checked = eventsChecked;
+  EDIT_SHOW_OTHER_DATA.checked = otherDataChecked;
 });
 
 function digitToBool(digit) {
@@ -165,14 +184,14 @@ function editViewTextToObject(text) {
             
             if (/^<\d+ events? elided>$/.test(line)) {
               newParsed.push(line);
-            } else if (match2 = /^(\d+-\d{2}-\d{2}):$/.exec(line)) {
+            } else if ((match2 = /^(\d+-\d{2}-\d{2}):$/.exec(line)) != null) {
               day = match2[1];
-            } else if (match2 = /^(\d+-\d{2}-\d{2}) (UTC[-+]\d+:\d{2}):$/.exec(line)) {
+            } else if ((match2 = /^(\d+-\d{2}-\d{2}) (UTC[-+]\d+:\d{2}):$/.exec(line)) != null) {
               day = match2[1];
               tz = match2[2];
-            } else if (match2 = /^(UTC[-+]\d+:\d{2}):$/.exec(line)) {
+            } else if ((match2 = /^(UTC[-+]\d+:\d{2}):$/.exec(line)) != null) {
               tz = match2[1];
-            } else if (match2 = /^(\d{2}:\d{2}:\d{2}.\d{3} [AP]M) ([01-])([01-])( ?)(.*)$/.exec(line)) {
+            } else if ((match2 = /^(\d{2}:\d{2}:\d{2}.\d{3} [AP]M) ([01-])([01-])( ?)(.*)$/.exec(line)) != null) {
               let time = match2[1];
               let visible = digitToBool(match2[2]);
               let estimate = digitToBool(match2[3]);
@@ -194,7 +213,7 @@ function editViewTextToObject(text) {
                     []
                 ),
               ]);
-            } else if (match2 = /^ ( ?)(.*)$/.exec(line)) {
+            } else if ((match2 = /^ ( ?)(.*)$/.exec(line)) != null) {
               let annotationIsJson = match2[1] != ' ';
               let annotation;
               try {
@@ -320,7 +339,7 @@ function editViewObjectToText(obj) {
       
       textDays[textDays.length - 1][1].push(appendText);
     }
-  
+    
     textDays = textDays
       .map(([day, events]) => {
         if (events.length < EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY * 2) {
@@ -352,15 +371,15 @@ function editViewObjectToText(obj) {
 
 let setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   'setPseudoRawData',
-  set_pseudo_raw_data_btn,
+  SET_PSEUDO_RAW_DATA_BTN,
   async () => {
-    let inputText = pseudo_raw_data_text.value;
+    let inputText = PSEUDO_RAW_DATA_TEXT.value;
     
     let parsedJson;
     
     let textSecretlyJson = false;
     
-    switch (render_mode.value) {
+    switch (RENDER_MODE.value) {
       case 'JSON':
         try {
           parsedJson = JSON.parse(inputText);
@@ -398,14 +417,14 @@ let setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
     
     await setPseudoRawDataInStorage(parsedJson);
     
-    switch (render_mode.value) {
+    switch (RENDER_MODE.value) {
       case 'JSON':
         // nothing
         break;
       
       case 'Text-ish':
         if (textSecretlyJson && ('fallbackFrom' in parsedJson)) {
-          render_mode.value = 'JSON';
+          RENDER_MODE.value = 'JSON';
         } else {
           // nothing
         }
@@ -416,13 +435,13 @@ let setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
 
 let reloadPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   'reloadPseudoRawData',
-  reload_pseudo_raw_data_btn,
+  RELOAD_PSEUDO_RAW_DATA_BTN,
   async () => {
     let storageData = await getPseudoRawDataFromStorage();
     
     let textValue;
     
-    switch (render_mode.value) {
+    switch (RENDER_MODE.value) {
       case 'JSON':
         textValue = prettifyJson(storageData);
         break;
@@ -441,14 +460,14 @@ let reloadPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
         break;
     }
     
-    pseudo_raw_data_text.value = textValue;
+    PSEUDO_RAW_DATA_TEXT.value = textValue;
   }
 );
 
 function editPageScrollToTop() {
-  scrollToTop(pseudo_raw_data_text);
+  scrollToTop(PSEUDO_RAW_DATA_TEXT);
 }
 
 function editPageScrollToBottom() {
-  scrollToBottom(pseudo_raw_data_text);
+  scrollToBottom(PSEUDO_RAW_DATA_TEXT);
 }

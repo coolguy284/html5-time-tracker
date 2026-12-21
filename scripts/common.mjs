@@ -166,12 +166,3 @@ export function normalizeSlice(start, end, length) {
   
   return [start, end];
 }
-
-// todo:
-// toggleEventsSet
-// eventMappings
-// eventPriorities
-// MULTI_EVENT_SPLIT
-// EVENT_MAPPINGS_DEFAULT_EVENT_GROUP
-// EVENT_MAPPINGS_DEFAULT_EVENT_GROUP_COLOR
-// EVENT_NOTHING

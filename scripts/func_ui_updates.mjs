@@ -346,7 +346,7 @@ function updateChartsSectionRenderingOnly() {
   updateAllStatsDisplay();
 }
 
-function updateTableAndWeekStatsDisplay() {
+export function updateTableAndWeekStatsDisplay() {
   let weekData = parsedEvents.weekly_stats[week_picker_div_select.value];
   
   let startDayMiddleMillis = new Date(weekData[0]).getTime() + 12 * 3600 * 1000;

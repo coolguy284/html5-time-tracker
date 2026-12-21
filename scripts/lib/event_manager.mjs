@@ -448,5 +448,3 @@ export class EventManager {
     return this.#jsEventTarget.dispatchEvent(evt);
   }
 }
-
-// TODO: deepClone, normalizeSlice, dateStringToDate
