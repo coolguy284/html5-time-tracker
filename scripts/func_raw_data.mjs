@@ -1,3 +1,42 @@
+import {
+  RAW_DATA_CREATE_BTN,
+  RAW_DATA_HIDDEN_TEXT,
+  RAW_DATA_HIDE_DATA,
+  RAW_DATA_IMPORT_FROM_FILE_BTN,
+  RAW_DATA_IMPORT_FROM_FILE_2_BTN,
+  RAW_DATA_LOAD_BTN,
+  RAW_DATA_LOAD_IN_MEM_DATA_BTN,
+  RAW_DATA_PRETTIFY_LINE_LIMIT,
+  RAW_DATA_SAVE_BTN,
+  RAW_DATA_SAVE_IN_MEM_DATA_BTN,
+  RAW_DATA_TEXT,
+} from './constant_elems.mjs';
+import {
+  codePointArrayToUtf16BEString,
+  codePointArrayToUtf8Bytes,
+  packedUtf16BEToUint8Array,
+  uint8ArrayToPackedUtf16BE,
+  uint8ArrayToUtf16BE,
+  utf16BEStringToCodePointArray,
+  utf16BEToUint8Array,
+  utf8BytesToCodePointArray,
+  utf8BytesToJsString,
+} from './lib/binary.mjs';
+import { dispatchStorageUpdate } from './func_events.mjs';
+import {
+  exportDataToFile,
+  importDataFromFile,
+} from './lib/file_import_export.mjs';
+import {
+  asyncManager,
+  eventManager,
+  storageManager,
+} from './globals.mjs';
+import {
+  scrollToBottom,
+  scrollToTop,
+} from './lib/ui/funcs.mjs';
+
 class RawDataTextHiderAccessor {
   #internalValue = null;
   
@@ -6,30 +45,30 @@ class RawDataTextHiderAccessor {
   }
   
   get() {
-    if (raw_data_hide_data.checked) {
+    if (RAW_DATA_HIDE_DATA.checked) {
       return this.#internalValue;
     } else {
-      return raw_data_text.value;
+      return RAW_DATA_TEXT.value;
     }
   }
   
   set(value) {
-    if (raw_data_hide_data.checked) {
+    if (RAW_DATA_HIDE_DATA.checked) {
       this.#internalValue = value;
     } else {
-      raw_data_text.value = value;
+      RAW_DATA_TEXT.value = value;
     }
   }
   
   updateHidden() {
-    if (raw_data_hide_data.checked) {
+    if (RAW_DATA_HIDE_DATA.checked) {
       if (this.#internalValue == null) {
-        this.#internalValue = raw_data_text.value;
-        raw_data_text.value = RAW_DATA_HIDDEN_TEXT;
+        this.#internalValue = RAW_DATA_TEXT.value;
+        RAW_DATA_TEXT.value = RAW_DATA_HIDDEN_TEXT;
       }
     } else {
       if (this.#internalValue != null) {
-        raw_data_text.value = this.#internalValue;
+        RAW_DATA_TEXT.value = this.#internalValue;
         this.#internalValue = null;
       }
     }
@@ -39,7 +78,7 @@ class RawDataTextHiderAccessor {
 let rawDataTextValue = new RawDataTextHiderAccessor();
 
 function getRawDataTextValue() {
-  if (raw_data_text.style.display == 'none') {
+  if (RAW_DATA_TEXT.style.display == 'none') {
     return null;
   } else {
     let value = rawDataTextValue.get();
@@ -65,7 +104,7 @@ function getRawDataTextValue() {
 }
 
 function getRawDataTextStatus() {
-  if (raw_data_text.style.display == 'none') {
+  if (RAW_DATA_TEXT.style.display == 'none') {
     return null;
   } else {
     let value = rawDataTextValue.get();
@@ -81,7 +120,7 @@ function getRawDataTextStatus() {
 }
 
 function getRawDataTextValueAsUTF8Only() {
-  if (raw_data_text.style.display == 'none') {
+  if (RAW_DATA_TEXT.style.display == 'none') {
     throw new Error('rawdata not utf-8');
   } else {
     let value = rawDataTextValue.get();
@@ -100,7 +139,7 @@ function getRawDataTextValueAsUTF8Only() {
 
 function setRawDataTextValue(value) {
   if (value == null) {
-    raw_data_text.style.display = 'none';
+    RAW_DATA_TEXT.style.display = 'none';
     
     rawDataTextValue.set('');
   } else {
@@ -118,7 +157,7 @@ function setRawDataTextValue(value) {
       rawDataTextValue.set(value);
     }
     
-    raw_data_text.style.display = '';
+    RAW_DATA_TEXT.style.display = '';
   }
 }
 
@@ -132,7 +171,7 @@ function setRawDataTextValueAsUTF8Only(value) {
 
 let rawDataSave = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataSave',
-  raw_data_save_btn,
+  RAW_DATA_SAVE_BTN,
   async () => {
     let textValue = getRawDataTextValue();
     
@@ -145,7 +184,7 @@ let rawDataSave = asyncManager.wrapAsyncFunctionWithButton(
 
 let rawDataLoad = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataLoad',
-  raw_data_load_btn,
+  RAW_DATA_LOAD_BTN,
   async () => {
     if (!(await storageManager.dataIsStored())) {
       setRawDataTextValue(null);
@@ -157,7 +196,7 @@ let rawDataLoad = asyncManager.wrapAsyncFunctionWithButton(
 
 let rawDataCreate = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataCreate',
-  raw_data_create_btn,
+  RAW_DATA_CREATE_BTN,
   async () => {
     if (!(await storageManager.dataIsStored())) {
       await storageManager.setDataAsUtf16('');
@@ -215,7 +254,7 @@ function rawDataExportToFileUTF16BEToUTF8() {
 
 let rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFile',
-  [raw_data_import_from_file_btn, raw_data_import_from_file_2_btn],
+  [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_2_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
@@ -237,7 +276,7 @@ let rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
 
 let rawDataImportFromFileUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFileUTF8ToUTF16BE',
-  [raw_data_import_from_file_btn, raw_data_import_from_file_2_btn],
+  [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_2_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
@@ -297,6 +336,7 @@ function rawDataPrettify() {
     switch (getRawDataTextStatus()) {
       case null:
         alert('Error: raw data nonexistent');
+        break;
       
       case 'text': {
         let json;
@@ -340,6 +380,7 @@ function rawDataCondensify() {
     switch (getRawDataTextStatus()) {
       case null:
         alert('Error: raw data nonexistent');
+        break;
       
       case 'text': {
         let json;
@@ -383,6 +424,7 @@ function rawDataValidate() {
     switch (getRawDataTextStatus()) {
       case null:
         alert('Error: raw data nonexistent');
+        break;
       
       case 'text':
         try {
@@ -412,16 +454,16 @@ function rawDataValidate() {
 }
 
 function rawDataScrollToTop() {
-  scrollToTop(raw_data_text);
+  scrollToTop(RAW_DATA_TEXT);
 }
 
 function rawDataScrollToBottom() {
-  scrollToBottom(raw_data_text);
+  scrollToBottom(RAW_DATA_TEXT);
 }
 
 let rawDataSaveInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataSaveInMemoryData',
-  raw_data_save_in_mem_data_btn,
+  RAW_DATA_SAVE_IN_MEM_DATA_BTN,
   async () => {
     await eventManager.saveOrCreateNew();
   }
@@ -429,7 +471,7 @@ let rawDataSaveInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
 
 let rawDataLoadInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataLoadInMemoryData',
-  raw_data_load_in_mem_data_btn,
+  RAW_DATA_LOAD_IN_MEM_DATA_BTN,
   async () => {
     await eventManager.loadFromMediumOrFillWithDefault();
   }

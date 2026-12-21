@@ -304,7 +304,7 @@ let requestPersistence = asyncManager.wrapAsyncFunction({
   }
 });
 
-function dispatchStorageUpdate() {
+export function dispatchStorageUpdate() {
   globalEventTarget.dispatchEvent(new CustomEvent('storageUpdate'));
 }
 

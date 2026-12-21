@@ -1,7 +1,7 @@
 import { jsStringToUtf8Bytes } from './binary.mjs';
 
 // data can be a uint8array or a string (which will be utf-8 encoded)
-function exportDataToFile(data, filename) {
+export function exportDataToFile(data, filename) {
   let uint8Array;
   
   if (typeof data == 'string') {
@@ -19,7 +19,7 @@ function exportDataToFile(data, filename) {
   anchorTag.click();
 }
 
-async function importDataFromFile() {
+export async function importDataFromFile() {
   // https://stackoverflow.com/questions/16215771/how-to-open-select-file-dialog-via-js/40971885#40971885
   
   let inputTag = document.createElement('input');
