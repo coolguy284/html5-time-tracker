@@ -1,3 +1,31 @@
+import { dateToFullString } from './common.mjs';
+import {
+  BOTH_PURGES_BTN,
+  DUPLICATE_EVT_BACKWARDS_BTN,
+  PURGE_BACKTEMPORAL_ENTRIES_BTN,
+  PURGE_REMOVED_ENTRIES_BTN,
+  REMOVE_LAST_EVT_BTN,
+  SET_LAST_EVT_ANNOTATION_BTN,
+  STORAGE_MEDIUM_SELECT,
+  STORAGE_VERSION_SELECT,
+  UNREMOVE_LAST_EVT_BTN,
+} from './constant_elems.mjs';
+import {
+  EVENT_NOTHING,
+  EVENT_UNLOGGED,
+  MULTI_EVENT_SPLIT,
+  SESSIONSTORAGE_STORAGE_UPDATE_KEY,
+} from './constants.mjs';
+import { addEventButtonIfNotAlready } from './func_ui_updates.mjs';
+import {
+  asyncManager,
+  eventManager,
+  globalEventTarget,
+  storageManager,
+  toggleInputs,
+  toggleInputsObject,
+} from './globals.mjs';
+
 async function addEvent(elem) {
   // get data
   
@@ -64,7 +92,7 @@ async function addEvent(elem) {
 
 let removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'removeLastEvent',
-  remove_last_evt_btn,
+  REMOVE_LAST_EVT_BTN,
   async () => {
     let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
     
@@ -78,7 +106,7 @@ let removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
 
 let unRemoveLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'unRemoveLastEvent',
-  unremove_last_evt_btn,
+  UNREMOVE_LAST_EVT_BTN,
   async () => {
     let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
     let numEvents = await eventManager.getNumEvents();
@@ -94,7 +122,7 @@ let unRemoveLastEvent = asyncManager.wrapAsyncFunctionWithButton(
 // removes events that are invisible
 let purgeRemovedEntries = asyncManager.wrapAsyncFunctionWithButton(
   'purgeRemovedEntries',
-  purge_removed_entries_btn,
+  PURGE_REMOVED_ENTRIES_BTN,
   async suppressUIUpdate => {
     if (!suppressUIUpdate && !confirm('Are you sure?')) return;
     
@@ -105,7 +133,7 @@ let purgeRemovedEntries = asyncManager.wrapAsyncFunctionWithButton(
 // removes events where a future event has a smaller date/time than a past one
 let purgeBacktemporalEntries = asyncManager.wrapAsyncFunctionWithButton(
   'purgeBacktemporalEntries',
-  purge_backtemporal_entries_btn,
+  PURGE_BACKTEMPORAL_ENTRIES_BTN,
   async suppressUIUpdate => {
     if (!suppressUIUpdate && !confirm('Are you sure?')) return;
     
@@ -115,7 +143,7 @@ let purgeBacktemporalEntries = asyncManager.wrapAsyncFunctionWithButton(
 
 let bothPurgeEntries = asyncManager.wrapAsyncFunctionWithButton(
   'bothPurgeEntries',
-  both_purges_btn,
+  BOTH_PURGES_BTN,
   async () => {
     if (!confirm('Are you sure?')) return;
     
@@ -126,7 +154,7 @@ let bothPurgeEntries = asyncManager.wrapAsyncFunctionWithButton(
 
 let duplicateEventBackwards = asyncManager.wrapAsyncFunctionWithButton(
   'duplicateEventBackwards',
-  duplicate_evt_backwards_btn,
+  DUPLICATE_EVT_BACKWARDS_BTN,
   async () => {
     let minutesBack = Number(prompt('Minutes back?'));
     
@@ -150,7 +178,7 @@ let duplicateEventBackwards = asyncManager.wrapAsyncFunctionWithButton(
 
 let setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
   'setLastEventAnnotation',
-  set_last_evt_annotation_btn,
+  SET_LAST_EVT_ANNOTATION_BTN,
   async () => {
     let annotation = prompt('Annotation?');
     
@@ -173,7 +201,7 @@ let setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
 );
 
 function updateStorageMedium() {
-  switch (storage_medium_select.value) {
+  switch (STORAGE_MEDIUM_SELECT.value) {
     case 'LocalStorage':
       storageManager.setMediumFormat('LocalStorage');
       break;
@@ -186,9 +214,9 @@ function updateStorageMedium() {
 
 let updateStorageVersion = asyncManager.wrapAsyncFunctionWithButton(
   'updateStorageVersion',
-  storage_version_select,
+  STORAGE_VERSION_SELECT,
   async () => {
-    switch (storage_version_select.value) {
+    switch (STORAGE_VERSION_SELECT.value) {
       case 'V1':
         await eventManager.setMediumVer({
           major: 1,

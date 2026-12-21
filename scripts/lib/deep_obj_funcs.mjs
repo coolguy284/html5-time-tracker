@@ -25,7 +25,7 @@ export function deepClone(obj) {
   }
 }
 
-function deepEqual(obj1, obj2) {
+export function deepEqual(obj1, obj2) {
   if (typeof obj1 != typeof obj2) {
     return false;
   }

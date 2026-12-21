@@ -259,7 +259,7 @@ function getAllEventsFromEventButtonsList(currentEventButtons, eventsWithButtons
   return eventsWithButtons;
 }
 
-async function addEventButtonIfNotAlready(eventName, categoryPath) {
+export async function addEventButtonIfNotAlready(eventName, categoryPath) {
   let currentEventButtons = await eventManager.getEventButtons();
   
   let eventsWithButtons = getAllEventsFromEventButtonsList(currentEventButtons);

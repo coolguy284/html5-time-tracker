@@ -2,6 +2,7 @@ import {
   EDIT_SHOW_EVENTS,
   EDIT_SHOW_OTHER_DATA,
   PSEUDO_RAW_DATA_TEXT,
+  RELOAD_PSEUDO_RAW_DATA_BTN,
   RENDER_MODE,
   SET_PSEUDO_RAW_DATA_BTN,
 } from './constant_elems.mjs';
@@ -12,6 +13,7 @@ import {
   eventManager,
 } from './globals.mjs';
 import { prettifyJson } from './func_raw_data.mjs';
+import { deepEqual } from './lib/deep_obj_funcs.mjs';
 import {
   scrollToBottom,
   scrollToTop,
