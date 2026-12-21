@@ -113,7 +113,7 @@ let allStorageErrorPrinted = false;
 
 let storageManager = new StorageManager();
 let eventManager = new EventManager(storageManager);
-let criticalCodeManager = new CriticalCodeManager();
+export const criticalCodeManager = new CriticalCodeManager();
 let asyncManager = new AsyncManager();
 let storageUsedMeter = new StorageMeterManager(
   {

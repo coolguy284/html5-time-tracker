@@ -1,3 +1,6 @@
+import { LOCALSTORAGE_MAIN_STORAGE_KEY } from '../constants.mjs';
+import { localStorageReport } from './localstorage_info.mjs';
+
 class StorageManager {
   static getDefaultMediumFormat() {
     return 'LocalStorage';
@@ -64,9 +67,9 @@ class StorageManager {
   }
   
   async getUsedSizeInChars() {
-    let textValue = await storageManager.getDataAsUtf16();
+    let textValue = await this.getDataAsUtf16();
     
-    switch (await storageManager.getDataFormatInMedium()) {
+    switch (await this.getDataFormatInMedium()) {
       case 'text':
         return textValue.length;
       
@@ -82,9 +85,9 @@ class StorageManager {
   }
   
   async getUsedSizeInBytes() {
-    let textValue = await storageManager.getDataAsUtf16();
+    let textValue = await this.getDataAsUtf16();
     
-    switch (await storageManager.getDataFormatInMedium()) {
+    switch (await this.getDataFormatInMedium()) {
       case 'text':
         return textValue.length * 2;
       

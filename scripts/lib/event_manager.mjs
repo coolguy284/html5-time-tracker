@@ -1,3 +1,10 @@
+import {
+  dateStringToDate,
+  dateToFullString,
+  normalizeSlice,
+} from '../common.mjs';
+import { EVENT_NOTHING } from '../constants.mjs';
+import { deepClone } from './deep_obj_funcs.mjs';
 import { VersionTransmuter } from './version_transmuter.mjs';
 
 export class EventManager {

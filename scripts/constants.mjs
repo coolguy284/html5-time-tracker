@@ -7,7 +7,7 @@ let MULTI_EVENT_SPLIT = ' | ';
 export const EVENT_INITIAL_TIMESTAMP = new Date('2023-08-23').getTime();
 
 // storage constants
-let LOCALSTORAGE_MAIN_STORAGE_KEY = 'html5_time_planner_events_arr';
+export const LOCALSTORAGE_MAIN_STORAGE_KEY = 'html5_time_planner_events_arr';
 let SESSIONSTORAGE_STORAGE_UPDATE_KEY = 'html5_time_planner_storage_update';
 let OPFS_MAIN_FOLDER = 'html5_time_planner';
 let OPFS_MAIN_STORAGE_FILE = 'events_arr';

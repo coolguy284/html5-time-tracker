@@ -1,4 +1,4 @@
-function deepClone(obj) {
+export function deepClone(obj) {
   switch (typeof obj) {
     case 'undefined':
     case 'boolean':

@@ -1,9 +1,4 @@
 import {
-  codePointArrayToUtf16BEString,
-  packedUtf16BEToUint8Array,
-  utf8BytesToCodePointArray,
-} from './binary.mjs';
-import {
   dateStringToDate,
   dateStringToTZOffset,
   dateToFullStringWithOffset,
@@ -14,6 +9,15 @@ import {
   EVENT_NOTHING,
   PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT,
 } from '../constants.mjs';
+import { CSS_COLORS_LIST } from '../constant_css_colors.mjs';
+import {
+  codePointArrayToUtf16BEString,
+  codePointArrayToUtf8Bytes,
+  packedUtf16BEToUint8Array,
+  uint8ArrayToPackedUtf16BE,
+  utf16BEStringToCodePointArray,
+  utf8BytesToCodePointArray,
+} from './binary.mjs';
 
 export class VersionTransmuter {
   #data = null;

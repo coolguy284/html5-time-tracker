@@ -60,7 +60,7 @@ async function findMaxValidInputOfFunc(inputFunc, maxValue, progressFunc) {
     if (inputFunc(upperBound)) {
       lowerBound = upperBound;
     } else {
-      upperBound = lowerBound;
+      // upperBound = lowerBound;
     }
   }
   
@@ -159,7 +159,7 @@ async function localStorageTest_FillCache_Internal(progressFunc) {
   
   if (progressFunc) progressFunc(`(4/5) utf-16 all chars check`);
   
-  if (result = localStorageStoresExactly(everyCharCode)) {
+  if ((result = localStorageStoresExactly(everyCharCode)) != null) {
     localStorage[LOCALSTORAGE_INSANE_KEY] = `LocalStorage does not perfectly preserve utf-16 strings\n${result}`;
     if (LOCALSTORAGE_TOTAL_SIZE_KEY in localStorage) delete localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY];
     return;
@@ -169,7 +169,7 @@ async function localStorageTest_FillCache_Internal(progressFunc) {
   
   if (progressFunc) progressFunc(`(5/5) utf-16 invalid surrogate check`);
   
-  if (result = localStorageStoresExactly(invalidSurrogatePair)) {
+  if ((result = localStorageStoresExactly(invalidSurrogatePair)) != null) {
     localStorage[LOCALSTORAGE_INSANE_KEY] = `LocalStorage does not perfectly preserve utf-16 strings\n${result}`;
     if (LOCALSTORAGE_TOTAL_SIZE_KEY in localStorage) delete localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY];
     return;
@@ -251,7 +251,7 @@ async function getTotalLocalStorageSizeInChars() {
 }
 
 // same as above but stores total size of localstorage in a localstorage entry so it doesn't need to be tested again
-async function localStorageReport(progressFunc) {
+export async function localStorageReport(progressFunc) {
   let totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
   
   if (!Number.isSafeInteger(totalChars)) {

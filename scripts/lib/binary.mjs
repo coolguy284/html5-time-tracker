@@ -9,7 +9,7 @@ function binaryStringToUint8Array(inputString) {
 // converts a uint8array to a utf16be string
 // each char code corresponds to 2 bytes, big endian
 // string has 0 or 1 added to beginning, depending on if the input array has an even (0) or odd (1) number of bytes
-function uint8ArrayToPackedUtf16BE(inputArray) {
+export function uint8ArrayToPackedUtf16BE(inputArray) {
   // array for string output
   const charArray = [];
   
@@ -136,7 +136,7 @@ function codePointToSurrogatePair(codePoint) {
   return [0xd800 + Math.floor(adjustedCodePoint / 1024), 0xdc00 + adjustedCodePoint % 1024];
 }
 
-function utf16BEStringToCodePointArray(utf16String) {
+export function utf16BEStringToCodePointArray(utf16String) {
   // surrogates: d800-dbff dc00-dfff (1024 is the range of each)
   
   const codePointArray = [];
@@ -205,7 +205,7 @@ export function codePointArrayToUtf16BEString(codePointArray) {
   return utf16StringArray.join('');
 }
 
-function codePointArrayToUtf8Bytes(codePointArray) {
+export function codePointArrayToUtf8Bytes(codePointArray) {
   const utf8Bytes = [];
   
   for (const codePoint of codePointArray) {
