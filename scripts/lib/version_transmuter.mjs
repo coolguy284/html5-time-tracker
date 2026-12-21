@@ -7,6 +7,7 @@ import {
   EVENT_INITIAL_TIMESTAMP,
   EVENT_MAPPINGS_DEFAULT_EVENT_GROUP,
   EVENT_NOTHING,
+  MULTI_EVENT_SPLIT,
   PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT,
 } from '../constants.mjs';
 import { CSS_COLORS_LIST } from '../constant_css_colors.mjs';
@@ -981,10 +982,10 @@ export class VersionTransmuter {
   }
   
   static transitionHasDataLoss(oldVersion, newVersion) {
-    const oldVersionIndex = VersionTransmuter.#getVersionIndex(oldVersion.major, oldVersion.minor);
+    let oldVersionIndex = VersionTransmuter.#getVersionIndex(oldVersion.major, oldVersion.minor);
     const newVersionIndex = VersionTransmuter.#getVersionIndex(newVersion.major, newVersion.minor);
     
-    const worstPossibleDataLossNum = 0;
+    let worstPossibleDataLossNum = 0;
     
     if (oldVersionIndex < newVersionIndex) {
       while (oldVersionIndex < newVersionIndex) {

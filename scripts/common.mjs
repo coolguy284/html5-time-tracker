@@ -1,4 +1,15 @@
-import { MULTI_EVENT_SPLIT } from './constants.mjs';
+import { EVENT_MAPPINGS_SELECT } from './constant_elems.mjs';
+import {
+  EVENT_MAPPINGS_DEFAULT_EVENT_GROUP,
+  EVENT_MAPPINGS_DEFAULT_EVENT_GROUP_COLOR,
+  EVENT_NOTHING,
+  MULTI_EVENT_SPLIT,
+} from './constants.mjs';
+import {
+  eventPriorities,
+  eventMappings,
+  toggleEventsSet,
+} from './globals.mjs';
 
 export function dateToFullString(dateObj) {
   return `${dateObj.getFullYear()}-${(dateObj.getMonth() + 1 + '').padStart(2, '0')}-${(dateObj.getDate() + '').padStart(2, '0')} ${((dateObj.getHours() % 12 + 11) % 12 + 1 + '').padStart(2, '0')}:${(dateObj.getMinutes() + '').padStart(2, '0')}:${(dateObj.getSeconds() + '').padStart(2, '0')}.${(dateObj.getMilliseconds() + '').padStart(3, '0')} ${dateObj.getHours() >= 12 ? 'PM' : 'AM'} UTC${dateObj.getTimezoneOffset() > 0 ? '-' : '+'}${(Math.floor(Math.abs(dateObj.getTimezoneOffset()) / 60) + '').padStart(2, '0')}:${(Math.abs(dateObj.getTimezoneOffset()) % 60 + '').padStart(2, '0')}`;
@@ -69,7 +80,7 @@ function getEvents(eventName) {
 }
 
 function getEventGroups(eventName) {
-  const eventToGroupMapping = eventMappings[event_mappings_select.value].eventToGroup;
+  const eventToGroupMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].eventToGroup;
   
   return getEvents(eventName).map(eventNameEntry => {
     if (eventNameEntry in eventToGroupMapping) {
@@ -81,7 +92,7 @@ function getEventGroups(eventName) {
 }
 
 function getEventGroup(eventNameSingle) {
-  const eventToGroupMapping = eventMappings[event_mappings_select.value].eventToGroup;
+  const eventToGroupMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].eventToGroup;
   
   if (eventNameSingle in eventToGroupMapping) {
     return eventToGroupMapping[eventNameSingle];
@@ -104,7 +115,7 @@ function getEventGroupColors(groupNames) {
 }
 
 function getEventGroupColor(groupName) {
-  const groupToColorMapping = eventMappings[event_mappings_select.value].groupToColor;
+  const groupToColorMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].groupToColor;
   
   if (groupName in groupToColorMapping) {
     return groupToColorMapping[groupName];

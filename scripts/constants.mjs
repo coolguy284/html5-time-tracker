@@ -2,8 +2,8 @@
 export const EVENT_NOTHING = 'Nothing';
 let EVENT_UNLOGGED = 'Unlogged';
 export const EVENT_MAPPINGS_DEFAULT_EVENT_GROUP = 'Default';
-let EVENT_MAPPINGS_DEFAULT_EVENT_GROUP_COLOR = 'black';
-let MULTI_EVENT_SPLIT = ' | ';
+export const EVENT_MAPPINGS_DEFAULT_EVENT_GROUP_COLOR = 'black';
+export const MULTI_EVENT_SPLIT = ' | ';
 export const EVENT_INITIAL_TIMESTAMP = new Date('2023-08-23').getTime();
 
 // storage constants

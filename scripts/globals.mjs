@@ -98,13 +98,18 @@ export const parsedEvents = {
 
 
 let tableTds = Array.from(schedule_table_main_section.children).slice(1);
-let toggleInputs = [];
-let toggleInputsObject = {};
-let toggleEventsSet = new Set();
+export const toggleInputs = [];
+export let toggleInputsObject = {};
+export let toggleEventsSet = new Set();
 let eventButtons = {};
-let eventPriorities = {};
-let eventMappings = {};
+export const eventPriorities = {};
+export const eventMappings = {};
 let currentHighlightedEvent = null;
+
+export function recalculateToggleInputsVars() {
+  toggleInputsObject = Object.fromEntries(toggleInputs);
+  toggleEventsSet = new Set(toggleInputs.map(x => x[0]));
+}
 
 
 let storageErrorPrinted = false;

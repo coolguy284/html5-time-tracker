@@ -8,3 +8,5 @@ export const SET_PSEUDO_RAW_DATA_BTN = set_pseudo_raw_data_btn;
 export const PSEUDO_RAW_DATA_TEXT = pseudo_raw_data_text;
 export const RENDER_MODE = render_mode;
 export const RELOAD_PSEUDO_RAW_DATA_BTN = reload_pseudo_raw_data_btn;
+export const CURRENT_EVENT_TEXT = current_event_text;
+export const EVENT_MAPPINGS_SELECT = event_mappings_select;

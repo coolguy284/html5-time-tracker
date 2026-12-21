@@ -1,3 +1,5 @@
+import { jsStringToUtf8Bytes } from './binary.mjs';
+
 // data can be a uint8array or a string (which will be utf-8 encoded)
 function exportDataToFile(data, filename) {
   let uint8Array;

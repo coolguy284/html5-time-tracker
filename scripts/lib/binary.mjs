@@ -406,7 +406,7 @@ export function utf8BytesToCodePointArray(utf8Bytes) {
   return codePointArray;
 }
 
-function jsStringToUtf8Bytes(inputString) {
+export function jsStringToUtf8Bytes(inputString) {
   return codePointArrayToUtf8Bytes(utf16BEStringToCodePointArray(inputString));
 }
 

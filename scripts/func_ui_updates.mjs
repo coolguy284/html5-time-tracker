@@ -1,9 +1,16 @@
+import { CURRENT_EVENT_TEXT } from './constant_elems.mjs';
+import {
+  eventManager,
+  recalculateToggleInputsVars,
+  toggleInputs,
+} from './globals.mjs';
+
 // top banner update
 
 async function updateTopBanner() {
   let latestEventName = (await eventManager.getLatestVisibleEvent())?.[1] ?? 'None';
   
-  current_event_text.textContent = latestEventName;
+  CURRENT_EVENT_TEXT.textContent = latestEventName;
 }
 
 // main > events page updates
@@ -13,7 +20,7 @@ async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
     parentElem = events_section_div;
     eventButtonsSubset = await eventManager.getEventButtons();
     
-    toggleInputs = [];
+    toggleInputs.length = 0;
     eventButtons = {};
     currentHighlightedEvent = null;
   }
@@ -91,8 +98,7 @@ async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
   }
   
   if (parentElem == events_section_div) {
-    toggleInputsObject = Object.fromEntries(toggleInputs);
-    toggleEventsSet = new Set(toggleInputs.map(x => x[0]));
+    recalculateToggleInputsVars();
   
     await updateCurrentEventCheckboxes();
     await updateCurrentEventButtonHighlight();
