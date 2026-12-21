@@ -87,7 +87,7 @@
     ],
   }
 */
-let parsedEvents = {
+export const parsedEvents = {
   day_events: new Map(),
   weekly_stats: [],
   monthly_stats: [],
@@ -112,7 +112,7 @@ let allStorageErrorPrinted = false;
 
 
 let storageManager = new StorageManager();
-let eventManager = new EventManager(storageManager);
+export const eventManager = new EventManager(storageManager);
 export const criticalCodeManager = new CriticalCodeManager();
 let asyncManager = new AsyncManager();
 let storageUsedMeter = new StorageMeterManager(

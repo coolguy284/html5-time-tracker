@@ -1,4 +1,4 @@
-export let CSS_COLORS_LIST = [
+export const CSS_COLORS_LIST = [
   // https://www.w3.org/wiki/CSS/Properties/color/keywords
   
   // basic

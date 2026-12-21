@@ -1,3 +1,14 @@
+import {
+  dateStringToDate,
+  dateToDateString,
+  dateToFullString,
+} from './common.mjs';
+import { WEEK_PICKER_DIV_SELECT } from './constant_elems.mjs';
+import {
+  eventManager,
+  parsedEvents,
+} from './globals.mjs';
+
 function getBeginningOfDayMilliseconds(dateStr) {
   return new Date(dateStr.split(' ')[0] + ' 00:00').getTime();
 }
@@ -231,7 +242,7 @@ function fillParsedMonths(eventsArr) {
     
     parsedEvents.monthly_stats.push([
       monthStartDateStr,
-      eventStatsMapToArr(getEventStatsMap(weekMiddleMillis, monthDays)),
+      eventStatsMapToArr(getEventStatsMap(monthMiddleMillis, monthDays)),
     ]);
   }
 }
@@ -276,15 +287,15 @@ async function fillParsedEvents() {
 }
 
 function decreaseWeek() {
-  if (week_picker_div_select.value > 0) {
-    week_picker_div_select.value--;
+  if (WEEK_PICKER_DIV_SELECT.value > 0) {
+    WEEK_PICKER_DIV_SELECT.value--;
     updateTableAndWeekStatsDisplay();
   }
 }
 
 function increaseWeek() {
-  if (week_picker_div_select.value < parsedEvents.weekly_stats.length - 1) {
-    week_picker_div_select.value++;
+  if (WEEK_PICKER_DIV_SELECT.value < parsedEvents.weekly_stats.length - 1) {
+    WEEK_PICKER_DIV_SELECT.value++;
     updateTableAndWeekStatsDisplay();
   }
 }
