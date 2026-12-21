@@ -1,6 +1,29 @@
+import {
+  DELETE_ALL_DATA_BTN,
+  EXPORT_DATA_2_BTN,
+  EXPORT_DATA_BTN,
+  IMPORT_DATA_2_BTN,
+  IMPORT_DATA_BTN,
+} from './constant_elems.mjs';
+import { dispatchStorageUpdate } from './func_events.mjs';
+import {
+  asyncManager,
+  eventManager,
+  storageManager,
+} from './globals.mjs';
+import {
+  utf8BytesToJsString,
+  uint8ArrayToPackedUtf16BE,
+  uint8ArrayToUtf16BE,
+} from './lib/binary.mjs';
+import {
+  exportDataToFile,
+  importDataFromFile,
+} from './lib/file_import_export.mjs';
+
 let settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportData',
-  [export_data_btn, export_data_2_btn],
+  [EXPORT_DATA_BTN, EXPORT_DATA_2_BTN],
   async () => {
     let textValue = await storageManager.getDataAsUtf16();
     
@@ -20,7 +43,7 @@ let settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportDataUTF16BEToUTF8',
-  [export_data_btn, export_data_2_btn],
+  [EXPORT_DATA_BTN, EXPORT_DATA_2_BTN],
   async () => {
     let textValue = await storageManager.getDataAsUtf16();
     
@@ -36,7 +59,7 @@ let settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportData',
-  [import_data_btn, import_data_2_btn],
+  [IMPORT_DATA_BTN, IMPORT_DATA_2_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
@@ -59,7 +82,7 @@ let settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportDataUTF8ToUTF16BE',
-  [import_data_btn, import_data_2_btn],
+  [IMPORT_DATA_BTN, IMPORT_DATA_2_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
@@ -79,7 +102,7 @@ let settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsDeleteAllData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsDeleteAllData',
-  delete_all_data_btn,
+  DELETE_ALL_DATA_BTN,
   async () => {
     if (!confirm('Are you sure?')) return;
     

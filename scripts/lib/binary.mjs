@@ -82,7 +82,7 @@ export function packedUtf16BEToUint8Array(inputString) {
 
 // converts a uint8array to a utf16be string
 // each char code corresponds to 2 bytes, big endian
-function uint8ArrayToUtf16BE(inputArray) {
+export function uint8ArrayToUtf16BE(inputArray) {
   // array for string output
   const charArray = [];
   
