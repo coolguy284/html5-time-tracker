@@ -11,7 +11,7 @@ import {
   SET_LAST_EVT_ANNOTATION_BTN,
   // STORAGE_MEDIUM_SELECT,
   STORAGE_VERSION_SELECT,
-  UNREMOVE_LAST_EVT_BTN,
+  UN_REMOVE_LAST_EVT_BTN,
 } from './constant_elems.mjs';
 import {
   EVENT_NOTHING,
@@ -109,7 +109,7 @@ export const removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
 
 export const unRemoveLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'unRemoveLastEvent',
-  UNREMOVE_LAST_EVT_BTN,
+  UN_REMOVE_LAST_EVT_BTN,
   async () => {
     let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
     let numEvents = await eventManager.getNumEvents();

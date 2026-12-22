@@ -73,7 +73,7 @@ import {
   WEEK_DECREASE_BTN,
   WEEK_INCREASE_BTN,
   WEEK_PICKER_DIV_SELECT,
-  UNREMOVE_LAST_EVT_BTN,
+  UN_REMOVE_LAST_EVT_BTN,
 } from './constant_elems.mjs';
 import {
   decreaseWeek,
@@ -153,7 +153,7 @@ export function initOnClick() {
     TABLE_COLLAPSE_MAIN_EVENT,
   ].forEach(elem => elem.addEventListener('change', () => { updateChartsSectionRenderingOnly(); }));
   REFRESH_CHARTS_BUTTON.addEventListener('click', () => { updateChartsSection(); });
-  UNREMOVE_LAST_EVT_BTN.addEventListener('click', () => { unRemoveLastEvent(); });
+  UN_REMOVE_LAST_EVT_BTN.addEventListener('click', () => { unRemoveLastEvent(); });
   REMOVE_LAST_EVT_BTN.addEventListener('click', () => { removeLastEvent(); });
   PURGE_REMOVED_ENTRIES_BTN.addEventListener('click', () => { purgeRemovedEntries(); });
   PURGE_BACKTEMPORAL_ENTRIES_BTN.addEventListener('click', () => { purgeBacktemporalEntries(); });
