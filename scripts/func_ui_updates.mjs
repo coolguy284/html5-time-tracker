@@ -437,7 +437,7 @@ function updateWeekSelect() {
   }
 }
 
-function updateChartsSectionRenderingOnly() {
+export function updateChartsSectionRenderingOnly() {
   updateTableAndWeekStatsDisplay();
   updateAllStatsDisplay();
 }
