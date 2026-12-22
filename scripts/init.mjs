@@ -1,7 +1,7 @@
 import {
   BUTTON_DEVELOPER_MODE,
-  EXIT_EXTRA_SETTINGS,
-  EXIT_EXTRA_SETTINGS_DETAILS,
+  EDIT_EXTRA_SETTINGS,
+  EDIT_EXTRA_SETTINGS_DETAILS,
   SCHEDULE_TABLE_MAIN_SECTION_TIMES_DIV,
 } from './constant_elems.mjs';
 import {
@@ -58,8 +58,8 @@ export function init() {
     }
   });
   
-  EXIT_EXTRA_SETTINGS_DETAILS.addEventListener('toggle', () => {
-    EXIT_EXTRA_SETTINGS.style.display = EXIT_EXTRA_SETTINGS_DETAILS.open ? '' : 'none';
+  EDIT_EXTRA_SETTINGS_DETAILS.addEventListener('toggle', () => {
+    EDIT_EXTRA_SETTINGS.style.display = EDIT_EXTRA_SETTINGS_DETAILS.open ? '' : 'none';
   });
   
   globalEventTarget.addEventListener('storageUpdate', async () => {

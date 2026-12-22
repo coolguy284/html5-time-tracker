@@ -196,8 +196,7 @@ export const rawDataLoad = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-//let rawDataCreate =
-asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataCreate = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataCreate',
   RAW_DATA_CREATE_BTN,
   async () => {

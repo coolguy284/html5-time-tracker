@@ -17,7 +17,7 @@ export const PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT = true;
 export const PAGE_MANAGER_HIDE_PAGE_ON_NULL = false;
 
 // page constants
-// let AUTO_GO_TO_BUTTON_DEVELOPER_PAGE = false;
+export const AUTO_GO_TO_BUTTON_DEVELOPER_PAGE = false;
 
 // page constants > scroll buttons
 export const SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT = 2000;
