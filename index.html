@@ -470,6 +470,7 @@
           
           <!--
           <h3 class = 'med_top_gap'>Storage Medium</h3>
+          TODO: Remoove the onchange and use addEventListener from within js:
           <select id = 'storage_medium_select' onchange = 'updateStorageMedium();'>
             <option selected>LocalStorage</option>
             <option>Origin Private File System</option>
@@ -601,11 +602,11 @@
     </div>
     
     <div id = 'bottom_menu_div' class = 'flex_row scroll'>
-      <button id = 'events_div_button' class = 'current_tab' onclick = 'switchPage(this);'>Events</button>
-      <button id = 'charts_div_button' onclick = 'switchPage(this);'>Charts</button>
-      <button id = 'data_div_button' onclick = 'switchPage(this);'>Data</button>
-      <button id = 'edit_div_button' onclick = 'switchPage(this);'>Edit</button>
-      <button id = 'extras_div_button' onclick = 'switchPage(this);'>Extras</button>
+      <button id = 'events_div_button' class = 'current_tab'>Events</button>
+      <button id = 'charts_div_button'>Charts</button>
+      <button id = 'data_div_button'>Data</button>
+      <button id = 'edit_div_button'>Edit</button>
+      <button id = 'extras_div_button'>Extras</button>
     </div>
     
     <script src = 'scripts/main.mjs' type = 'module'></script>

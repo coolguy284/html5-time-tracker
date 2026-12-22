@@ -18,6 +18,7 @@ import {
   EDIT_SHOW_EVENTS,
   EDIT_SHOW_OTHER_DATA,
   EVENT_MAPPINGS_SELECT,
+  EVENTS_DIV_BUTTON,
   EVENTS_SHOWN,
   EVENTS_SHOWN_CUSTOM,
   EXPORT_DATA_BTN,
@@ -216,6 +217,7 @@ export function initOnClick() {
   REQUEST_PERSISTENCE_BTN.addEventListener('click', () => { requestPersistence(); });
   BUTTON_DEVELOPER_MODE.addEventListener('change', () => { updateDisplayedButtons(); });
   [
+    EVENTS_DIV_BUTTON,
     CHARTS_DIV_BUTTON,
     DATA_DIV_BUTTON,
     EDIT_DIV_BUTTON,
