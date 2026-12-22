@@ -17,7 +17,6 @@ export const PURGE_BACKTEMPORAL_ENTRIES_BTN = purge_backtemporal_entries_btn;
 export const BOTH_PURGES_BTN = both_purges_btn;
 export const DUPLICATE_EVT_BACKWARDS_BTN = duplicate_evt_backwards_btn;
 export const SET_LAST_EVT_ANNOTATION_BTN = set_last_evt_annotation_btn;
-export const STORAGE_MEDIUM_SELECT = storage_medium_select;
 export const STORAGE_VERSION_SELECT = storage_version_select;
 export const RAW_DATA_HIDE_DATA = raw_data_hide_data;
 export const RAW_DATA_TEXT = raw_data_text;

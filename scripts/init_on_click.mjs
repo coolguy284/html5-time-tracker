@@ -151,7 +151,7 @@ export function initOnClick() {
     TABLE_COLLAPSE_NONE,
     TABLE_COLLAPSE_IDENTICAL_COLORS,
     TABLE_COLLAPSE_MAIN_EVENT,
-  ].map(elem => elem.addEventListener('change', () => { updateChartsSectionRenderingOnly(); }));
+  ].forEach(elem => elem.addEventListener('change', () => { updateChartsSectionRenderingOnly(); }));
   REFRESH_CHARTS_BUTTON.addEventListener('click', () => { updateChartsSection(); });
   UNREMOVE_LAST_EVT_BTN.addEventListener('click', () => { unRemoveLastEvent(); });
   REMOVE_LAST_EVT_BTN.addEventListener('click', () => { removeLastEvent(); });
@@ -166,14 +166,14 @@ export function initOnClick() {
     DATA_SECTION_SHOW_DUPLICATES,
     DATA_EVENTS_SHOWN,
     DATA_EVENTS_SHOWN_CUSTOM,
-  ].addEventListener('change', () => { updateDataSectionDisplay(); });
+  ].forEach(elem => elem.addEventListener('change', () => { updateDataSectionDisplay(); }));
   [
     EVENTS_SHOWN,
     EVENTS_SHOWN_CUSTOM,
     RENDER_MODE,
     EDIT_SHOW_EVENTS,
     EDIT_SHOW_OTHER_DATA,
-  ].addEventListener('change', () => { reloadPseudoRawData(); });
+  ].forEach(elem => elem.addEventListener('change', () => { reloadPseudoRawData(); }));
   EDIT_SCROLL_TO_TOP_BTN.addEventListener('click', () => { editPageScrollToTop(); });
   EDIT_SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { editPageScrollToBottom(); });
   RELOAD_PSEUDO_RAW_DATA_BTN.addEventListener('click', () => { reloadPseudoRawData(); });
@@ -189,7 +189,7 @@ export function initOnClick() {
     EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
     EXTRAS_PAGE_SETTINGS_RETURN_BTN,
     EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
-  ].map(elem => elem.addEventListener('click', () => { switchExtrasPage(elem); }));
+  ].forEach(elem => elem.addEventListener('click', () => { switchExtrasPage(elem); }));
   ALL_STORAGE_REFRESH_VIEW_BTN.addEventListener('click', () => { refreshAllStorageCapacityView(); });
   ALL_STORAGE_RECALCULATE_MAX_BTN.addEventListener('click', () => { resetAndRefreshAllStorageCapacityView(); });
   RAW_DATA_SAVE_BTN.addEventListener('click', () => { rawDataSave(); });
@@ -222,5 +222,5 @@ export function initOnClick() {
     DATA_DIV_BUTTON,
     EDIT_DIV_BUTTON,
     EXTRAS_DIV_BUTTON,
-  ].map(elem => elem.addEventListener('click', () => { switchPage(elem); }));
+  ].forEach(elem => elem.addEventListener('click', () => { switchPage(elem); }));
 }
