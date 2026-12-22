@@ -25,29 +25,29 @@ function getBeginningOfWeekMilliseconds(dateStr) {
   return getBeginningOfDayMilliseconds(dateToDateString(dateObject));
 }
 
-function getBeginningOfMonthMilliseconds(dateStr) {
-  let dateObject = new Date(dateStr + ' 00:00');
+// function getBeginningOfMonthMilliseconds(dateStr) {
+//   let dateObject = new Date(dateStr + ' 00:00');
   
-  dateObject.setDate(1);
+//   dateObject.setDate(1);
   
-  return getBeginningOfDayMilliseconds(dateToDateString(dateObject));
-}
+//   return getBeginningOfDayMilliseconds(dateToDateString(dateObject));
+// }
 
-function getBeginningOfYearMilliseconds(dateStr) {
-  let dateObject = new Date(dateStr + ' 00:00');
+// function getBeginningOfYearMilliseconds(dateStr) {
+//   let dateObject = new Date(dateStr + ' 00:00');
   
-  dateObject.setMonth(0);
-  dateObject.setDate(1);
+//   dateObject.setMonth(0);
+//   dateObject.setDate(1);
   
-  return getBeginningOfDayMilliseconds(dateToDateString(dateObject));
-}
+//   return getBeginningOfDayMilliseconds(dateToDateString(dateObject));
+// }
 
-function normalizePercentagesArray(percentageArr) {
-  let totalPercent = percentageArr.reduce((a, c) => a + c[1], 0);
-  let percentFactor = 100 / totalPercent;
+// function normalizePercentagesArray(percentageArr) {
+//   let totalPercent = percentageArr.reduce((a, c) => a + c[1], 0);
+//   let percentFactor = 100 / totalPercent;
   
-  percentageArr.forEach(x => x[1] *= percentFactor);
-}
+//   percentageArr.forEach(x => x[1] *= percentFactor);
+// }
 
 function fillParsedDays(eventsArr) {
   if (eventsArr.length == 0) {
@@ -214,40 +214,40 @@ function fillParsedWeeks(eventsArr) {
   }
 }
 
-function fillParsedMonths(eventsArr) {
-  if (eventsArr.length == 0) {
-    let now = new Date();
-    let nowDateString = dateToDateString(now);
-    let beginningOfMonthMillis = getBeginningOfMonthMilliseconds(nowDateString);
-    let beginningOfMonthDateString = dateToDateString(new Date(beginningOfMonthMillis));
+// function fillParsedMonths(eventsArr) {
+//   if (eventsArr.length == 0) {
+//     let now = new Date();
+//     let nowDateString = dateToDateString(now);
+//     let beginningOfMonthMillis = getBeginningOfMonthMilliseconds(nowDateString);
+//     let beginningOfMonthDateString = dateToDateString(new Date(beginningOfMonthMillis));
     
-    parsedEvents.monthly_stats = [
-      [beginningOfMonthDateString, []]
-    ];
-    return;
-  }
+//     parsedEvents.monthly_stats = [
+//       [beginningOfMonthDateString, []]
+//     ];
+//     return;
+//   }
   
-  parsedEvents.monthly_stats.splice(0, Infinity);
+//   parsedEvents.monthly_stats.splice(0, Infinity);
   
-  let firstDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[0][0]);
-  let firstMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(firstDayStartingMillis)));
-  let lastDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[eventsArr.length - 1][0]);
-  let lastMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(lastDayStartingMillis)));
-  let totalMonths = Math.round((lastMonthStartingMillis - firstMonthStartingMillis) / 1000 / 3600 / 24 / (365.2425 / 12)) + 1; // rounding due to daylight savings changes
+//   let firstDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[0][0]);
+//   let firstMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(firstDayStartingMillis)));
+//   let lastDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[eventsArr.length - 1][0]);
+//   let lastMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(lastDayStartingMillis)));
+//   let totalMonths = Math.round((lastMonthStartingMillis - firstMonthStartingMillis) / 1000 / 3600 / 24 / (365.2425 / 12)) + 1; // rounding due to daylight savings changes
   
-  for (let month = 0; month < totalMonths; month++) {
-    let monthMiddleMillis = firstMonthStartingMillis + (365.2425 / 12) * 24 * 3600 * 1000 * month + 12 * 3600 * 1000 + (365.2425 / 12) * 24 * 1000 * 0.5;
-    let monthStartMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis)));
-    let monthEndMilis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis + (365.2425 / 12) * 24 * 3600 * 1000)));
-    let monthStartDateStr = dateToDateString(new Date(monthStartMillis));
-    let monthDays = Math.round((monthEndMilis - monthStartMillis) / 24 / 3600 / 1000);
+//   for (let month = 0; month < totalMonths; month++) {
+//     let monthMiddleMillis = firstMonthStartingMillis + (365.2425 / 12) * 24 * 3600 * 1000 * month + 12 * 3600 * 1000 + (365.2425 / 12) * 24 * 1000 * 0.5;
+//     let monthStartMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis)));
+//     let monthEndMilis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis + (365.2425 / 12) * 24 * 3600 * 1000)));
+//     let monthStartDateStr = dateToDateString(new Date(monthStartMillis));
+//     let monthDays = Math.round((monthEndMilis - monthStartMillis) / 24 / 3600 / 1000);
     
-    parsedEvents.monthly_stats.push([
-      monthStartDateStr,
-      eventStatsMapToArr(getEventStatsMap(monthMiddleMillis, monthDays)),
-    ]);
-  }
-}
+//     parsedEvents.monthly_stats.push([
+//       monthStartDateStr,
+//       eventStatsMapToArr(getEventStatsMap(monthMiddleMillis, monthDays)),
+//     ]);
+//   }
+// }
 
 function fillParsedAllTime(eventsArr) {
   if (eventsArr.length == 0) {

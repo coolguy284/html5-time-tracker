@@ -14,10 +14,10 @@ import {
 } from './globals.mjs';
 import { prettifyJson } from './func_raw_data.mjs';
 import { deepEqual } from './lib/deep_obj_funcs.mjs';
-import {
-  scrollToBottom,
-  scrollToTop,
-} from './lib/ui/funcs.mjs';
+// import {
+//   scrollToBottom,
+//   scrollToTop,
+// } from './lib/ui/funcs.mjs';
 
 let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   taskName: 'getPseudoRawDataFromStorage',
@@ -371,7 +371,8 @@ function editViewObjectToText(obj) {
   return textValue.trim() + '\n';
 }
 
-let setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
+// let setPseudoRawData =
+asyncManager.wrapAsyncFunctionWithButton(
   'setPseudoRawData',
   SET_PSEUDO_RAW_DATA_BTN,
   async () => {
@@ -466,10 +467,10 @@ export const reloadPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-function editPageScrollToTop() {
-  scrollToTop(PSEUDO_RAW_DATA_TEXT);
-}
+// function editPageScrollToTop() {
+//   scrollToTop(PSEUDO_RAW_DATA_TEXT);
+// }
 
-function editPageScrollToBottom() {
-  scrollToBottom(PSEUDO_RAW_DATA_TEXT);
-}
+// function editPageScrollToBottom() {
+//   scrollToBottom(PSEUDO_RAW_DATA_TEXT);
+// }

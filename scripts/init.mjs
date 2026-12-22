@@ -1,4 +1,5 @@
 import {
+  BUTTON_DEVELOPER_MODE,
   EXIT_EXTRA_SETTINGS,
   EXIT_EXTRA_SETTINGS_DETAILS,
   SCHEDULE_TABLE_MAIN_SECTION_TIMES_DIV,
@@ -27,6 +28,7 @@ import {
 } from './globals.mjs';
 
 export function init() {
+  BUTTON_DEVELOPER_MODE.checked = false;
   SCHEDULE_TABLE_MAIN_SECTION_TIMES_DIV.style.height = `${TABLE_DATA_FULL_HEIGHT}rem`;
   
   addEventListener('keydown', evt => {
