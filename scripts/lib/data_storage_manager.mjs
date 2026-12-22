@@ -1,7 +1,7 @@
 import { LOCALSTORAGE_MAIN_STORAGE_KEY } from '../constants.mjs';
 import { localStorageReport } from './localstorage_info.mjs';
 
-class StorageManager {
+export class DataStorageManager {
   static getDefaultMediumFormat() {
     return 'LocalStorage';
   }
@@ -9,10 +9,10 @@ class StorageManager {
   async getMediumFormat() {
     if (LOCALSTORAGE_MAIN_STORAGE_KEY in localStorage) {
       return 'LocalStorage';
-    } else if (false/* await navigator.storage.getDirectory(OPFS_MAIN_FOLDER) */) { // TODO
-      return 'OPFS';
+    // } else if (false/* await navigator.storage.getDirectory(OPFS_MAIN_FOLDER) */) { // TODO
+    //   return 'OPFS';
     } else {
-      return StorageManager.getDefaultMediumFormat();
+      return DataStorageManager.getDefaultMediumFormat();
     }
   }
   

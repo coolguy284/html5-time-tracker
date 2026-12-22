@@ -1,4 +1,7 @@
-import { jsStringToUtf8Bytes } from './binary.mjs';
+import {
+  jsStringToUtf8Bytes,
+  uint8ArrayToBinaryString,
+} from './binary.mjs';
 
 // data can be a uint8array or a string (which will be utf-8 encoded)
 export function exportDataToFile(data, filename) {

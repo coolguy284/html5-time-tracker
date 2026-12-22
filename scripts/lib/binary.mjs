@@ -1,10 +1,10 @@
-function uint8ArrayToBinaryString(inputArray) {
+export function uint8ArrayToBinaryString(inputArray) {
   return Array.from(inputArray).map(x => String.fromCharCode(x)).join('');
 }
 
-function binaryStringToUint8Array(inputString) {
-  return new Uint8Array(inputString.split('').map(x => x.charCodeAt(0)));
-}
+// function binaryStringToUint8Array(inputString) {
+//   return new Uint8Array(inputString.split('').map(x => x.charCodeAt(0)));
+// }
 
 // converts a uint8array to a utf16be string
 // each char code corresponds to 2 bytes, big endian
@@ -98,23 +98,23 @@ export function uint8ArrayToUtf16BE(inputArray) {
 
 // converts a utf16be string to a uint8array
 // see above for format specifications
-function utf16BEToUint8Array(inputString) {
-  // calculate length of uint8array
-  const outputArrayLength = inputString.length * 2;
+// function utf16BEToUint8Array(inputString) {
+//   // calculate length of uint8array
+//   const outputArrayLength = inputString.length * 2;
   
-  // create output array
-  const outputArray = new Uint8Array(outputArrayLength);
+//   // create output array
+//   const outputArray = new Uint8Array(outputArrayLength);
   
-  // fill output array
-  for (let i = 0; i < inputString.length; i++) {
-    const charCode = inputString.charCodeAt(i);
+//   // fill output array
+//   for (let i = 0; i < inputString.length; i++) {
+//     const charCode = inputString.charCodeAt(i);
     
-    outputArray[i * 2] = Math.floor(charCode / 256);
-    outputArray[i * 2 + 1] = charCode % 256;
-  }
+//     outputArray[i * 2] = Math.floor(charCode / 256);
+//     outputArray[i * 2 + 1] = charCode % 256;
+//   }
   
-  return outputArray;
-}
+//   return outputArray;
+// }
 
 function surrogatePairToCodePoint(highCharCode, lowCharCode) {
   if (!(highCharCode >= 0xd800 && highCharCode <= 0xdbff)) {
@@ -410,6 +410,6 @@ export function jsStringToUtf8Bytes(inputString) {
   return codePointArrayToUtf8Bytes(utf16BEStringToCodePointArray(inputString));
 }
 
-function utf8BytesToJsString(utf8Bytes) {
-  return codePointArrayToUtf16BEString(utf8BytesToCodePointArray(utf8Bytes));
-}
+// function utf8BytesToJsString(utf8Bytes) {
+//   return codePointArrayToUtf16BEString(utf8BytesToCodePointArray(utf8Bytes));
+// }

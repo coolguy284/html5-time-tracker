@@ -193,41 +193,41 @@ async function localStorageTest_FillCache(progressFunc) {
 
 // checks to make sure localstorage sanely stores strings (meaning utf-16, and without string alteration)
 // if it is sane, returns an object describing the capabilities of the localstorage
-async function localStorageTest() {
-  if (!(LOCALSTORAGE_INSANE_KEY in localStorage)) {
-    await localStorageTest_FillCache();
-  }
+// async function localStorageTest() {
+//   if (!(LOCALSTORAGE_INSANE_KEY in localStorage)) {
+//     await localStorageTest_FillCache();
+//   }
   
-  if (localStorage[LOCALSTORAGE_INSANE_KEY] == '0') {
-    let maxSizeInChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
+//   if (localStorage[LOCALSTORAGE_INSANE_KEY] == '0') {
+//     let maxSizeInChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
     
-    if (!Number.isSafeInteger(maxSizeInChars)) {
-      await localStorageTest_FillCache();
+//     if (!Number.isSafeInteger(maxSizeInChars)) {
+//       await localStorageTest_FillCache();
       
-      return localStorageTest();
-    }
+//       return localStorageTest();
+//     }
     
-    return {
-      sane: true,
-      maxSizeInChars: maxSizeInChars,
-      maxSizeInBytes: maxSizeInChars * 2,
-    };
-  } else {
-    return {
-      sane: false,
-      problem: localStorage[LOCALSTORAGE_INSANE_KEY],
-    };
-  }
-}
+//     return {
+//       sane: true,
+//       maxSizeInChars: maxSizeInChars,
+//       maxSizeInBytes: maxSizeInChars * 2,
+//     };
+//   } else {
+//     return {
+//       sane: false,
+//       problem: localStorage[LOCALSTORAGE_INSANE_KEY],
+//     };
+//   }
+// }
 
 // gets whether localstorage is sane using cached value, calculating it on the fly if it doesn't exist yet
-async function isLocalStorageSane() {
-  if (!(LOCALSTORAGE_INSANE_KEY in localStorage)) {
-    await localStorageTest_FillCache();
-  }
+// async function isLocalStorageSane() {
+//   if (!(LOCALSTORAGE_INSANE_KEY in localStorage)) {
+//     await localStorageTest_FillCache();
+//   }
   
-  return localStorage[LOCALSTORAGE_INSANE_KEY] == '0';
-}
+//   return localStorage[LOCALSTORAGE_INSANE_KEY] == '0';
+// }
 
 //// gets total size of localstorage in characters, assuming sanity
 //async function getTotalLocalStorageSizeInChars() {
@@ -236,19 +236,19 @@ async function isLocalStorageSane() {
 //}
 
 // gets total size of localstorage using cached value, calculating it on the fly if it doesn't exist yet
-async function getTotalLocalStorageSizeInChars() {
-  let totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
+// async function getTotalLocalStorageSizeInChars() {
+//   let totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
   
-  if (!Number.isSafeInteger(totalChars)) {
-    await localStorageTest_FillCache();
+//   if (!Number.isSafeInteger(totalChars)) {
+//     await localStorageTest_FillCache();
     
-    if (localStorage[LOCALSTORAGE_INSANE_KEY] != '0') throw new Error(`Localstorage not sane:\n${localStorage[LOCALSTORAGE_INSANE_KEY]}`);
+//     if (localStorage[LOCALSTORAGE_INSANE_KEY] != '0') throw new Error(`Localstorage not sane:\n${localStorage[LOCALSTORAGE_INSANE_KEY]}`);
     
-    totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
-  }
+//     totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
+//   }
   
-  return totalChars;
-}
+//   return totalChars;
+// }
 
 // same as above but stores total size of localstorage in a localstorage entry so it doesn't need to be tested again
 export async function localStorageReport(progressFunc) {
@@ -275,11 +275,11 @@ export async function localStorageReport(progressFunc) {
   };
 }
 
-function localStorageInfoRemoveCache() {
-  delete localStorage[LOCALSTORAGE_INSANE_KEY];
-  delete localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY];
-}
+// function localStorageInfoRemoveCache() {
+//   delete localStorage[LOCALSTORAGE_INSANE_KEY];
+//   delete localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY];
+// }
 
-async function localStorageInfoRecalculate(progressFunc) {
-  await localStorageTest_FillCache(progressFunc);
-}
+// async function localStorageInfoRecalculate(progressFunc) {
+//   await localStorageTest_FillCache(progressFunc);
+// }

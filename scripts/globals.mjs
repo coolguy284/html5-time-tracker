@@ -25,6 +25,7 @@ import {
 import { AsyncManager } from './lib/async_manager.mjs';
 import { CriticalCodeManager } from './lib/critical_code.mjs';
 import { EventManager } from './lib/event_manager.mjs';
+import { DataStorageManager } from './lib/data_storage_manager.mjs';
 import { PageManager } from './lib/ui/page_manager.mjs';
 import { IntegerSelectWithCustom } from './lib/ui/select_w_custom.mjs';
 import { StorageMeterManager } from './lib/ui/storage_meter_manager.mjs';
@@ -171,7 +172,7 @@ export function setAllStorageErrorPrinted(newAllStorageErrorPrinted) {
 }
 
 
-let storageManager = new StorageManager();
+let storageManager = new DataStorageManager();
 export const eventManager = new EventManager(storageManager);
 export const criticalCodeManager = new CriticalCodeManager();
 export const asyncManager = new AsyncManager();
