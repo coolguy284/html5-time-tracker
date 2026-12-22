@@ -1,4 +1,7 @@
-import { dateToFullString } from './common.mjs';
+import {
+  dateStringToDate,
+  dateToFullString,
+} from './common.mjs';
 import {
   BOTH_PURGES_BTN,
   DUPLICATE_EVT_BACKWARDS_BTN,
@@ -6,7 +9,7 @@ import {
   PURGE_REMOVED_ENTRIES_BTN,
   REMOVE_LAST_EVT_BTN,
   SET_LAST_EVT_ANNOTATION_BTN,
-  STORAGE_MEDIUM_SELECT,
+  // STORAGE_MEDIUM_SELECT,
   STORAGE_VERSION_SELECT,
   UNREMOVE_LAST_EVT_BTN,
 } from './constant_elems.mjs';
@@ -14,14 +17,14 @@ import {
   EVENT_NOTHING,
   EVENT_UNLOGGED,
   MULTI_EVENT_SPLIT,
-  SESSIONSTORAGE_STORAGE_UPDATE_KEY,
+  // SESSIONSTORAGE_STORAGE_UPDATE_KEY,
 } from './constants.mjs';
 import { addEventButtonIfNotAlready } from './func_ui_updates.mjs';
 import {
   asyncManager,
   eventManager,
   globalEventTarget,
-  storageManager,
+  // storageManager,
   toggleInputs,
   toggleInputsObject,
 } from './globals.mjs';
@@ -90,7 +93,8 @@ export async function addEvent(elem) {
   await eventManager.addEvent(eventName, eventTime);
 }
 
-let removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
+//let removeLastEvent =
+asyncManager.wrapAsyncFunctionWithButton(
   'removeLastEvent',
   REMOVE_LAST_EVT_BTN,
   async () => {
@@ -104,7 +108,8 @@ let removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let unRemoveLastEvent = asyncManager.wrapAsyncFunctionWithButton(
+//let unRemoveLastEvent =
+asyncManager.wrapAsyncFunctionWithButton(
   'unRemoveLastEvent',
   UNREMOVE_LAST_EVT_BTN,
   async () => {
@@ -141,7 +146,8 @@ let purgeBacktemporalEntries = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let bothPurgeEntries = asyncManager.wrapAsyncFunctionWithButton(
+//let bothPurgeEntries =
+asyncManager.wrapAsyncFunctionWithButton(
   'bothPurgeEntries',
   BOTH_PURGES_BTN,
   async () => {
@@ -152,7 +158,8 @@ let bothPurgeEntries = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let duplicateEventBackwards = asyncManager.wrapAsyncFunctionWithButton(
+//let duplicateEventBackwards =
+asyncManager.wrapAsyncFunctionWithButton(
   'duplicateEventBackwards',
   DUPLICATE_EVT_BACKWARDS_BTN,
   async () => {
@@ -176,7 +183,8 @@ let duplicateEventBackwards = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
+//let setLastEventAnnotation =
+asyncManager.wrapAsyncFunctionWithButton(
   'setLastEventAnnotation',
   SET_LAST_EVT_ANNOTATION_BTN,
   async () => {
@@ -200,19 +208,20 @@ let setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-function updateStorageMedium() {
-  switch (STORAGE_MEDIUM_SELECT.value) {
-    case 'LocalStorage':
-      storageManager.setMediumFormat('LocalStorage');
-      break;
+// function updateStorageMedium() {
+//   switch (STORAGE_MEDIUM_SELECT.value) {
+//     case 'LocalStorage':
+//       storageManager.setMediumFormat('LocalStorage');
+//       break;
     
-    case 'Origin Private File System':
-      storageManager.setMediumFormat('OPFS');
-      break;
-  }
-}
+//     case 'Origin Private File System':
+//       storageManager.setMediumFormat('OPFS');
+//       break;
+//   }
+// }
 
-let updateStorageVersion = asyncManager.wrapAsyncFunctionWithButton(
+//let updateStorageVersion =
+asyncManager.wrapAsyncFunctionWithButton(
   'updateStorageVersion',
   STORAGE_VERSION_SELECT,
   async () => {
@@ -276,7 +285,8 @@ let updateStorageVersion = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let requestPersistence = asyncManager.wrapAsyncFunction({
+//let requestPersistence =
+asyncManager.wrapAsyncFunction({
   taskName: 'requestPersistence',
   groupNames: ['persistence'],
   critical: true,
@@ -308,7 +318,7 @@ export function dispatchStorageUpdate() {
   globalEventTarget.dispatchEvent(new CustomEvent('storageUpdate'));
 }
 
-function signalStorageUpdate() {
-  sessionStorage[SESSIONSTORAGE_STORAGE_UPDATE_KEY] = '';
-  delete sessionStorage[SESSIONSTORAGE_STORAGE_UPDATE_KEY];
-}
+// function signalStorageUpdate() {
+//   sessionStorage[SESSIONSTORAGE_STORAGE_UPDATE_KEY] = '';
+//   delete sessionStorage[SESSIONSTORAGE_STORAGE_UPDATE_KEY];
+// }

@@ -169,7 +169,8 @@ function setRawDataTextValueAsUTF8Only(value) {
   }
 }
 
-let rawDataSave = asyncManager.wrapAsyncFunctionWithButton(
+//let rawDataSave =
+asyncManager.wrapAsyncFunctionWithButton(
   'rawDataSave',
   RAW_DATA_SAVE_BTN,
   async () => {
@@ -194,7 +195,8 @@ export const rawDataLoad = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let rawDataCreate = asyncManager.wrapAsyncFunctionWithButton(
+//let rawDataCreate =
+asyncManager.wrapAsyncFunctionWithButton(
   'rawDataCreate',
   RAW_DATA_CREATE_BTN,
   async () => {
@@ -206,34 +208,34 @@ let rawDataCreate = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-function rawDataDelete() {
-  if (!confirm('Are you sure?')) return;
+// function rawDataDelete() {
+//   if (!confirm('Are you sure?')) return;
   
-  storageManager.deleteData();
-  rawDataLoad();
-  dispatchStorageUpdate();
-}
+//   storageManager.deleteData();
+//   rawDataLoad();
+//   dispatchStorageUpdate();
+// }
 
-function rawDataExportToFile() {
-  let textValue = getRawDataTextValue();
+// function rawDataExportToFile() {
+//   let textValue = getRawDataTextValue();
   
-  if (textValue != null) {
-    let resultUint8Array;
+//   if (textValue != null) {
+//     let resultUint8Array;
     
-    switch (getRawDataTextStatus()) {
-      case 'text':
-        resultUint8Array = utf16BEToUint8Array(textValue);
-        break;
+//     switch (getRawDataTextStatus()) {
+//       case 'text':
+//         resultUint8Array = utf16BEToUint8Array(textValue);
+//         break;
       
-      case 'utf-8':
-      case 'binary':
-        resultUint8Array = packedUtf16BEToUint8Array(textValue);
-        break;
-    }
+//       case 'utf-8':
+//       case 'binary':
+//         resultUint8Array = packedUtf16BEToUint8Array(textValue);
+//         break;
+//     }
     
-    exportDataToFile(resultUint8Array, 'archive.txt');
-  }
-}
+//     exportDataToFile(resultUint8Array, 'archive.txt');
+//   }
+// }
 
 function rawDataExportToFileUTF16BEToUTF8() {
   let textValue = getRawDataTextValue();
