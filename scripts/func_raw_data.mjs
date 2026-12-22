@@ -3,7 +3,7 @@ import {
   RAW_DATA_HIDDEN_TEXT,
   RAW_DATA_HIDE_DATA,
   RAW_DATA_IMPORT_FROM_FILE_BTN,
-  RAW_DATA_IMPORT_FROM_FILE_2_BTN,
+  RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN,
   RAW_DATA_LOAD_BTN,
   RAW_DATA_LOAD_IN_MEM_DATA_BTN,
   RAW_DATA_PRETTIFY_LINE_LIMIT,
@@ -256,7 +256,7 @@ function rawDataExportToFileUTF16BEToUTF8() {
 
 let rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFile',
-  [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_2_BTN],
+  [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
@@ -278,7 +278,7 @@ let rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
 
 let rawDataImportFromFileUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFileUTF8ToUTF16BE',
-  [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_2_BTN],
+  [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     

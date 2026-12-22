@@ -316,7 +316,7 @@
         </div>
         
         <div id = 'storage_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_storage_return_btn'>Back to Main Page</button>
           
           <h3 class = 'med_top_gap'>LocalStorage Use</h3>
           <div class = 'meter'>
@@ -416,12 +416,12 @@
           
           <hr>
           
-          <button id = 'all_storage_refresh_view_btn' onclick = 'refreshAllStorageCapacityView();'>Refresh</button>
-          <button id = 'all_storage_recalculate_max_btn' onclick = 'resetAndRefreshAllStorageCapacityView();'>Recalculate Max & Refresh</button>
+          <button id = 'all_storage_refresh_view_btn'>Refresh</button>
+          <button id = 'all_storage_recalculate_max_btn'>Recalculate Max & Refresh</button>
         </div>
         
         <div id = 'raw_data_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_raw_data_return_btn'>Back to Main Page</button>
           
           <div id = 'raw_data_top_section_div'>
             <textarea id = 'raw_data_text' autocapitalize = 'off' spellcheck = 'false'></textarea>
@@ -429,44 +429,44 @@
           
           <div id = 'raw_data_bottom_section_div' class = 'wrap red_buttons'>
             <h4>Basic:</h4>
-            <button id = 'raw_data_save_btn' onclick = 'rawDataSave();'>Save</button>
-            <button id = 'raw_data_load_btn' onclick = 'rawDataLoad();'>Load</button>
-            <button id = 'raw_data_create_btn' onclick = 'rawDataCreate();'>Create</button>
-            <button onclick = 'rawDataDelete();'>Delete</button>
+            <button id = 'raw_data_save_btn'>Save</button>
+            <button id = 'raw_data_load_btn'>Load</button>
+            <button id = 'raw_data_create_btn'>Create</button>
+            <button id = 'raw_data_delete_btn'>Delete</button>
             <label for = 'raw_data_hide_data'>
-              <input type = 'checkbox' id = 'raw_data_hide_data' onchange = 'rawDataTextValue.updateHidden();' checked>
+              <input type = 'checkbox' id = 'raw_data_hide_data' checked>
               Hide Data
             </label>
             
             <h4>JSON:</h4>
-            <button onclick = 'rawDataPrettify();'>Prettify</button>
-            <button onclick = 'rawDataCondensify();'>Condensify</button>
-            <button onclick = 'rawDataValidate();'>Validate</button>
+            <button id = 'raw_data_prettify_btn'>Prettify</button>
+            <button id = 'raw_data_condensify_btn'>Condensify</button>
+            <button id = 'raw_data_validate_btn'>Validate</button>
             
             <h4>File:</h4>
             <div class = 'narrow_gap'>
-              <button class = 'flat_right' onclick = 'rawDataExportToFile();'>Export</button>
-              <button class = 'flat_left' onclick = 'rawDataExportToFileUTF16BEToUTF8();'>(UTF16BE -> UTF8)</button>
+              <button id = 'raw_data_export_to_file_btn' class = 'flat_right'>Export</button>
+              <button id = 'raw_data_export_to_file_enc_change_btn' class = 'flat_left'>(UTF16BE -> UTF8)</button>
             </div>
             <div class = 'narrow_gap'>
-              <button id = 'raw_data_import_from_file_btn' class = 'flat_right' onclick = 'rawDataImportFromFile();'>Import</button>
-              <button id = 'raw_data_import_from_file_2_btn' class = 'flat_left' onclick = 'rawDataImportFromFileUTF8ToUTF16BE();'>(UTF8 -> UTF16BE)</button>
+              <button id = 'raw_data_import_from_file_btn' class = 'flat_right'>Import</button>
+              <button id = 'raw_data_import_from_file_2_btn' class = 'flat_left'>(UTF8 -> UTF16BE)</button>
             </div>
             
             <div>
               <h4>Scroll:</h4>
-              <button class = 'scroll_buttons' onclick = 'rawDataScrollToTop();'>&and;</button>
-              <button class = 'scroll_buttons' onclick = 'rawDataScrollToBottom();'>&or;</button>
+              <button id = 'raw_data_scroll_to_top_btn' class = 'scroll_buttons'>&and;</button>
+              <button id = 'raw_data_scroll_to_bottom_btn' class = 'scroll_buttons'>&or;</button>
             </div>
             
             <h4>In-Memory Data:</h4>
-            <button id = 'raw_data_save_in_mem_data_btn' onclick = 'rawDataSaveInMemoryData();'>Save</button>
-            <button id = 'raw_data_load_in_mem_data_btn' onclick = 'rawDataLoadInMemoryData();'>Load</button>
+            <button id = 'raw_data_save_in_mem_data_btn'>Save</button>
+            <button id = 'raw_data_load_in_mem_data_btn'>Load</button>
           </div>
         </div>
         
         <div id = 'settings_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_settings_return_btn'>Back to Main Page</button>
           
           <!--
           <h3 class = 'med_top_gap'>Storage Medium</h3>
@@ -512,7 +512,7 @@
         </div>
         
         <div id = 'developer_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_developer_return_btn'>Back to Main Page</button>
           
           <h1>[Button / Label] [Hover / Active] Checker</h1>
           <p>Used to check :hover (mouse over) and :active (mouse click) styles for buttons and label.</p>

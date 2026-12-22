@@ -49,5 +49,27 @@ export function initOnClick() {
     EXTRAS_PAGE_SETTINGS_BTN,
     EXTRAS_PAGE_DEVELOPER_BTN,
     EXTRAS_PAGE_STORAGE_RETURN_BTN,
+    EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
+    EXTRAS_PAGE_SETTINGS_RETURN_BTN,
+    EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
   ].map(elem => elem.addEventListener('click', () => { switchExtrasPage(elem); }));
+  ALL_STORAGE_REFRESH_VIEW_BTN.addEventListener('click', () => { refreshAllStorageCapacityView(); });
+  ALL_STORAGE_RECALCULATE_MAX_BTN.addEventListener('click', () => { resetAndRefreshAllStorageCapacityView(); });
+  RAW_DATA_SAVE_BTN.addEventListener('click', () => { rawDataSave(); });
+  RAW_DATA_LOAD_BTN.addEventListener('click', () => { rawDataLoad(); });
+  RAW_DATA_CREATE_BTN.addEventListener('click', () => { rawDataCreate(); });
+  RAW_DATA_DELETE_BTN.addEventListener('click', () => { rawDataDelete(); });
+  RAW_DATA_SAVE_BTN.addEventListener('click', () => { rawDataSave(); });
+  RAW_DATA_HIDE_DATA.addEventListener('change', () => { rawDataTextValue.updateHidden() });
+  RAW_DATA_PRETTIFY_BTN.addEventListener('click', () => { rawDataPrettify(); });
+  RAW_DATA_CONDENSIFY_BTN.addEventListener('click', () => { rawDataCondensify(); });
+  RAW_DATA_VALIDATE_BTN.addEventListener('click', () => { rawDataValidate(); });
+  RAW_DATA_EXPORT_TO_FILE_BTN.addEventListener('click', () => { rawDataExportToFile(); });
+  RAW_DATA_EXPORT_TO_FILE_ENC_CHANGE_BTN.addEventListener('click', () => { rawDataExportToFileUTF16BEToUTF8(); });
+  RAW_DATA_IMPORT_FROM_FILE_BTN.addEventListener('click', () => { rawDataImportFromFile(); });
+  RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN.addEventListener('click', () => { rawDataImportFromFileUTF8ToUTF16BE(); });
+  RAW_DATA_SCROLL_TO_TOP_BTN.addEventListener('click', () => { rawDataScrollToTop(); });
+  RAW_DATA_SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { rawDataScrollToBottom(); });
+  RAW_DATA_SAVE_IN_MEM_DATA_BTN.addEventListener('click', () => { rawDataSaveInMemoryData(); });
+  RAW_DATA_LOAD_IN_MEM_DATA_BTN.addEventListener('click', () => { rawDataLoadInMemoryData(); });
 }
