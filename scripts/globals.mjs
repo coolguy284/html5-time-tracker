@@ -1,3 +1,5 @@
+import { SCHEDULE_TABLE_MAIN_SECTION } from './constant_elems.mjs';
+
 /*
   {
     day_events: Map {
@@ -97,7 +99,7 @@ export const parsedEvents = {
 };
 
 
-let tableTds = Array.from(schedule_table_main_section.children).slice(1);
+let tableTds = Array.from(SCHEDULE_TABLE_MAIN_SECTION.children).slice(1);
 export const toggleInputs = [];
 export let toggleInputsObject = {};
 export let toggleEventsSet = new Set();
