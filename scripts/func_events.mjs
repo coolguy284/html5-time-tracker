@@ -93,8 +93,7 @@ export async function addEvent(elem) {
   await eventManager.addEvent(eventName, eventTime);
 }
 
-//let removeLastEvent =
-asyncManager.wrapAsyncFunctionWithButton(
+export const removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'removeLastEvent',
   REMOVE_LAST_EVT_BTN,
   async () => {
@@ -108,8 +107,7 @@ asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-//let unRemoveLastEvent =
-asyncManager.wrapAsyncFunctionWithButton(
+export const unRemoveLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'unRemoveLastEvent',
   UNREMOVE_LAST_EVT_BTN,
   async () => {
@@ -125,7 +123,7 @@ asyncManager.wrapAsyncFunctionWithButton(
 );
 
 // removes events that are invisible
-let purgeRemovedEntries = asyncManager.wrapAsyncFunctionWithButton(
+export const purgeRemovedEntries = asyncManager.wrapAsyncFunctionWithButton(
   'purgeRemovedEntries',
   PURGE_REMOVED_ENTRIES_BTN,
   async suppressUIUpdate => {
@@ -136,7 +134,7 @@ let purgeRemovedEntries = asyncManager.wrapAsyncFunctionWithButton(
 );
 
 // removes events where a future event has a smaller date/time than a past one
-let purgeBacktemporalEntries = asyncManager.wrapAsyncFunctionWithButton(
+export const purgeBacktemporalEntries = asyncManager.wrapAsyncFunctionWithButton(
   'purgeBacktemporalEntries',
   PURGE_BACKTEMPORAL_ENTRIES_BTN,
   async suppressUIUpdate => {
@@ -146,8 +144,7 @@ let purgeBacktemporalEntries = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-//let bothPurgeEntries =
-asyncManager.wrapAsyncFunctionWithButton(
+export const bothPurgeEntries = asyncManager.wrapAsyncFunctionWithButton(
   'bothPurgeEntries',
   BOTH_PURGES_BTN,
   async () => {
@@ -158,8 +155,7 @@ asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-//let duplicateEventBackwards =
-asyncManager.wrapAsyncFunctionWithButton(
+export const duplicateEventBackwards = asyncManager.wrapAsyncFunctionWithButton(
   'duplicateEventBackwards',
   DUPLICATE_EVT_BACKWARDS_BTN,
   async () => {
@@ -183,8 +179,7 @@ asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-//let setLastEventAnnotation =
-asyncManager.wrapAsyncFunctionWithButton(
+export const setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
   'setLastEventAnnotation',
   SET_LAST_EVT_ANNOTATION_BTN,
   async () => {

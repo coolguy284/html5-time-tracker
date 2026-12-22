@@ -371,8 +371,7 @@ function editViewObjectToText(obj) {
   return textValue.trim() + '\n';
 }
 
-// let setPseudoRawData =
-asyncManager.wrapAsyncFunctionWithButton(
+export const setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   'setPseudoRawData',
   SET_PSEUDO_RAW_DATA_BTN,
   async () => {
@@ -467,10 +466,10 @@ export const reloadPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-// function editPageScrollToTop() {
-//   scrollToTop(PSEUDO_RAW_DATA_TEXT);
-// }
+export function editPageScrollToTop() {
+  scrollToTop(PSEUDO_RAW_DATA_TEXT);
+}
 
-// function editPageScrollToBottom() {
-//   scrollToBottom(PSEUDO_RAW_DATA_TEXT);
-// }
+export function editPageScrollToBottom() {
+  scrollToBottom(PSEUDO_RAW_DATA_TEXT);
+}

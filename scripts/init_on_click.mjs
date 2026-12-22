@@ -75,8 +75,35 @@ import {
   UNREMOVE_LAST_EVT_BTN,
 } from './constant_elems.mjs';
 import {
+  decreaseWeek,
+  increaseWeek,
+} from './func_charts.mjs';
+import {
+  editPageScrollToBottom,
+  editPageScrollToTop,
+  reloadPseudoRawData,
+  setPseudoRawData,
+} from './func_edit.mjs';
+import {
+  bothPurgeEntries,
+  duplicateEventBackwards,
+  purgeBacktemporalEntries,
+  purgeRemovedEntries,
+  removeLastEvent,
+  setLastEventAnnotation,
+  unRemoveLastEvent,
+} from './func_events.mjs';
+import {
   performScrollToBottom,
   performScrollToTop,
+  refreshStorageCapacityView,
+  resetAndRefreshStorageCapacityView,
+  switchExtrasPage,
+  switchPage,
+  updateChartsSection,
+  updateChartsSectionRenderingOnly,
+  updateDataSectionDisplay,
+  updateTableAndWeekStatsDisplay,
 } from './func_ui_updates.mjs';
 
 export function initOnClick() {

@@ -770,7 +770,7 @@ export const refreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   }
 });
 
-let resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction({
+export const resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   taskName: 'resetAndRefreshStorageCapacityView',
   groupNames: ['storage'],
   critical: true,
@@ -1015,11 +1015,11 @@ export const updateSettingsPagePersistenceStatus = asyncManager.wrapAsyncFunctio
 
 // page switch convenience functions
 
-function switchPage(buttonElem) {
+export function switchPage(buttonElem) {
   mainPageManager.switchPage(buttonElem.textContent);
 }
 
-function switchExtrasPage(buttonElem) {
+export function switchExtrasPage(buttonElem) {
   let buttonText = buttonElem.textContent;
   
   if (buttonText == 'Back to Main Page') {
