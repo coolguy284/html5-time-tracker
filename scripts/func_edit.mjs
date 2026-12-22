@@ -435,7 +435,7 @@ let setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let reloadPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
+export const reloadPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   'reloadPseudoRawData',
   RELOAD_PSEUDO_RAW_DATA_BTN,
   async () => {

@@ -101,7 +101,7 @@ import {
 
 // top banner update
 
-async function updateTopBanner() {
+export async function updateTopBanner() {
   let latestEventName = (await eventManager.getLatestVisibleEvent())?.[1] ?? 'None';
   
   CURRENT_EVENT_TEXT.textContent = latestEventName;
@@ -109,7 +109,7 @@ async function updateTopBanner() {
 
 // main > events page updates
 
-async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
+export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
   if (!parentElem) {
     parentElem = EVENTS_SECTION_DIV;
     eventButtonsSubset = await eventManager.getEventButtons();
@@ -284,7 +284,7 @@ async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
   }
 }
 
-async function updateCurrentEventButtonHighlight() {
+export async function updateCurrentEventButtonHighlight() {
   let currentEvent = (await eventManager.getLatestVisibleEvent())?.[1];
   
   let currentHighlightedEventSplit = currentHighlightedEvent == null ? [] : currentHighlightedEvent.split(MULTI_EVENT_SPLIT);
@@ -316,7 +316,7 @@ async function updateCurrentEventButtonHighlight() {
   }
 }
 
-async function updateCurrentEventCheckboxes() {
+export async function updateCurrentEventCheckboxes() {
   let latestEvent = await eventManager.getLatestVisibleEvent();
   // TODO: sync this with toggleInputs?
   if (latestEvent != null) {
@@ -374,7 +374,7 @@ export async function addEventButtonIfNotAlready(eventName, categoryPath) {
 
 // main > charts page updates > initial updating
 
-async function updateChartsSectionMainEventsUpdate() {
+export async function updateChartsSectionMainEventsUpdate() {
   updateEventVars();
   updateChartsSectionMappingSelect();
 }
@@ -408,7 +408,7 @@ function updateChartsSectionMappingSelect() {
 
 // main > charts page updates > main updating
 
-let updateChartsSection = asyncManager.wrapAsyncFunctionWithButton(
+export const updateChartsSection = asyncManager.wrapAsyncFunctionWithButton(
   'updateChartsSection',
   REFRESH_CHARTS_BUTTON,
   async () => {
@@ -595,7 +595,7 @@ function updateStatsDisplay_Helper(statsArr, statsElem) {
 
 // main > data page updates
 
-let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
+export const updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
   'updateDataSectionDisplay',
   DATA_SECTION_SHOW_DUPLICATES,
   async () => {
@@ -731,7 +731,7 @@ let updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton(
 
 // extras > main page updates
 
-let refreshStorageCapacityView = asyncManager.wrapAsyncFunction({
+export const refreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   taskName: 'refreshStorageCapacityView',
   groupNames: ['storage'],
   critical: true,
@@ -818,7 +818,7 @@ let resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction({
 
 // extras > storage page updates
 
-let refreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
+export const refreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   taskName: 'refreshAllStorageCapacityView',
   groupNames: ['storage'],
   critical: true,
@@ -954,7 +954,7 @@ async function refreshTotalStorageCapacityView() {
 
 // extras > raw data page updates
 
-function updateRawDataDisplay() {
+export function updateRawDataDisplay() {
   // put raw data contents on raw_data_text
   rawDataLoad();
 }
@@ -975,7 +975,7 @@ async function updateSettingsPageMediumSelect() {
   }
 }
 
-function updateSettingsPageVersionSelect() {
+export function updateSettingsPageVersionSelect() {
   let version = eventManager.getMediumVer();
   
   if (version.major == 1 && version.minor == 0 && version.format == 'json') {
@@ -995,7 +995,7 @@ function updateSettingsPageVersionSelect() {
   }*/
 }
 
-let updateSettingsPagePersistenceStatus = asyncManager.wrapAsyncFunction({
+export const updateSettingsPagePersistenceStatus = asyncManager.wrapAsyncFunction({
   taskName: 'updateSettingsPagePersistenceStatus',
   groupNames: ['persistence'],
   critical: true,
@@ -1031,7 +1031,7 @@ function switchExtrasPage(buttonElem) {
 
 // scroll button functions
 
-function checkDataSectionScrollHeight() {
+export function checkDataSectionScrollHeight() {
   if (DATA_SECTION_DIV.scrollHeight >= SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT) {
     showScrollButtons();
   } else {
@@ -1044,7 +1044,7 @@ function showScrollButtons() {
   SCROLL_TO_BUTTON_BUTTON.style.display = '';
 }
 
-function hideScrollButtons() {
+export function hideScrollButtons() {
   SCROLL_TO_TOP_BUTTON.style.display = 'none';
   SCROLL_TO_BUTTON_BUTTON.style.display = 'none';
 }
