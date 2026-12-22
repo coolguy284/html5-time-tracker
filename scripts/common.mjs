@@ -53,7 +53,7 @@ export function prettifyBytes(bytes) {
   }
 }
 
-function commaifyDecimal(num, precision) {
+export function commaifyDecimal(num, precision) {
   num = String(num).split('.');
   
   if (precision == null) {

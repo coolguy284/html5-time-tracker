@@ -1,8 +1,13 @@
 import {
+  commaifyDecimal,
+  dateStringToDate,
   dateToDateString,
   eventArrOnlyToggles,
   eventArrToEventString,
+  getEventColor,
   getEventColors,
+  getEventGroupColor,
+  getEventGroupSingle,
   getEventSingle,
   getEventUniqueColors,
 } from './common.mjs';
@@ -62,21 +67,37 @@ import {
 } from './constant_elems.mjs';
 import { fillParsedEvents } from './func_charts.mjs';
 import { addEvent } from './func_events.mjs';
+import { rawDataLoad } from './func_raw_data.mjs';
 import {
+  allStorageErrorPrinted,
   asyncManager,
   currentHighlightedEvent,
+  dataPageEventsShown,
   eventButtons,
   eventManager,
   eventMappings,
+  extrasPageManager,
+  localStorageUsedMeter,
+  mainPageManager,
   parsedEvents,
   recalculateToggleInputsVars,
   resetEventInfo,
+  setAllStorageErrorPrinted,
   setCurrentHighlightedEvent,
+  setStorageErrorPrinted,
+  storageErrorPrinted,
+  storageManager,
+  storageUsedMeter,
   tableTds,
   toggleInputs,
   toggleInputsObject,
+  totalStorageUsedMeter,
   updateEventVars,
 } from './globals.mjs';
+import {
+  localStorageInfoRecalculate,
+  localStorageReport,
+} from './lib/localstorage_info.mjs';
 
 // top banner update
 
@@ -742,7 +763,7 @@ let refreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   } catch (e) {
     if (!storageErrorPrinted) {
       alert(e.toString());
-      storageErrorPrinted = true;
+      setStorageErrorPrinted(true);
     }
     
     throw e;
@@ -773,7 +794,7 @@ let resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   ],
 }, async () => {
   // reset storage error flag since user requested refresh
-  storageErrorPrinted = false;
+  setStorageErrorPrinted(false);
   
   storageUsedMeter.blankStorageCapacityView();
   
@@ -788,7 +809,7 @@ let resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   } catch (e) {
     if (!storageErrorPrinted) {
       alert(e.toString());
-      storageErrorPrinted = true;
+      setStorageErrorPrinted(true);
     }
     
     throw e;
@@ -831,7 +852,7 @@ let refreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   } catch (e) {
     if (!allStorageErrorPrinted) {
       alert(e.toString());
-      allStorageErrorPrinted = true;
+      setAllStorageErrorPrinted(true);
     }
     
     throw e;
@@ -862,7 +883,7 @@ let resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   ],
 }, async () => {
   // reset all storage error flag since user requested refresh
-  allStorageErrorPrinted = false;
+  setAllStorageErrorPrinted(false);
   
   localStorageUsedMeter.blankStorageCapacityView();
   
@@ -877,7 +898,7 @@ let resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   } catch (e) {
     if (!allStorageErrorPrinted) {
       alert(e.toString());
-      allStorageErrorPrinted = true;
+      setAllStorageErrorPrinted(true);
     }
     
     throw e;

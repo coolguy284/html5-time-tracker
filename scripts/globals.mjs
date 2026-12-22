@@ -159,8 +159,16 @@ export async function updateEventVars() {
 }
 
 
-let storageErrorPrinted = false;
-let allStorageErrorPrinted = false;
+export let storageErrorPrinted = false;
+export let allStorageErrorPrinted = false;
+
+export function setStorageErrorPrinted(newStorageErrorPrinted) {
+  storageErrorPrinted = newStorageErrorPrinted;
+}
+
+export function setAllStorageErrorPrinted(newAllStorageErrorPrinted) {
+  allStorageErrorPrinted = newAllStorageErrorPrinted;
+}
 
 
 let storageManager = new StorageManager();
@@ -211,7 +219,7 @@ export const editPageEventsShown = new IntegerSelectWithCustom(
     'All': Infinity,
   }
 );
-let dataPageEventsShown = new IntegerSelectWithCustom(
+export const dataPageEventsShown = new IntegerSelectWithCustom(
   DATA_EVENTS_SHOWN,
   DATA_EVENTS_SHOWN_CUSTOM,
   'Custom',

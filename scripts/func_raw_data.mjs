@@ -182,7 +182,7 @@ let rawDataSave = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let rawDataLoad = asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataLoad = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataLoad',
   RAW_DATA_LOAD_BTN,
   async () => {
