@@ -288,14 +288,14 @@ export async function fillParsedEvents() {
   fillParsedAllTime(eventsArr);
 }
 
-function decreaseWeek() {
+export function decreaseWeek() {
   if (WEEK_PICKER_DIV_SELECT.value > 0) {
     WEEK_PICKER_DIV_SELECT.value--;
     updateTableAndWeekStatsDisplay();
   }
 }
 
-function increaseWeek() {
+export function increaseWeek() {
   if (WEEK_PICKER_DIV_SELECT.value < parsedEvents.weekly_stats.length - 1) {
     WEEK_PICKER_DIV_SELECT.value++;
     updateTableAndWeekStatsDisplay();
