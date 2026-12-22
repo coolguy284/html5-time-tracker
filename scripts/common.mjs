@@ -102,7 +102,7 @@ function getEventGroup(eventNameSingle) {
 }
 
 // gets the event with highest priority from a list
-function getEventSingle(eventName) {
+export function getEventSingle(eventName) {
   return getEvents(eventName).map(x => [x, eventPriorities[x]]).reduce((a, c) => c[1] > a[1] ? c : a)[0];
 }
 
@@ -124,7 +124,7 @@ function getEventGroupColor(groupName) {
   }
 }
 
-function getEventColors(eventName) {
+export function getEventColors(eventName) {
   const eventColors = getEventGroupColors(getEventGroups(eventName));
   
   if (eventColors.length == 0) {
@@ -138,7 +138,7 @@ function getEventColors(eventName) {
   }
 }
 
-function getEventUniqueColors(eventName) {
+export function getEventUniqueColors(eventName) {
   return Array.from(new Set(getEventGroupColors(getEventGroups(eventName))));
 }
 
@@ -154,7 +154,7 @@ function eventStringToEventArr(eventString) {
   return eventString.split(MULTI_EVENT_SPLIT).filter(x => x != EVENT_NOTHING);
 }
 
-function eventArrToEventString(eventArr) {
+export function eventArrToEventString(eventArr) {
   if (eventArr.length == 0) {
     return EVENT_NOTHING;
   } else {

@@ -128,13 +128,13 @@ export const parsedEvents = {
 };
 
 
-let tableTds = Array.from(SCHEDULE_TABLE_MAIN_SECTION.children).slice(1);
+export const tableTds = Array.from(SCHEDULE_TABLE_MAIN_SECTION.children).slice(1);
 export const toggleInputs = [];
 export let toggleInputsObject = {};
 export let toggleEventsSet = new Set();
 export let eventButtons = {};
-export const eventPriorities = {};
-export const eventMappings = {};
+export let eventPriorities = {};
+export let eventMappings = {};
 export let currentHighlightedEvent = null;
 
 export function recalculateToggleInputsVars() {
@@ -146,6 +146,16 @@ export function resetEventInfo() {
   toggleInputs.length = 0;
   eventButtons = {};
   currentHighlightedEvent = null;
+}
+
+export function setCurrentHighlightedEvent(newCurrentHighlightedEvent) {
+  currentHighlightedEvent = newCurrentHighlightedEvent;
+}
+
+export async function updateEventVars() {
+  eventMappings = await eventManager.getEventMappings();
+  const eventPrioritiesWorking = await eventManager.getEventPriorities();
+  eventPriorities = Object.fromEntries(Object.entries(eventPrioritiesWorking).map(x => [x[1], eventPrioritiesWorking.length - x[0]]));
 }
 
 

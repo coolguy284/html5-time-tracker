@@ -1,22 +1,81 @@
-import { eventArrOnlyToggles } from './common.mjs';
-import { removeAllChildren } from './common_ui.mjs';
 import {
-  MULTI_EVENT_SPLIT,
+  dateToDateString,
+  eventArrOnlyToggles,
+  eventArrToEventString,
+  getEventColors,
+  getEventSingle,
+  getEventUniqueColors,
+} from './common.mjs';
+import {
+  getRadioButtonValue,
+  removeAllChildren,
+  removeAllChildrenButOne,
+} from './common_ui.mjs';
+import {
   EVENT_NOTHING,
+  MULTI_EVENT_SPLIT,
+  SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT,
 } from './constants.mjs';
 import {
+  ALL_STORAGE_RECALCULATE_MAX_BTN,
+  ALL_STORAGE_REFRESH_VIEW_BTN,
+  ALL_TIME_STATS_DIV,
+  ALL_TIME_TOTAL_TIME_P,
   BUTTON_DEVELOPER_MODE,
   CURRENT_EVENT_TEXT,
+  DATA_DIV,
+  DATA_SECTION_DIV,
+  DATA_SECTION_SHOW_BACKTEMPORAL,
+  DATA_SECTION_SHOW_DUPLICATES,
+  DATA_SECTION_SHOW_REMOVED,
+  DATA_VIEW_ADDL_INFO_BIG_INDENT,
+  EVENT_MAPPINGS_SELECT,
   EVENTS_SECTION_DIV,
+  PERSISTENCE_STATUS,
+  REFRESH_CHARTS_BUTTON,
+  SCROLL_TO_BUTTON_BUTTON,
+  SCROLL_TO_TOP_BUTTON,
+  STATS_DIV,
+  STATS_ENTRY_COLOR_BLOCK_WIDTH,
+  STATS_ENTRY_GAP_WIDTH,
+  STORAGE_MEDIUM_SELECT,
+  STORAGE_DATA_AVAILABLE_BYTES,
+  STORAGE_DATA_BYTES,
+  STORAGE_DATA_BYTES_ON_DISK,
+  STORAGE_DATA_BYTES_PER_DAY,
+  STORAGE_DATA_BYTES_PER_EVENT,
+  STORAGE_DATA_CHARACTERS,
+  STORAGE_DATA_DAYS,
+  STORAGE_DATA_DAYS_TILL_FULL,
+  STORAGE_DATA_EVENTS,
+  STORAGE_DATA_EVENTS_PER_DAY,
+  STORAGE_DATA_PERCENT_FULL,
+  STORAGE_DATA_TOTAL_BYTES,
+  STORAGE_DATA_TOTAL_DAYS_TILL_FULL,
+  STORAGE_VERSION_SELECT,
+  STORAGE_RECALCULATE_MAX_BTN,
+  STORAGE_REFRESH_VIEW_BTN,
+  TABLE_DATA_FULL_HEIGHT,
+  TABLE_STRIPE_WIDTH,
+  TOTAL_TIME_P,
+  WEEK_PICKER_DIV_SELECT,
 } from './constant_elems.mjs';
+import { fillParsedEvents } from './func_charts.mjs';
 import { addEvent } from './func_events.mjs';
 import {
+  asyncManager,
   currentHighlightedEvent,
   eventButtons,
   eventManager,
+  eventMappings,
+  parsedEvents,
   recalculateToggleInputsVars,
   resetEventInfo,
+  setCurrentHighlightedEvent,
+  tableTds,
   toggleInputs,
+  toggleInputsObject,
+  updateEventVars,
 } from './globals.mjs';
 
 // top banner update
@@ -232,21 +291,21 @@ async function updateCurrentEventButtonHighlight() {
       }
     }
     
-    currentHighlightedEvent = currentEventSplit.length == 0 ? null : eventArrToEventString(currentEventSplit);
+    setCurrentHighlightedEvent(currentEventSplit.length == 0 ? null : eventArrToEventString(currentEventSplit));
   }
 }
 
 async function updateCurrentEventCheckboxes() {
   let latestEvent = await eventManager.getLatestVisibleEvent();
-  
+  // TODO: sync this with toggleInputs?
   if (latestEvent != null) {
     let togglesOnSet = new Set(latestEvent[1].split(MULTI_EVENT_SPLIT).filter(x => x in toggleInputsObject));
     
-    for (toggleEvent in toggleInputsObject) {
+    for (const toggleEvent in toggleInputsObject) {
       toggleInputsObject[toggleEvent].checked = togglesOnSet.has(toggleEvent);
     }
   } else {
-    for (toggleEvent in toggleInputsObject) {
+    for (const toggleEvent in toggleInputsObject) {
       toggleInputsObject[toggleEvent].checked = false;
     }
   }
@@ -295,9 +354,7 @@ export async function addEventButtonIfNotAlready(eventName, categoryPath) {
 // main > charts page updates > initial updating
 
 async function updateChartsSectionMainEventsUpdate() {
-  eventMappings = await eventManager.getEventMappings();
-  eventPriorities = await eventManager.getEventPriorities();
-  eventPriorities = Object.fromEntries(Object.entries(eventPriorities).map(x => [x[1], eventPriorities.length - x[0]]));
+  updateEventVars();
   updateChartsSectionMappingSelect();
 }
 
@@ -306,7 +363,7 @@ function updateChartsSectionMappingSelect() {
   
   removeAllChildren(EVENT_MAPPINGS_SELECT);
   
-  for (let eventMapping in eventMappings) {
+  for (const eventMapping in eventMappings) {
     let mappingOption = document.createElement('option');
     mappingOption.textContent = eventMapping;
     mappingOption.setAttribute('value', eventMapping);
@@ -413,7 +470,7 @@ export function updateTableAndWeekStatsDisplay() {
     });
   }
   
-  let totalTimeSeconds = updateStatsDisplay_Helper(weekData[1], stats_div);
+  let totalTimeSeconds = updateStatsDisplay_Helper(weekData[1], STATS_DIV);
   
   TOTAL_TIME_P.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7 * 100).toFixed(3).padStart(6, '0')}% (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')} / 168:00)`;
 }
@@ -932,7 +989,7 @@ let updateSettingsPagePersistenceStatus = asyncManager.wrapAsyncFunction({
     persistStatus = 'error';
   }
   
-  persistence_status.textContent = persistStatus;
+  PERSISTENCE_STATUS.textContent = persistStatus;
 });
 
 // page switch convenience functions

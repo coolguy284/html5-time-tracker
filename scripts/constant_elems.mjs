@@ -84,3 +84,5 @@ export const EVENTS_SHOWN = events_shown;
 export const EVENTS_SHOWN_CUSTOM = events_shown_custom;
 export const DATA_EVENTS_SHOWN = data_events_shown;
 export const DATA_EVENTS_SHOWN_CUSTOM = data_events_shown_custom;
+export const STATS_DIV = stats_div;
+export const PERSISTENCE_STATUS = persistence_status;

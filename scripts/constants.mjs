@@ -21,7 +21,7 @@ button_developer_mode.checked = false;
 let AUTO_GO_TO_BUTTON_DEVELOPER_PAGE = false;
 
 // page constants > scroll buttons
-let SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT = 2000;
+export const SCROLL_ASSIST_BUTTONS_MIN_SCROLL_HEIGHT = 2000;
 
 // page constants > charts page
 let TABLE_DATA_FULL_HEIGHT = 30; // in units of rem
