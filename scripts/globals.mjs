@@ -11,7 +11,6 @@ import {
   LOCALSTORAGE_USED_TEXT,
   SCHEDULE_TABLE_MAIN_SECTION,
   STORAGE_FREE_TEXT,
-  STORAGE_METER_STEPS,
   STORAGE_SIZE_CALC_PROGRESS_DIV,
   STORAGE_SIZE_CALC_PROGRESS_TEXT,
   STORAGE_TOTAL_TEXT,
@@ -22,6 +21,7 @@ import {
   TOTAL_STORAGE_USED_METER_DIV,
   TOTAL_STORAGE_USED_TEXT,
 } from './constant_elems.mjs';
+import { STORAGE_METER_STEPS } from './constants.mjs';
 import { AsyncManager } from './lib/async_manager.mjs';
 import { CriticalCodeManager } from './lib/critical_code.mjs';
 import { EventManager } from './lib/event_manager.mjs';
@@ -172,7 +172,7 @@ export function setAllStorageErrorPrinted(newAllStorageErrorPrinted) {
 }
 
 
-let storageManager = new DataStorageManager();
+export const storageManager = new DataStorageManager();
 export const eventManager = new EventManager(storageManager);
 export const criticalCodeManager = new CriticalCodeManager();
 export const asyncManager = new AsyncManager();

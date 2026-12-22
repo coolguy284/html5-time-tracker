@@ -410,6 +410,6 @@ export function jsStringToUtf8Bytes(inputString) {
   return codePointArrayToUtf8Bytes(utf16BEStringToCodePointArray(inputString));
 }
 
-// function utf8BytesToJsString(utf8Bytes) {
-//   return codePointArrayToUtf16BEString(utf8BytesToCodePointArray(utf8Bytes));
-// }
+export function utf8BytesToJsString(utf8Bytes) {
+  return codePointArrayToUtf16BEString(utf8BytesToCodePointArray(utf8Bytes));
+}

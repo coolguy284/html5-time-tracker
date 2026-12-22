@@ -33,7 +33,6 @@ import {
   DATA_SECTION_SHOW_BACKTEMPORAL,
   DATA_SECTION_SHOW_DUPLICATES,
   DATA_SECTION_SHOW_REMOVED,
-  DATA_VIEW_ADDL_INFO_BIG_INDENT,
   EVENT_MAPPINGS_SELECT,
   EVENTS_SECTION_DIV,
   PERSISTENCE_STATUS,
@@ -41,9 +40,6 @@ import {
   SCROLL_TO_BUTTON_BUTTON,
   SCROLL_TO_TOP_BUTTON,
   STATS_DIV,
-  STATS_ENTRY_COLOR_BLOCK_WIDTH,
-  STATS_ENTRY_GAP_WIDTH,
-  STORAGE_MEDIUM_SELECT,
   STORAGE_DATA_AVAILABLE_BYTES,
   STORAGE_DATA_BYTES,
   STORAGE_DATA_BYTES_ON_DISK,
@@ -60,11 +56,16 @@ import {
   STORAGE_VERSION_SELECT,
   STORAGE_RECALCULATE_MAX_BTN,
   STORAGE_REFRESH_VIEW_BTN,
-  TABLE_DATA_FULL_HEIGHT,
-  TABLE_STRIPE_WIDTH,
   TOTAL_TIME_P,
   WEEK_PICKER_DIV_SELECT,
 } from './constant_elems.mjs';
+import {
+  DATA_VIEW_ADDL_INFO_BIG_INDENT,
+  STATS_ENTRY_COLOR_BLOCK_WIDTH,
+  STATS_ENTRY_GAP_WIDTH,
+  TABLE_DATA_FULL_HEIGHT,
+  TABLE_STRIPE_WIDTH,
+} from './constants.mjs';
 import { fillParsedEvents } from './func_charts.mjs';
 import { addEvent } from './func_events.mjs';
 import { rawDataLoad } from './func_raw_data.mjs';
@@ -1055,7 +1056,7 @@ export function performScrollToTop() {
   currentHtmlElem.scrollTop = 0;
 }
 
-function performScrollToBottom() {
+export function performScrollToBottom() {
   let currentHtmlElem = mainPageManager.getCurrentPageHTMLElem();
   
   currentHtmlElem.scrollTop = currentHtmlElem.scrollHeight;

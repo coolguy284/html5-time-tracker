@@ -91,30 +91,30 @@ function getEventGroups(eventName) {
   });
 }
 
-// function getEventGroup(eventNameSingle) {
-//   const eventToGroupMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].eventToGroup;
+function getEventGroup(eventNameSingle) {
+  const eventToGroupMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].eventToGroup;
   
-//   if (eventNameSingle in eventToGroupMapping) {
-//     return eventToGroupMapping[eventNameSingle];
-//   } else {
-//     return EVENT_MAPPINGS_DEFAULT_EVENT_GROUP;
-//   }
-// }
+  if (eventNameSingle in eventToGroupMapping) {
+    return eventToGroupMapping[eventNameSingle];
+  } else {
+    return EVENT_MAPPINGS_DEFAULT_EVENT_GROUP;
+  }
+}
 
 // gets the event with highest priority from a list
 export function getEventSingle(eventName) {
   return getEvents(eventName).map(x => [x, eventPriorities[x]]).reduce((a, c) => c[1] > a[1] ? c : a)[0];
 }
 
-// function getEventGroupSingle(eventName) {
-//   return getEventGroup(getEventSingle(eventName));
-// }
+export function getEventGroupSingle(eventName) {
+  return getEventGroup(getEventSingle(eventName));
+}
 
 function getEventGroupColors(groupNames) {
   return groupNames.map(getEventGroupColor);
 }
 
-function getEventGroupColor(groupName) {
+export function getEventGroupColor(groupName) {
   const groupToColorMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].groupToColor;
   
   if (groupName in groupToColorMapping) {
@@ -142,9 +142,9 @@ export function getEventUniqueColors(eventName) {
   return Array.from(new Set(getEventGroupColors(getEventGroups(eventName))));
 }
 
-// function getEventColor(eventName) {
-//   return getEventGroupColor(getEventGroupSingle(eventName));
-// }
+export function getEventColor(eventName) {
+  return getEventGroupColor(getEventGroupSingle(eventName));
+}
 
 export function eventArrOnlyToggles(eventNames) {
   return eventNames.reduce((a, c) => toggleEventsSet.has(c) ? a + 1 : a, 0) == eventNames.length;

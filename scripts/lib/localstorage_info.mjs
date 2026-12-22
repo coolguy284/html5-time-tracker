@@ -280,6 +280,6 @@ export async function localStorageReport(progressFunc) {
 //   delete localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY];
 // }
 
-// async function localStorageInfoRecalculate(progressFunc) {
-//   await localStorageTest_FillCache(progressFunc);
-// }
+export async function localStorageInfoRecalculate(progressFunc) {
+  await localStorageTest_FillCache(progressFunc);
+}
