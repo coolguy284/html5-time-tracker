@@ -14,10 +14,10 @@ import {
 } from './globals.mjs';
 import { prettifyJson } from './func_raw_data.mjs';
 import { deepEqual } from './lib/deep_obj_funcs.mjs';
-// import {
-//   scrollToBottom,
-//   scrollToTop,
-// } from './lib/ui/funcs.mjs';
+import {
+  scrollToBottom,
+  scrollToTop,
+} from './lib/ui/funcs.mjs';
 
 let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   taskName: 'getPseudoRawDataFromStorage',

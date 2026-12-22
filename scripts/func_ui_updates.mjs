@@ -859,7 +859,7 @@ export const refreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   }
 });
 
-let resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
+export const resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   taskName: 'resetAndRefreshAllStorageCapacityView',
   groupNames: ['storage'],
   critical: true,
@@ -961,19 +961,19 @@ export function updateRawDataDisplay() {
 
 // extras > settings page updates
 
-async function updateSettingsPageMediumSelect() {
-  let medium = await eventManager.getMediumFormat();
+// async function updateSettingsPageMediumSelect() {
+//   let medium = await eventManager.getMediumFormat();
   
-  switch (medium) {
-    case 'LocalStorage':
-      STORAGE_MEDIUM_SELECT.value = 'LocalStorage';
-      break;
+//   switch (medium) {
+//     case 'LocalStorage':
+//       STORAGE_MEDIUM_SELECT.value = 'LocalStorage';
+//       break;
     
-    case 'OPFS':
-      STORAGE_MEDIUM_SELECT.value = 'Origin Private File System';
-      break;
-  }
-}
+//     case 'OPFS':
+//       STORAGE_MEDIUM_SELECT.value = 'Origin Private File System';
+//       break;
+//   }
+// }
 
 export function updateSettingsPageVersionSelect() {
   let version = eventManager.getMediumVer();

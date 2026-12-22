@@ -98,23 +98,23 @@ export function uint8ArrayToUtf16BE(inputArray) {
 
 // converts a utf16be string to a uint8array
 // see above for format specifications
-// function utf16BEToUint8Array(inputString) {
-//   // calculate length of uint8array
-//   const outputArrayLength = inputString.length * 2;
+export function utf16BEToUint8Array(inputString) {
+  // calculate length of uint8array
+  const outputArrayLength = inputString.length * 2;
   
-//   // create output array
-//   const outputArray = new Uint8Array(outputArrayLength);
+  // create output array
+  const outputArray = new Uint8Array(outputArrayLength);
   
-//   // fill output array
-//   for (let i = 0; i < inputString.length; i++) {
-//     const charCode = inputString.charCodeAt(i);
+  // fill output array
+  for (let i = 0; i < inputString.length; i++) {
+    const charCode = inputString.charCodeAt(i);
     
-//     outputArray[i * 2] = Math.floor(charCode / 256);
-//     outputArray[i * 2 + 1] = charCode % 256;
-//   }
+    outputArray[i * 2] = Math.floor(charCode / 256);
+    outputArray[i * 2 + 1] = charCode % 256;
+  }
   
-//   return outputArray;
-// }
+  return outputArray;
+}
 
 function surrogatePairToCodePoint(highCharCode, lowCharCode) {
   if (!(highCharCode >= 0xd800 && highCharCode <= 0xdbff)) {

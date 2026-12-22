@@ -1,4 +1,8 @@
 import {
+  packedUtf16BEToUint8Array,
+  utf16BEToUint8Array,
+} from './lib/binary.mjs';
+import {
   DELETE_ALL_DATA_BTN,
   EXPORT_DATA_ENC_CHANGE_BTN,
   EXPORT_DATA_BTN,

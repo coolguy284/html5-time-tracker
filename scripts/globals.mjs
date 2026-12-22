@@ -176,7 +176,7 @@ let storageManager = new DataStorageManager();
 export const eventManager = new EventManager(storageManager);
 export const criticalCodeManager = new CriticalCodeManager();
 export const asyncManager = new AsyncManager();
-let storageUsedMeter = new StorageMeterManager(
+export const storageUsedMeter = new StorageMeterManager(
   {
     meterDiv: STORAGE_USED_METER_DIV,
     meterSteps: STORAGE_METER_STEPS,
@@ -188,7 +188,7 @@ let storageUsedMeter = new StorageMeterManager(
     calcProgressText: STORAGE_SIZE_CALC_PROGRESS_TEXT,
   }
 );
-let localStorageUsedMeter = new StorageMeterManager(
+export const localStorageUsedMeter = new StorageMeterManager(
   {
     meterDiv: LOCALSTORAGE_USED_METER_DIV,
     meterSteps: STORAGE_METER_STEPS,
@@ -200,7 +200,7 @@ let localStorageUsedMeter = new StorageMeterManager(
     calcProgressText: LOCALSTORAGE_SIZE_CALC_PROGRESS_TEXT,
   }
 );
-let totalStorageUsedMeter = new StorageMeterManager(
+export const totalStorageUsedMeter = new StorageMeterManager(
   {
     meterDiv: TOTAL_STORAGE_USED_METER_DIV,
     meterSteps: STORAGE_METER_STEPS,
@@ -229,7 +229,7 @@ export const dataPageEventsShown = new IntegerSelectWithCustom(
   }
 );
 
-let mainPageManager = new PageManager();
-let extrasPageManager = new PageManager();
+export const mainPageManager = new PageManager();
+export const extrasPageManager = new PageManager();
 
-let globalEventTarget = new EventTarget();
+export const globalEventTarget = new EventTarget();
