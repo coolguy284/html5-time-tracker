@@ -72,4 +72,12 @@ export function initOnClick() {
   RAW_DATA_SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { rawDataScrollToBottom(); });
   RAW_DATA_SAVE_IN_MEM_DATA_BTN.addEventListener('click', () => { rawDataSaveInMemoryData(); });
   RAW_DATA_LOAD_IN_MEM_DATA_BTN.addEventListener('click', () => { rawDataLoadInMemoryData(); });
+  STORAGE_VERSION_SELECT.addEventListener('change', () => { updateStorageVersion(); });
+  EXPORT_DATA_BTN.addEventListener('click', () => { settingsExportData(); });
+  EXPORT_DATA_ENC_CHANGE_BTN.addEventListener('click', () => { settingsExportDataUTF16BEToUTF8(); });
+  IMPORT_DATA_BTN.addEventListener('click', () => { settingsImportData(); });
+  IMPORT_DATA_ENC_CHANGE_BTN.addEventListener('click', () => { settingsImportDataUTF8ToUTF16BE(); });
+  DELETE_ALL_DATA_BTN.addEventListener('click', () => { settingsDeleteAllData(); });
+  REQUEST_PERSISTENCE_BTN.addEventListener('click', () => { requestPersistence(); });
+  BUTTON_DEVELOPER_MODE.addEventListener('change', () => { updateDisplayedButtons(); });
 }

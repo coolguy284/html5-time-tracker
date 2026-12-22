@@ -1,8 +1,8 @@
 import {
   DELETE_ALL_DATA_BTN,
-  EXPORT_DATA_2_BTN,
+  EXPORT_DATA_ENC_CHANGE_BTN,
   EXPORT_DATA_BTN,
-  IMPORT_DATA_2_BTN,
+  IMPORT_DATA_ENC_CHANGE_BTN,
   IMPORT_DATA_BTN,
 } from './constant_elems.mjs';
 import { dispatchStorageUpdate } from './func_events.mjs';
@@ -23,7 +23,7 @@ import {
 
 let settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportData',
-  [EXPORT_DATA_BTN, EXPORT_DATA_2_BTN],
+  [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
   async () => {
     let textValue = await storageManager.getDataAsUtf16();
     
@@ -43,7 +43,7 @@ let settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportDataUTF16BEToUTF8',
-  [EXPORT_DATA_BTN, EXPORT_DATA_2_BTN],
+  [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
   async () => {
     let textValue = await storageManager.getDataAsUtf16();
     
@@ -59,7 +59,7 @@ let settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportData',
-  [IMPORT_DATA_BTN, IMPORT_DATA_2_BTN],
+  [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
@@ -82,7 +82,7 @@ let settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
 
 let settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportDataUTF8ToUTF16BE',
-  [IMPORT_DATA_BTN, IMPORT_DATA_2_BTN],
+  [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
   async () => {
     let fileArr = await importDataFromFile();
     
