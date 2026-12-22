@@ -35,20 +35,20 @@
     
     <div id = 'main_section_div'>
       <div id = 'events_section_div'>
-        <button id = 'events_nil_btn'>Nil</button>
-        <button id = 'events_event_btn'>Event</button>
+        <button>Nil</button>
+        <button>Event</button>
         <fieldset>
           <legend>Category</legend>
-          <button id = 'events_event_in_category_btn'>Event In Category</button>
+          <button>Event In Category</button>
           <fieldset>
             <legend>Subcategory</legend>
-            <button id = 'events_event_in_sub_category_btn'>Event In Subcategory</button>
+            <button>Event In Subcategory</button>
           </fieldset>
         </fieldset>
         <fieldset>
           <legend>Toggles</legend>
           <label>
-            <input type = 'checkbox' onchange = 'addEvent(this);'>
+            <input type = 'checkbox'>
             Togglable Event
           </label>
         </fieldset>
@@ -58,11 +58,11 @@
         <h1>Weekly</h1>
         
         <div id = 'week_picker_div' class = 'flex_row'>
-          <button class = 'flat_right' onclick = 'decreaseWeek();'>&lt;</button>
-          <select id = 'week_picker_div_select' onchange = 'updateTableAndWeekStatsDisplay();'>
+          <button id = 'week_decrease_btn' class = 'flat_right'>&lt;</button>
+          <select id = 'week_picker_div_select'>
             <option value = '0'>Week of 2000-01-01</option>
           </select>
-          <button class = 'flat_left' onclick = 'increaseWeek();'>&gt;</button>
+          <button id = 'week_increase_btn' class = 'flat_left'>&gt;</button>
         </div>
         
         <div id = 'schedule_table'>
@@ -131,22 +131,22 @@
         
         <h4>Event Mapping</h4>
         
-        <select id = 'event_mappings_select' onchange = 'updateChartsSectionRenderingOnly();'>
+        <select id = 'event_mappings_select'>
           <option>Null</option>
         </select>
         
         <fieldset id = 'collapse_stats_by_fieldset'>
           <legend>Collapse Stats By</legend>
           <label for = 'stats_collapse_none'>
-            <input type = 'radio' id = 'stats_collapse_none' name = 'collapse_stats_by' onchange = 'updateChartsSectionRenderingOnly();' checked>
+            <input type = 'radio' id = 'stats_collapse_none' name = 'collapse_stats_by' checked>
             None
           </label>
           <label for = 'stats_collapse_main_event'>
-            <input type = 'radio' id = 'stats_collapse_main_event' name = 'collapse_stats_by' onchange = 'updateChartsSectionRenderingOnly();'>
+            <input type = 'radio' id = 'stats_collapse_main_event' name = 'collapse_stats_by'>
             Main Event
           </label>
           <label for = 'stats_collapse_group'>
-            <input type = 'radio' id = 'stats_collapse_group' name = 'collapse_stats_by' onchange = 'updateChartsSectionRenderingOnly();'>
+            <input type = 'radio' id = 'stats_collapse_group' name = 'collapse_stats_by'>
             Group
           </label>
         </fieldset>
@@ -154,20 +154,20 @@
         <fieldset id = 'collapse_table_by_fieldset'>
           <legend>Collapse Table By</legend>
           <label for = 'table_collapse_none'>
-            <input type = 'radio' id = 'table_collapse_none' name = 'collapse_table_by' onchange = 'updateChartsSectionRenderingOnly();' checked>
+            <input type = 'radio' id = 'table_collapse_none' name = 'collapse_table_by' checked>
             None
           </label>
           <label for = 'table_collapse_identical_colors'>
-            <input type = 'radio' id = 'table_collapse_identical_colors' name = 'collapse_table_by' onchange = 'updateChartsSectionRenderingOnly();' checked>
+            <input type = 'radio' id = 'table_collapse_identical_colors' name = 'collapse_table_by' checked>
             Identical Colors
           </label>
           <label for = 'table_collapse_main_event'>
-            <input type = 'radio' id = 'table_collapse_main_event' name = 'collapse_table_by' onchange = 'updateChartsSectionRenderingOnly();'>
+            <input type = 'radio' id = 'table_collapse_main_event' name = 'collapse_table_by'>
             Main Event
           </label>
         </fieldset>
         
-        <button id = 'refresh_charts_button' onclick = 'updateChartsSection();'>Refresh</button>
+        <button id = 'refresh_charts_button'>Refresh</button>
       </div>
       
       <div id = 'data_section_div' style = 'display: none;'>
@@ -176,21 +176,21 @@
         <hr>
         
         <div class = 'flex_row'>
-          <button id = 'unremove_last_evt_btn' class = 'safe_bg' onclick = 'unRemoveLastEvent();'>Unremove Last</button>
-          <button id = 'remove_last_evt_btn' class = 'caution_bg' onclick = 'removeLastEvent();'>Remove Last</button>
+          <button id = 'unremove_last_evt_btn' class = 'safe_bg'>Unremove Last</button>
+          <button id = 'remove_last_evt_btn' class = 'caution_bg'>Remove Last</button>
         </div>
         
         <div class = 'flex_row'>
           <h4>Purge:</h4>
-          <button id = 'purge_removed_entries_btn' class = 'caution_bg' onclick = 'purgeRemovedEntries();'>Removed</button>
-          <button id = 'purge_backtemporal_entries_btn' class = 'caution_bg' onclick = 'purgeBacktemporalEntries();'>Backtemporal</button>
-          <button id = 'both_purges_btn' class = 'caution_bg' onclick = 'bothPurgeEntries();'>Both</button>
+          <button id = 'purge_removed_entries_btn' class = 'caution_bg'>Removed</button>
+          <button id = 'purge_backtemporal_entries_btn' class = 'caution_bg'>Backtemporal</button>
+          <button id = 'both_purges_btn' class = 'caution_bg'>Both</button>
         </div>
         
         <div class = 'flex_row'>
           <h4>Latest Event:</h4>
-          <button id = 'set_last_evt_annotation_btn' onclick = 'setLastEventAnnotation();'>Set Annotation</button>
-          <button id = 'duplicate_evt_backwards_btn' onclick = 'duplicateEventBackwards();'>Duplicate Backwards</button>
+          <button id = 'set_last_evt_annotation_btn'>Set Annotation</button>
+          <button id = 'duplicate_evt_backwards_btn'>Duplicate Backwards</button>
         </div>
         
         <fieldset class = 'flex_row wrap'>
@@ -609,33 +609,5 @@
     </div>
     
     <script src = 'scripts/main.mjs' type = 'module'></script>
-    
-    <script src = 'scripts/constants.js'></script>
-    <script src = 'scripts/constant_css_colors.js'></script>
-    <script src = 'scripts/common.js'></script>
-    <script src = 'scripts/common_ui.js'></script>
-    <script src = 'scripts/lib/deep_obj_funcs.js'></script>
-    <script src = 'scripts/lib/binary.js'></script>
-    <script src = 'scripts/lib/critical_code.js'></script>
-    <script src = 'scripts/lib/async_manager.js'></script>
-    <script src = 'scripts/lib/localstorage_info.js'></script>
-    <script src = 'scripts/lib/file_import_export.js'></script>
-    <script src = 'scripts/lib/version_transmuter.js'></script>
-    <script src = 'scripts/lib/storage_manager.js'></script>
-    <script src = 'scripts/lib/event_manager.js'></script>
-    <script src = 'scripts/lib/ui/funcs.js'></script>
-    <script src = 'scripts/lib/ui/meter_manager.js'></script>
-    <script src = 'scripts/lib/ui/page_manager.js'></script>
-    <script src = 'scripts/lib/ui/select_w_custom.js'></script>
-    <script src = 'scripts/lib/ui/storage_meter_manager.js'></script>
-    <script src = 'scripts/globals.js'></script>
-    <script src = 'scripts/func_ui_updates.js'></script>
-    <script src = 'scripts/func_events.js'></script>
-    <script src = 'scripts/func_charts.js'></script>
-    <script src = 'scripts/func_edit.js'></script>
-    <script src = 'scripts/func_raw_data.js'></script>
-    <script src = 'scripts/func_settings.js'></script>
-    <script src = 'scripts/init_ui_updates.js'></script>
-    <script src = 'scripts/init.js'></script>
   </body>
 </html>
