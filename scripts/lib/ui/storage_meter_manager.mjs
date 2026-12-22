@@ -1,7 +1,7 @@
 import { prettifyBytes } from '../../common.mjs';
 import { MeterManager } from './meter_manager.mjs';
 
-class StorageMeterManager {
+export class StorageMeterManager {
   #meterManager;
   #totalText;
   #usedText;

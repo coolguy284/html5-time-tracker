@@ -80,3 +80,7 @@ export const TOTAL_STORAGE_USED_METER_DIV = total_storage_used_meter_div;
 export const TOTAL_STORAGE_TOTAL_TEXT = total_storage_total_text;
 export const TOTAL_STORAGE_USED_TEXT = total_storage_used_text;
 export const TOTAL_STORAGE_FREE_TEXT = total_storage_free_text;
+export const EVENTS_SHOWN = events_shown;
+export const EVENTS_SHOWN_CUSTOM = events_shown_custom;
+export const DATA_EVENTS_SHOWN = data_events_shown;
+export const DATA_EVENTS_SHOWN_CUSTOM = data_events_shown_custom;

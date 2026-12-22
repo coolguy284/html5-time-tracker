@@ -1,7 +1,7 @@
 import { criticalCodeManager } from '../globals.mjs';
 
 // class for managing and waiting on asynchronous events
-class AsyncManager {
+export class AsyncManager {
   #currentTasks = new Map();
   #currentGroups = new Map();
   #allTasksFinishListeners = new Set();

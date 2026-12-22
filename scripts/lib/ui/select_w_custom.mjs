@@ -1,4 +1,4 @@
-class IntegerSelectWithCustom {
+export class IntegerSelectWithCustom {
   #selectElem;
   #inputElem;
   #customName;

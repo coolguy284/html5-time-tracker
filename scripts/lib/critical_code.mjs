@@ -1,6 +1,6 @@
 // keeps track of when asynchronous critical code (such as saving data) is running, and will attempt to stop page close if so
 
-class CriticalCodeManager {
+export class CriticalCodeManager {
   #unloadListener;
   #criticalCode = new Set();
   

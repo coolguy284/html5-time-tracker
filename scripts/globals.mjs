@@ -1,4 +1,33 @@
-import { SCHEDULE_TABLE_MAIN_SECTION } from './constant_elems.mjs';
+import {
+  DATA_EVENTS_SHOWN,
+  DATA_EVENTS_SHOWN_CUSTOM,
+  EVENTS_SHOWN,
+  EVENTS_SHOWN_CUSTOM,
+  LOCALSTORAGE_FREE_TEXT,
+  LOCALSTORAGE_SIZE_CALC_PROGRESS_DIV,
+  LOCALSTORAGE_SIZE_CALC_PROGRESS_TEXT,
+  LOCALSTORAGE_TOTAL_TEXT,
+  LOCALSTORAGE_USED_METER_DIV,
+  LOCALSTORAGE_USED_TEXT,
+  SCHEDULE_TABLE_MAIN_SECTION,
+  STORAGE_FREE_TEXT,
+  STORAGE_METER_STEPS,
+  STORAGE_SIZE_CALC_PROGRESS_DIV,
+  STORAGE_SIZE_CALC_PROGRESS_TEXT,
+  STORAGE_TOTAL_TEXT,
+  STORAGE_USED_METER_DIV,
+  STORAGE_USED_TEXT,
+  TOTAL_STORAGE_FREE_TEXT,
+  TOTAL_STORAGE_TOTAL_TEXT,
+  TOTAL_STORAGE_USED_METER_DIV,
+  TOTAL_STORAGE_USED_TEXT,
+} from './constant_elems.mjs';
+import { AsyncManager } from './lib/async_manager.mjs';
+import { CriticalCodeManager } from './lib/critical_code.mjs';
+import { EventManager } from './lib/event_manager.mjs';
+import { PageManager } from './lib/ui/page_manager.mjs';
+import { IntegerSelectWithCustom } from './lib/ui/select_w_custom.mjs';
+import { StorageMeterManager } from './lib/ui/storage_meter_manager.mjs';
 
 /*
   {
@@ -130,51 +159,51 @@ export const criticalCodeManager = new CriticalCodeManager();
 export const asyncManager = new AsyncManager();
 let storageUsedMeter = new StorageMeterManager(
   {
-    meterDiv: storage_used_meter_div,
+    meterDiv: STORAGE_USED_METER_DIV,
     meterSteps: STORAGE_METER_STEPS,
-    totalText: storage_total_text,
-    usedText: storage_used_text,
-    freeText: storage_free_text,
+    totalText: STORAGE_TOTAL_TEXT,
+    usedText: STORAGE_USED_TEXT,
+    freeText: STORAGE_FREE_TEXT,
     percentPrecision: 1,
-    calcProgressDiv: storage_size_calc_progress_div,
-    calcProgressText: storage_size_calc_progress_text,
+    calcProgressDiv: STORAGE_SIZE_CALC_PROGRESS_DIV,
+    calcProgressText: STORAGE_SIZE_CALC_PROGRESS_TEXT,
   }
 );
 let localStorageUsedMeter = new StorageMeterManager(
   {
-    meterDiv: localstorage_used_meter_div,
+    meterDiv: LOCALSTORAGE_USED_METER_DIV,
     meterSteps: STORAGE_METER_STEPS,
-    totalText: localstorage_total_text,
-    usedText: localstorage_used_text,
-    freeText: localstorage_free_text,
+    totalText: LOCALSTORAGE_TOTAL_TEXT,
+    usedText: LOCALSTORAGE_USED_TEXT,
+    freeText: LOCALSTORAGE_FREE_TEXT,
     percentPrecision: 5,
-    calcProgressDiv: localstorage_size_calc_progress_div,
-    calcProgressText: localstorage_size_calc_progress_text,
+    calcProgressDiv: LOCALSTORAGE_SIZE_CALC_PROGRESS_DIV,
+    calcProgressText: LOCALSTORAGE_SIZE_CALC_PROGRESS_TEXT,
   }
 );
 let totalStorageUsedMeter = new StorageMeterManager(
   {
-    meterDiv: total_storage_used_meter_div,
+    meterDiv: TOTAL_STORAGE_USED_METER_DIV,
     meterSteps: STORAGE_METER_STEPS,
-    totalText: total_storage_total_text,
-    usedText: total_storage_used_text,
-    freeText: total_storage_free_text,
+    totalText: TOTAL_STORAGE_TOTAL_TEXT,
+    usedText: TOTAL_STORAGE_USED_TEXT,
+    freeText: TOTAL_STORAGE_FREE_TEXT,
     percentPrecision: 5,
     calcProgressDiv: null,
     calcProgressText: null,
   }
 );
 export const editPageEventsShown = new IntegerSelectWithCustom(
-  events_shown,
-  events_shown_custom,
+  EVENTS_SHOWN,
+  EVENTS_SHOWN_CUSTOM,
   'Custom',
   {
     'All': Infinity,
   }
 );
 let dataPageEventsShown = new IntegerSelectWithCustom(
-  data_events_shown,
-  data_events_shown_custom,
+  DATA_EVENTS_SHOWN,
+  DATA_EVENTS_SHOWN_CUSTOM,
   'Custom',
   {
     'All': Infinity,
