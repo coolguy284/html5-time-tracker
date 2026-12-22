@@ -30,19 +30,19 @@
     </div>
     
     <div id = 'scroll_to_top_button_div'>
-      <button id = 'scroll_to_top_button' style = 'display: none;' onclick = 'performScrollToTop();'>&and;</button>
+      <button id = 'scroll_to_top_button' style = 'display: none;'>&and;</button>
     </div>
     
     <div id = 'main_section_div'>
       <div id = 'events_section_div'>
-        <button onclick = 'addEvent(this);'>Nil</button>
-        <button onclick = 'addEvent(this);'>Event</button>
+        <button id = 'events_nil_btn'>Nil</button>
+        <button id = 'events_event_btn'>Event</button>
         <fieldset>
           <legend>Category</legend>
-          <button onclick = 'addEvent(this);'>Event In Category</button>
+          <button id = 'events_event_in_category_btn'>Event In Category</button>
           <fieldset>
             <legend>Subcategory</legend>
-            <button onclick = 'addEvent(this);'>Event In Subcategory</button>
+            <button id = 'events_event_in_sub_category_btn'>Event In Subcategory</button>
           </fieldset>
         </fieldset>
         <fieldset>

@@ -1049,7 +1049,7 @@ export function hideScrollButtons() {
   SCROLL_TO_BUTTON_BUTTON.style.display = 'none';
 }
 
-function performScrollToTop() {
+export function performScrollToTop() {
   let currentHtmlElem = mainPageManager.getCurrentPageHTMLElem();
   
   currentHtmlElem.scrollTop = 0;
