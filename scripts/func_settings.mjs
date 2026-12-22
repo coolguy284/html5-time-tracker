@@ -21,7 +21,7 @@ import {
   importDataFromFile,
 } from './lib/file_import_export.mjs';
 
-let settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
+export const settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportData',
   [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
   async () => {
@@ -41,7 +41,7 @@ let settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
+export const settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportDataUTF16BEToUTF8',
   [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
   async () => {
@@ -57,7 +57,7 @@ let settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
+export const settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportData',
   [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
   async () => {
@@ -80,7 +80,7 @@ let settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
+export const settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportDataUTF8ToUTF16BE',
   [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
   async () => {
@@ -100,7 +100,7 @@ let settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let settingsDeleteAllData = asyncManager.wrapAsyncFunctionWithButton(
+export const settingsDeleteAllData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsDeleteAllData',
   DELETE_ALL_DATA_BTN,
   async () => {

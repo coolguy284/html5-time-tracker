@@ -215,8 +215,7 @@ export const setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
 //   }
 // }
 
-//let updateStorageVersion =
-asyncManager.wrapAsyncFunctionWithButton(
+export const updateStorageVersion = asyncManager.wrapAsyncFunctionWithButton(
   'updateStorageVersion',
   STORAGE_VERSION_SELECT,
   async () => {
@@ -280,8 +279,7 @@ asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-//let requestPersistence =
-asyncManager.wrapAsyncFunction({
+export const requestPersistence = asyncManager.wrapAsyncFunction({
   taskName: 'requestPersistence',
   groupNames: ['persistence'],
   critical: true,

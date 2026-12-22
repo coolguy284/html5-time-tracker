@@ -75,7 +75,7 @@ class RawDataTextHiderAccessor {
   }
 }
 
-let rawDataTextValue = new RawDataTextHiderAccessor();
+export const rawDataTextValue = new RawDataTextHiderAccessor();
 
 function getRawDataTextValue() {
   if (RAW_DATA_TEXT.style.display == 'none') {
@@ -169,8 +169,7 @@ function setRawDataTextValueAsUTF8Only(value) {
   }
 }
 
-//let rawDataSave =
-asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataSave = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataSave',
   RAW_DATA_SAVE_BTN,
   async () => {
@@ -208,36 +207,36 @@ asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-// function rawDataDelete() {
-//   if (!confirm('Are you sure?')) return;
+export function rawDataDelete() {
+  if (!confirm('Are you sure?')) return;
   
-//   storageManager.deleteData();
-//   rawDataLoad();
-//   dispatchStorageUpdate();
-// }
+  storageManager.deleteData();
+  rawDataLoad();
+  dispatchStorageUpdate();
+}
 
-// function rawDataExportToFile() {
-//   let textValue = getRawDataTextValue();
+export function rawDataExportToFile() {
+  let textValue = getRawDataTextValue();
   
-//   if (textValue != null) {
-//     let resultUint8Array;
+  if (textValue != null) {
+    let resultUint8Array;
     
-//     switch (getRawDataTextStatus()) {
-//       case 'text':
-//         resultUint8Array = utf16BEToUint8Array(textValue);
-//         break;
+    switch (getRawDataTextStatus()) {
+      case 'text':
+        resultUint8Array = utf16BEToUint8Array(textValue);
+        break;
       
-//       case 'utf-8':
-//       case 'binary':
-//         resultUint8Array = packedUtf16BEToUint8Array(textValue);
-//         break;
-//     }
+      case 'utf-8':
+      case 'binary':
+        resultUint8Array = packedUtf16BEToUint8Array(textValue);
+        break;
+    }
     
-//     exportDataToFile(resultUint8Array, 'archive.txt');
-//   }
-// }
+    exportDataToFile(resultUint8Array, 'archive.txt');
+  }
+}
 
-function rawDataExportToFileUTF16BEToUTF8() {
+export function rawDataExportToFileUTF16BEToUTF8() {
   let textValue = getRawDataTextValue();
   
   if (textValue != null) {
@@ -254,7 +253,7 @@ function rawDataExportToFileUTF16BEToUTF8() {
   }
 }
 
-let rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFile',
   [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN],
   async () => {
@@ -276,7 +275,7 @@ let rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let rawDataImportFromFileUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataImportFromFileUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFileUTF8ToUTF16BE',
   [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN],
   async () => {
@@ -333,7 +332,7 @@ export function prettifyJson(jsonValue, depth) {
   }
 }
 
-function rawDataPrettify() {
+export function rawDataPrettify() {
   try {
     switch (getRawDataTextStatus()) {
       case null:
@@ -377,7 +376,7 @@ function rawDataPrettify() {
   }
 }
 
-function rawDataCondensify() {
+export function rawDataCondensify() {
   try {
     switch (getRawDataTextStatus()) {
       case null:
@@ -421,7 +420,7 @@ function rawDataCondensify() {
   }
 }
 
-function rawDataValidate() {
+export function rawDataValidate() {
   try {
     switch (getRawDataTextStatus()) {
       case null:
@@ -455,15 +454,15 @@ function rawDataValidate() {
   }
 }
 
-function rawDataScrollToTop() {
+export function rawDataScrollToTop() {
   scrollToTop(RAW_DATA_TEXT);
 }
 
-function rawDataScrollToBottom() {
+export function rawDataScrollToBottom() {
   scrollToBottom(RAW_DATA_TEXT);
 }
 
-let rawDataSaveInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataSaveInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataSaveInMemoryData',
   RAW_DATA_SAVE_IN_MEM_DATA_BTN,
   async () => {
@@ -471,7 +470,7 @@ let rawDataSaveInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-let rawDataLoadInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
+export const rawDataLoadInMemoryData = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataLoadInMemoryData',
   RAW_DATA_LOAD_IN_MEM_DATA_BTN,
   async () => {
