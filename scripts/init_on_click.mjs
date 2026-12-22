@@ -3,6 +3,7 @@ import { performScrollToTop } from './func_ui_updates.mjs';
 
 export function initOnClick() {
   SCROLL_TO_TOP_BUTTON.addEventListener('click', () => { performScrollToTop(); });
+  SCROLL_TO_BOTTOM_BUTTON.addEventListener('click', () => { performScrollToBottom(); });
   WEEK_DECREASE_BTN.addEventListener('click', () => { decreaseWeek(); });
   WEEK_INCREASE_BTN.addEventListener('click', () => { increaseWeek(); });
   WEEK_PICKER_DIV_SELECT.addEventListener('change', () => { updateTableAndWeekStatsDisplay(); });
@@ -80,4 +81,10 @@ export function initOnClick() {
   DELETE_ALL_DATA_BTN.addEventListener('click', () => { settingsDeleteAllData(); });
   REQUEST_PERSISTENCE_BTN.addEventListener('click', () => { requestPersistence(); });
   BUTTON_DEVELOPER_MODE.addEventListener('change', () => { updateDisplayedButtons(); });
+  [
+    CHARTS_DIV_BUTTON,
+    DATA_DIV_BUTTON,
+    EDIT_DIV_BUTTON,
+    EXTRAS_DIV_BUTTON,
+  ].map(elem => elem.addEventListener('click', () => { switchPage(elem); }));
 }
