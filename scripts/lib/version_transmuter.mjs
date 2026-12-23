@@ -133,7 +133,7 @@ export class VersionTransmuter {
   }
   
   #checkVersionValidity(version) {
-    for (let validVersion of VersionTransmuter.#validVersions) {
+    for (const validVersion of VersionTransmuter.#validVersions) {
       if (validVersion.major == version.major && validVersion.minor == version.minor && validVersion.format == version.format) {
         return;
       }
@@ -679,7 +679,9 @@ export class VersionTransmuter {
       );
       const groupToColor = Object.fromEntries(entry[3].map(x => {
         const groupName = VersionTransmuter.#v3_getGroupByIndex(x[0], groupNamesList);
+        
         let cssColor;
+        
         switch (x[1]) {
           case 0:
             cssColor = CSS_COLORS_LIST[x[2]];
@@ -697,6 +699,7 @@ export class VersionTransmuter {
             cssColor = x[2];
             break;
         }
+        
         return [groupName, cssColor];
       }));
       
@@ -747,7 +750,7 @@ export class VersionTransmuter {
   }
   
   static #v3_getAllEventNamesForButton(eventButtons, eventNames) {
-    for (let entry of Object.entries(eventButtons)) {
+    for (const entry of Object.entries(eventButtons)) {
       let objectType;
       
       if (typeof entry[1] == 'string') {

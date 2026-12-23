@@ -1,7 +1,7 @@
-let LOCALSTORAGE_TEST_KEY = 'e'; // the key that is accessed for localstorage testing
-let LOCALSTORAGE_INSANE_KEY = 'c284-localStorageInsane'; // the key that is set to the boolean of whether the localstorage sanely stores keys, for convenience
-let LOCALSTORAGE_TOTAL_SIZE_KEY = 'c284-localStorageSizeChars'; // the key that is set to the size of the localstorage, for convenience
-let LOCALSTORAGE_MAX_TEST_SIZE = 10e9; // maximum size in chars that we are willing to test
+const LOCALSTORAGE_TEST_KEY = 'e'; // the key that is accessed for localstorage testing
+const LOCALSTORAGE_INSANE_KEY = 'c284-localStorageInsane'; // the key that is set to the boolean of whether the localstorage sanely stores keys, for convenience
+const LOCALSTORAGE_TOTAL_SIZE_KEY = 'c284-localStorageSizeChars'; // the key that is set to the size of the localstorage, for convenience
+const LOCALSTORAGE_MAX_TEST_SIZE = 10e9; // maximum size in chars that we are willing to test
 
 // pauses execution for a short period of time
 function pauseExecution() {
@@ -34,8 +34,8 @@ async function findMaxValidInputOfFunc(inputFunc, maxValue, progressFunc) {
   let pastLowerBound, pastUpperBound;
   
   while (upperBound - lowerBound > 1) {
-    let trueHalfway = lowerBound / 2 + upperBound / 2;
-    let lowerHalfway = Math.floor(trueHalfway);
+    const trueHalfway = lowerBound / 2 + upperBound / 2;
+    const lowerHalfway = Math.floor(trueHalfway);
     
     if (inputFunc(lowerHalfway)) {
       lowerBound = lowerHalfway;
@@ -68,8 +68,8 @@ async function findMaxValidInputOfFunc(inputFunc, maxValue, progressFunc) {
 }
 
 // test code for above:
-// Promise.all(new Array(100).fill(0).map((x,i)=>i).map(async x=>{let e=[];return [e,await findMaxValidInputOfFunc(y=>y<x, null, y=>e.push(y))]})).then(x=>console.log(x.filter((y,i)=>y[1]!=i-1)))
-// (async v=>{let e=[];return [e,await findMaxValidInputOfFunc(y=>y<v, null, y=>e.push(y))]})(10).then(x=>console.log(x))
+// Promise.all(new Array(100).fill(0).map((x,i)=>i).map(async x=>{const e=[];return [e,await findMaxValidInputOfFunc(y=>y<x, null, y=>e.push(y))]})).then(x=>console.log(x.filter((y,i)=>y[1]!=i-1)))
+// (async v=>{const e=[];return [e,await findMaxValidInputOfFunc(y=>y<v, null, y=>e.push(y))]})(10).then(x=>console.log(x))
 
 // tests whether localstorage can handle a string as long as the input char times length
 function localStorageCanHandle(char, length) {
@@ -90,24 +90,24 @@ async function findMaxLocalStorageLength(char, progressFunc) {
 // returns null if localstorage successfully stored the string without altering it, object with difference info if not
 function localStorageStoresExactly(string) {
   localStorage[LOCALSTORAGE_TEST_KEY] = string;
-  let newString = localStorage[LOCALSTORAGE_TEST_KEY];
+  const newString = localStorage[LOCALSTORAGE_TEST_KEY];
   delete localStorage[LOCALSTORAGE_TEST_KEY];
   
   if (newString == string) {
     return null;
   }
   
-  let errorStrings = [];
+  const errorStrings = [];
   
   if (newString.length != string.length) {
     errorStrings.push(`string length ${string.length}, newString length ${newString.length}`);
   }
   
-  let maxReportedDifferences = 10;
+  const maxReportedDifferences = 10;
   
   let reportedDifferences = 0;
   
-  let maxI = Math.min(string.length, newString.length);
+  const maxI = Math.min(string.length, newString.length);
   for (let i = 0; i < maxI; i++) {
     if (newString[i] == string[i]) {
       continue;
@@ -135,8 +135,8 @@ function getLocalStorageUsageInChars() {
 async function localStorageTest_FillCache_Internal(progressFunc) {
   // test localstorage
   
-  let maxLengthE = (await findMaxLocalStorageLength('e', progressFunc ? value => progressFunc(`(1/5) maxLengthE: ${value}`) : null)) + LOCALSTORAGE_TEST_KEY.length;
-  let maxLengthUnicode = (await findMaxLocalStorageLength('\u7861', progressFunc ? value => progressFunc(`(2/5) maxLengthUnicode: ${value}`) : null)) + LOCALSTORAGE_TEST_KEY.length;
+  const maxLengthE = (await findMaxLocalStorageLength('e', progressFunc ? value => progressFunc(`(1/5) maxLengthE: ${value}`) : null)) + LOCALSTORAGE_TEST_KEY.length;
+  const maxLengthUnicode = (await findMaxLocalStorageLength('\u7861', progressFunc ? value => progressFunc(`(2/5) maxLengthUnicode: ${value}`) : null)) + LOCALSTORAGE_TEST_KEY.length;
   
   if (maxLengthE != maxLengthUnicode) {
     localStorage[LOCALSTORAGE_INSANE_KEY] = `LocalStorage does not treat strings as utf-16\nMaximum length of "e" is ${maxLengthE} but maximum length of "\\u7861" is ${maxLengthUnicode}`;
@@ -144,7 +144,7 @@ async function localStorageTest_FillCache_Internal(progressFunc) {
     return;
   }
   
-  let maxLengthBigUnicode = (await findMaxLocalStorageLength('\ud83d\ude78', progressFunc ? value => progressFunc(`(3/5) maxLengthBigUnicode: ${value}`) : null)) * 2 + LOCALSTORAGE_TEST_KEY.length;
+  const maxLengthBigUnicode = (await findMaxLocalStorageLength('\ud83d\ude78', progressFunc ? value => progressFunc(`(3/5) maxLengthBigUnicode: ${value}`) : null)) * 2 + LOCALSTORAGE_TEST_KEY.length;
   
   // size minus one is checked since big unicode might be stopped one short of max due to being two chars long
   if (maxLengthBigUnicode != maxLengthUnicode && maxLengthBigUnicode != maxLengthUnicode - 1) {
@@ -153,7 +153,7 @@ async function localStorageTest_FillCache_Internal(progressFunc) {
     return;
   }
   
-  let everyCharCode = new Array(65536).fill().map((_, i) => String.fromCharCode(i)).join('');
+  const everyCharCode = new Array(65536).fill().map((_, i) => String.fromCharCode(i)).join('');
   
   let result;
   
@@ -165,7 +165,7 @@ async function localStorageTest_FillCache_Internal(progressFunc) {
     return;
   }
   
-  let invalidSurrogatePair = '\udfff\udbff';
+  const invalidSurrogatePair = '\udfff\udbff';
   
   if (progressFunc) progressFunc(`(5/5) utf-16 invalid surrogate check`);
   
@@ -179,7 +179,7 @@ async function localStorageTest_FillCache_Internal(progressFunc) {
   
   if (progressFunc) progressFunc(`getting current size`);
   
-  let maxSizeInChars = maxLengthE + getLocalStorageUsageInChars();
+  const maxSizeInChars = maxLengthE + getLocalStorageUsageInChars();
   
   localStorage[LOCALSTORAGE_INSANE_KEY] = '0';
   localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY] = maxSizeInChars;
@@ -199,7 +199,7 @@ async function localStorageTest_FillCache(progressFunc) {
 //   }
   
 //   if (localStorage[LOCALSTORAGE_INSANE_KEY] == '0') {
-//     let maxSizeInChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
+//     const maxSizeInChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
     
 //     if (!Number.isSafeInteger(maxSizeInChars)) {
 //       await localStorageTest_FillCache();
@@ -229,14 +229,14 @@ async function localStorageTest_FillCache(progressFunc) {
 //   return localStorage[LOCALSTORAGE_INSANE_KEY] == '0';
 // }
 
-//// gets total size of localstorage in characters, assuming sanity
-//async function getTotalLocalStorageSizeInChars() {
-//  // quota size of localstorage test key name must be included
-//  return getLocalStorageUsageInChars() + (await findMaxLocalStorageLength('e')) + LOCALSTORAGE_TEST_KEY.length;
-//}
+// gets total size of localstorage in characters, assuming sanity
+// async function getTotalLocalStorageSizeInChars() {
+//   // quota size of localstorage test key name must be included
+//   return getLocalStorageUsageInChars() + (await findMaxLocalStorageLength('e')) + LOCALSTORAGE_TEST_KEY.length;
+// }
 
 // gets total size of localstorage using cached value, calculating it on the fly if it doesn't exist yet
-// async function getTotalLocalStorageSizeInChars() {
+// async function getTotalLocalStorageSizeInCharsCached() {
 //   let totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
   
 //   if (!Number.isSafeInteger(totalChars)) {
@@ -262,8 +262,8 @@ export async function localStorageReport(progressFunc) {
     totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
   }
   
-  let usedChars = getLocalStorageUsageInChars();
-  let freeChars = totalChars - usedChars;
+  const usedChars = getLocalStorageUsageInChars();
+  const freeChars = totalChars - usedChars;
   
   return {
     usedChars,

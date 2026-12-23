@@ -288,7 +288,7 @@ export class EventManager {
     // i feel violated
     indexes = deepClone(indexes).sort((a, b) => b - a); // reversed order
     
-    for (let index of indexes) {
+    for (const index of indexes) {
       this.#events.splice(index, 1);
     }
     

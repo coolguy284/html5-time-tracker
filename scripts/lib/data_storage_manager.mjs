@@ -19,12 +19,12 @@ export class DataStorageManager {
   async getDataFormatInMedium() {
     switch (await this.getMediumFormat()) {
       case 'LocalStorage': {
-        let dataString = await this.getDataAsUtf16();
+        const dataString = await this.getDataAsUtf16();
         
         if (dataString == null) {
           return null;
         } else if (dataString[0] == '0' || dataString[0] == '1') {
-          let firstChar = String.fromCharCode(Math.floor(dataString.charCodeAt(1) / 256));
+          const firstChar = String.fromCharCode(Math.floor(dataString.charCodeAt(1) / 256));
           
           if (firstChar == '[' || firstChar == '{') {
             return 'utf-8';
@@ -67,7 +67,7 @@ export class DataStorageManager {
   }
   
   async getUsedSizeInChars() {
-    let textValue = await this.getDataAsUtf16();
+    const textValue = await this.getDataAsUtf16();
     
     switch (await this.getDataFormatInMedium()) {
       case 'text':
@@ -85,7 +85,7 @@ export class DataStorageManager {
   }
   
   async getUsedSizeInBytes() {
-    let textValue = await this.getDataAsUtf16();
+    const textValue = await this.getDataAsUtf16();
     
     switch (await this.getDataFormatInMedium()) {
       case 'text':
@@ -108,7 +108,7 @@ export class DataStorageManager {
         return await localStorageReport(progressFunc);
       
       case 'OPFS': {
-        let storageUsed = await navigator.storage.estimate();
+        const storageUsed = await navigator.storage.estimate();
         
         return {
           usedChars: null,

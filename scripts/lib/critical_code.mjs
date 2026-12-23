@@ -31,7 +31,7 @@ export class CriticalCodeManager {
   
   // creates a symbol criticalCode set and returns a function to stop the critical code
   startCriticalCode() {
-    let criticalCodeHandle = Symbol('criticalCodeHandle');
+    const criticalCodeHandle = Symbol('criticalCodeHandle');
     
     // register beforeunload listener if not already done
     if (this.#criticalCode.size == 0) {

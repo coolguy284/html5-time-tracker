@@ -13,7 +13,7 @@ export function exportDataToFile(data, filename) {
     uint8Array = data;
   }
   
-  let anchorTag = document.createElement('a');
+  const anchorTag = document.createElement('a');
   
   anchorTag.setAttribute('href', 'data:application/octet-stream;base64,' + btoa(uint8ArrayToBinaryString(uint8Array)));
   
@@ -25,16 +25,16 @@ export function exportDataToFile(data, filename) {
 export async function importDataFromFile() {
   // https://stackoverflow.com/questions/16215771/how-to-open-select-file-dialog-via-js/40971885#40971885
   
-  let inputTag = document.createElement('input');
+  const inputTag = document.createElement('input');
   inputTag.type = 'file';
   
-  let files = await new Promise(resolve => {
-    let changeListener = evt => {
+  const files = await new Promise(resolve => {
+    const changeListener = evt => {
       resolve(evt.target.files);
       inputTag.removeEventListener('cancel', cancelListener);
     };
     
-    let cancelListener = () => {
+    const cancelListener = () => {
       resolve(null);
       inputTag.removeEventListener('change', changeListener);
     }
@@ -47,7 +47,7 @@ export async function importDataFromFile() {
   
   if (files == null || files.length == 0) return null;
   
-  let file = files[0];
+  const file = files[0];
   
   return new Uint8Array(await file.arrayBuffer());
 }
