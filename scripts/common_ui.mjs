@@ -12,7 +12,7 @@ export function removeAllChildrenButOne(elem) {
 }
 
 export function getRadioButtonValue(name) {
-  let chosenRadio = document.querySelector(`[name = ${name}]:checked`);
+  const chosenRadio = document.querySelector(`[name = ${name}]:checked`);
   
   if (chosenRadio == null) {
     return null;
