@@ -4,8 +4,8 @@
 export const CURRENT_EVENT_TEXT = current_event_text;
 
 /* main scroll buttons */
-export const SCROLL_TO_TOP_BUTTON = scroll_to_top_btn;
-export const SCROLL_TO_BUTTON_BUTTON = scroll_to_bottom_btn;
+export const SCROLL_TO_TOP_BTN = scroll_to_top_btn;
+export const SCROLL_TO_BOTTOM_BUTTON = scroll_to_bottom_btn;
 
 /* main page navigation buttons */
 export const EVENTS_DIV_BUTTON = events_div_btn;

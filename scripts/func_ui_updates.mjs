@@ -37,7 +37,7 @@ import {
   EVENTS_SECTION_DIV,
   PERSISTENCE_STATUS,
   REFRESH_CHARTS_BUTTON,
-  SCROLL_TO_BUTTON_BUTTON,
+  SCROLL_TO_BOTTOM_BUTTON,
   SCROLL_TO_TOP_BUTTON,
   STATS_DIV,
   STORAGE_DATA_AVAILABLE_BYTES,
@@ -1042,12 +1042,12 @@ export function checkDataSectionScrollHeight() {
 
 function showScrollButtons() {
   SCROLL_TO_TOP_BUTTON.style.display = '';
-  SCROLL_TO_BUTTON_BUTTON.style.display = '';
+  SCROLL_TO_BOTTOM_BUTTON.style.display = '';
 }
 
 export function hideScrollButtons() {
   SCROLL_TO_TOP_BUTTON.style.display = 'none';
-  SCROLL_TO_BUTTON_BUTTON.style.display = 'none';
+  SCROLL_TO_BOTTOM_BUTTON.style.display = 'none';
 }
 
 export function performScrollToTop() {
