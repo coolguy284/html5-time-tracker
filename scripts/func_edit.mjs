@@ -176,8 +176,7 @@ function editViewTextToObject(text) {
         case 'events': {
           let day, tz;
           
-          const parsed = value
-            .split('\n');
+          const parsed = value.split('\n');
           
           const newParsed = [];
           
