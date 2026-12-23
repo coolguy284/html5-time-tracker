@@ -1,5 +1,19 @@
 /* eslint-disable no-undef */
 
+/* current event banner */
+export const CURRENT_EVENT_TEXT = current_event_text;
+
+/* main scroll buttons */
+export const SCROLL_TO_TOP_BUTTON = scroll_to_top_button;
+export const SCROLL_TO_BUTTON_BUTTON = scroll_to_bottom_button;
+
+/* main page navigation buttons */
+export const EVENTS_DIV_BUTTON = events_div_button;
+export const CHARTS_DIV_BUTTON = charts_div_button;
+export const DATA_DIV_BUTTON = data_div_button;
+export const EDIT_DIV_BUTTON = edit_div_button;
+export const EXTRAS_DIV_BUTTON = extras_div_button;
+
 export const SCHEDULE_TABLE_MAIN_SECTION = schedule_table_main_section;
 export const WEEK_PICKER_DIV_SELECT = week_picker_div_select;
 export const EDIT_SHOW_OTHER_DATA = edit_show_other_data;
@@ -8,7 +22,6 @@ export const SET_PSEUDO_RAW_DATA_BTN = set_pseudo_raw_data_btn;
 export const PSEUDO_RAW_DATA_TEXT = pseudo_raw_data_text;
 export const RENDER_MODE = render_mode;
 export const RELOAD_PSEUDO_RAW_DATA_BTN = reload_pseudo_raw_data_btn;
-export const CURRENT_EVENT_TEXT = current_event_text;
 export const EVENT_MAPPINGS_SELECT = event_mappings_select;
 export const REMOVE_LAST_EVT_BTN = remove_last_evt_btn;
 export const UN_REMOVE_LAST_EVT_BTN = un_remove_last_evt_btn;
@@ -61,8 +74,6 @@ export const STORAGE_DATA_DAYS_TILL_FULL = storage_data_days_till_full;
 export const STORAGE_DATA_TOTAL_DAYS_TILL_FULL = storage_data_total_days_till_full;
 export const PERSISTENCE_STATUS = persistence_status;
 export const DATA_SECTION_DIV = data_section_div;
-export const SCROLL_TO_TOP_BUTTON = scroll_to_top_button;
-export const SCROLL_TO_BUTTON_BUTTON = scroll_to_bottom_button;
 export const STORAGE_USED_METER_DIV = storage_used_meter_div;
 export const STORAGE_TOTAL_TEXT = storage_total_text;
 export const STORAGE_USED_TEXT = storage_used_text;
@@ -88,7 +99,6 @@ export const EDIT_EXTRA_SETTINGS = edit_extra_settings;
 export const EDIT_EXTRA_SETTINGS_DETAILS = edit_extra_settings_details;
 export const SCHEDULE_TABLE_MAIN_SECTION_TIMES_DIV = schedule_table_main_section_times_div;
 export const EXTRAS_PAGE_DEVELOPER_BTN = extras_page_developer_btn;
-export const CHARTS_DIV_BUTTON = charts_div_button;
 export const WEEK_INCREASE_BTN = week_increase_btn;
 export const RAW_DATA_SCROLL_TO_BOTTOM_BTN = raw_data_scroll_to_bottom_btn;
 export const EXTRAS_PAGE_SETTINGS_RETURN_BTN = extras_page_settings_return_btn;
@@ -97,9 +107,7 @@ export const TABLE_COLLAPSE_MAIN_EVENT = table_collapse_main_event;
 export const EDIT_SCROLL_TO_BOTTOM_BTN = edit_scroll_to_bottom_btn;
 export const EXTRAS_PAGE_RAW_DATA_BTN = extras_page_raw_data_btn;
 export const RAW_DATA_EXPORT_TO_FILE_BTN = raw_data_export_to_file_btn;
-export const EVENTS_DIV_BUTTON = events_div_button;
 export const EXTRAS_PAGE_STORAGE_RETURN_BTN = extras_page_storage_return_btn;
-export const EXTRAS_DIV_BUTTON = extras_div_button;
 export const SCROLL_TO_BOTTOM_BUTTON = scroll_to_bottom_button;
 export const RAW_DATA_CONDENSIFY_BTN = raw_data_condensify_btn;
 export const WEEK_DECREASE_BTN = week_decrease_btn;
@@ -107,10 +115,8 @@ export const RAW_DATA_SCROLL_TO_TOP_BTN = raw_data_scroll_to_top_btn;
 export const EXTRAS_PAGE_SETTINGS_BTN = extras_page_settings_btn;
 export const STATS_COLLAPSE_MAIN_EVENT = stats_collapse_main_event;
 export const TABLE_COLLAPSE_IDENTICAL_COLORS = table_collapse_identical_colors;
-export const EDIT_DIV_BUTTON = edit_div_button;
 export const RAW_DATA_PRETTIFY_BTN = raw_data_prettify_btn;
 export const EXTRAS_PAGE_DEVELOPER_RETURN_BTN = extras_page_developer_return_btn;
-export const DATA_DIV_BUTTON = data_div_button;
 export const RAW_DATA_DELETE_BTN = raw_data_delete_btn;
 export const RAW_DATA_VALIDATE_BTN = raw_data_validate_btn;
 export const EXTRAS_PAGE_STORAGE_BTN = extras_page_storage_btn;
