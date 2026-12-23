@@ -15,7 +15,7 @@ export class AsyncManager {
   }
   
   #checkIfGroupLive(groupName) {
-    for (let [ _taskName, taskObj ] of this.#currentTasks) {
+    for (const [ _taskName, taskObj ] of this.#currentTasks) {
       if (taskObj.groupNames.has(groupName)) {
         return true;
       }
@@ -56,7 +56,7 @@ export class AsyncManager {
     do {
       anyGroupRunning = false;
       
-      for (let groupName of groupNames) {
+      for (const groupName of groupNames) {
         if (this.groupCurrentlyRunning(groupName)) {
           anyGroupRunning = true;
           await this.awaitGroupFinish(groupName);
@@ -101,16 +101,16 @@ export class AsyncManager {
         throw new Error('Invalid value for exclusive');
     }
     
-    let asyncTask = {
+    const asyncTask = {
       groupNames: new Set(groupNames),
       finishListeners: new Set(exitHandlers),
     };
     
     this.#currentTasks.set(taskName, asyncTask);
     
-    for (let groupName of groupNames) {
+    for (const groupName of groupNames) {
       if (!this.groupCurrentlyRunning(groupName)) {
-        let asyncGroup = {
+        const asyncGroup = {
           finishListeners: new Set(),
         };
         
@@ -118,7 +118,7 @@ export class AsyncManager {
       }
     }
     
-    for (let handler of enterHandlers) {
+    for (const handler of enterHandlers) {
       try {
         await handler();
       } catch (e) {
@@ -136,24 +136,24 @@ export class AsyncManager {
       throw new Error(`Async Task ${taskName} does not exist`);
     }
     
-    let finishListenersToCall = [];
+    const finishListenersToCall = [];
     
-    let finishedAsyncTask = this.#currentTasks.get(taskName);
+    const finishedAsyncTask = this.#currentTasks.get(taskName);
     
-    for (let listener of finishedAsyncTask.finishListeners) {
+    for (const listener of finishedAsyncTask.finishListeners) {
       finishListenersToCall.push(listener);
     }
     
     this.#currentTasks.delete(taskName);
     
-    for (let groupName of finishedAsyncTask.groupNames) {
+    for (const groupName of finishedAsyncTask.groupNames) {
       if (!this.#checkIfGroupLive(groupName)) {
         if (!this.groupCurrentlyRunning(groupName)) {
           throw new Error('Error: group was deleted while tasks still running');
         } else {
-          let finishedGroup = this.#currentGroups.get(groupName);
+          const finishedGroup = this.#currentGroups.get(groupName);
           
-          for (let listener of finishedGroup.finishListeners) {
+          for (const listener of finishedGroup.finishListeners) {
             finishListenersToCall.push(listener);
           }
           
@@ -163,14 +163,14 @@ export class AsyncManager {
     }
     
     if (!this.anyTaskRunning()) {
-      for (let listener of this.#allTasksFinishListeners) {
+      for (const listener of this.#allTasksFinishListeners) {
         finishListenersToCall.push(listener);
       }
       
       this.#allTasksFinishListeners.clear();
     }
     
-    for (let listener of finishListenersToCall) {
+    for (const listener of finishListenersToCall) {
       try {
         await listener();
       } catch (e) {
@@ -199,8 +199,8 @@ export class AsyncManager {
     if (!('critical' in options)) throw new Error('property critical not found');
     if (!('alreadyRunningBehavior' in options)) throw new Error('property alreadyRunningBehavior not found');
     if (!('exclusive' in options)) throw new Error('property exclusive not found');
-    let enterHandlers = options.enterHandlers ?? [];
-    let exitHandlers = options.exitHandlers ?? [];
+    const enterHandlers = options.enterHandlers ?? [];
+    const exitHandlers = options.exitHandlers ?? [];
     
     return async (...args) => {
       let asyncTaskHandle;
