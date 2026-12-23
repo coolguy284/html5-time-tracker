@@ -138,8 +138,11 @@ import {
 } from './func_ui_updates.mjs';
 
 export function initOnClick() {
+  /* main scroll buttons */
   SCROLL_TO_TOP_BTN.addEventListener('click', () => { performScrollToTop(); });
   SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { performScrollToBottom(); });
+  
+  /* main > charts section */
   WEEK_DECREASE_BTN.addEventListener('click', () => { decreaseWeek(); });
   WEEK_INCREASE_BTN.addEventListener('click', () => { increaseWeek(); });
   WEEK_PICKER_DIV_SELECT.addEventListener('change', () => { updateTableAndWeekStatsDisplay(); });
@@ -153,6 +156,8 @@ export function initOnClick() {
     TABLE_COLLAPSE_MAIN_EVENT,
   ].forEach(elem => elem.addEventListener('change', () => { updateChartsSectionRenderingOnly(); }));
   REFRESH_CHARTS_BTN.addEventListener('click', () => { updateChartsSection(); });
+  
+  /* main > data section */
   UN_REMOVE_LAST_EVT_BTN.addEventListener('click', () => { unRemoveLastEvent(); });
   REMOVE_LAST_EVT_BTN.addEventListener('click', () => { removeLastEvent(); });
   PURGE_REMOVED_ENTRIES_BTN.addEventListener('click', () => { purgeRemovedEntries(); });
@@ -167,6 +172,8 @@ export function initOnClick() {
     DATA_EVENTS_SHOWN,
     DATA_EVENTS_SHOWN_CUSTOM,
   ].forEach(elem => elem.addEventListener('change', () => { updateDataSectionDisplay(); }));
+  
+  /* main > edit section */
   [
     EVENTS_SHOWN,
     EVENTS_SHOWN_CUSTOM,
@@ -178,20 +185,16 @@ export function initOnClick() {
   EDIT_SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { editPageScrollToBottom(); });
   RELOAD_PSEUDO_RAW_DATA_BTN.addEventListener('click', () => { reloadPseudoRawData(); });
   SET_PSEUDO_RAW_DATA_BTN.addEventListener('click', () => { setPseudoRawData(); });
+  
+  /* main > extras > main page section */
   STORAGE_REFRESH_VIEW_BTN.addEventListener('click', () => { refreshStorageCapacityView(); });
   STORAGE_RECALCULATE_MAX_BTN.addEventListener('click', () => { resetAndRefreshStorageCapacityView(); });
-  [
-    EXTRAS_PAGE_STORAGE_BTN,
-    EXTRAS_PAGE_RAW_DATA_BTN,
-    EXTRAS_PAGE_SETTINGS_BTN,
-    EXTRAS_PAGE_DEVELOPER_BTN,
-    EXTRAS_PAGE_STORAGE_RETURN_BTN,
-    EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
-    EXTRAS_PAGE_SETTINGS_RETURN_BTN,
-    EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
-  ].forEach(elem => elem.addEventListener('click', () => { switchExtrasPage(elem); }));
+  
+  /* main > extras > storage section */
   ALL_STORAGE_REFRESH_VIEW_BTN.addEventListener('click', () => { refreshAllStorageCapacityView(); });
   ALL_STORAGE_RECALCULATE_MAX_BTN.addEventListener('click', () => { resetAndRefreshAllStorageCapacityView(); });
+  
+  /* main > extras > raw data section */
   RAW_DATA_SAVE_BTN.addEventListener('click', () => { rawDataSave(); });
   RAW_DATA_LOAD_BTN.addEventListener('click', () => { rawDataLoad(); });
   RAW_DATA_CREATE_BTN.addEventListener('click', () => { rawDataCreate(); });
@@ -208,6 +211,8 @@ export function initOnClick() {
   RAW_DATA_SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { rawDataScrollToBottom(); });
   RAW_DATA_SAVE_IN_MEM_DATA_BTN.addEventListener('click', () => { rawDataSaveInMemoryData(); });
   RAW_DATA_LOAD_IN_MEM_DATA_BTN.addEventListener('click', () => { rawDataLoadInMemoryData(); });
+  
+  /* main > extras > settings section */
   STORAGE_VERSION_SELECT.addEventListener('change', () => { updateStorageVersion(); });
   EXPORT_DATA_BTN.addEventListener('click', () => { settingsExportData(); });
   EXPORT_DATA_ENC_CHANGE_BTN.addEventListener('click', () => { settingsExportDataUTF16BEToUTF8(); });
@@ -215,7 +220,23 @@ export function initOnClick() {
   IMPORT_DATA_ENC_CHANGE_BTN.addEventListener('click', () => { settingsImportDataUTF8ToUTF16BE(); });
   DELETE_ALL_DATA_BTN.addEventListener('click', () => { settingsDeleteAllData(); });
   REQUEST_PERSISTENCE_BTN.addEventListener('click', () => { requestPersistence(); });
+  
+  /* main > extras > developer section */
   BUTTON_DEVELOPER_MODE.addEventListener('change', () => { updateDisplayedButtons(); });
+  
+  /* main > extras page navigation buttons */
+  [
+    EXTRAS_PAGE_STORAGE_BTN,
+    EXTRAS_PAGE_RAW_DATA_BTN,
+    EXTRAS_PAGE_SETTINGS_BTN,
+    EXTRAS_PAGE_DEVELOPER_BTN,
+    EXTRAS_PAGE_STORAGE_RETURN_BTN,
+    EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
+    EXTRAS_PAGE_SETTINGS_RETURN_BTN,
+    EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
+  ].forEach(elem => elem.addEventListener('click', () => { switchExtrasPage(elem); }));
+  
+  /* main page navigation buttons */
   [
     EVENTS_DIV_BTN,
     CHARTS_DIV_BTN,

@@ -13,8 +13,8 @@ export const EVENTS_SECTION_DIV = events_section_div;
 /* main > charts section */
 export const CHARTS_SECTION_DIV = charts_section_div;
 export const WEEK_DECREASE_BTN = week_decrease_btn;
-export const WEEK_PICKER_DIV_SELECT = week_picker_div_select;
 export const WEEK_INCREASE_BTN = week_increase_btn;
+export const WEEK_PICKER_DIV_SELECT = week_picker_div_select;
 export const SCHEDULE_TABLE_MAIN_SECTION = schedule_table_main_section;
 export const SCHEDULE_TABLE_MAIN_SECTION_TIMES_DIV = schedule_table_main_section_times_div;
 export const STATS_DIV = stats_div;
