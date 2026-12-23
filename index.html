@@ -17,20 +17,7 @@
     <meta name = 'og:type' content = 'website'>
     <meta name = 'og:url' content = 'https://coolguy284.com/apps/html5-time-tracker/'>
     
-    <link rel = 'stylesheet' href = 'css/vars.css'>
-    <link rel = 'stylesheet' href = 'css/body.css'>
-    <link rel = 'stylesheet' href = 'css/general.css'>
-    <link rel = 'stylesheet' href = 'css/section_main.css'>
-    <link rel = 'stylesheet' href = 'css/section_events.css'>
-    <link rel = 'stylesheet' href = 'css/section_charts.css'>
-    <link rel = 'stylesheet' href = 'css/section_edit.css'>
-    <link rel = 'stylesheet' href = 'css/section_data.css'>
-    <link rel = 'stylesheet' href = 'css/section_extras.css'>
-    <link rel = 'stylesheet' href = 'css/section_extras_main.css'>
-    <link rel = 'stylesheet' href = 'css/section_extras_storage.css'>
-    <link rel = 'stylesheet' href = 'css/section_extras_raw_data.css'>
-    <link rel = 'stylesheet' href = 'css/section_extras_settings.css'>
-    <link rel = 'stylesheet' href = 'css/section_extras_developer.css'>
+    <link rel = 'stylesheet' href = 'css/main.css'>
   </head>
   
   <body>
@@ -43,25 +30,25 @@
     </div>
     
     <div id = 'scroll_to_top_button_div'>
-      <button id = 'scroll_to_top_button' style = 'display: none;' onclick = 'performScrollToTop();'>&and;</button>
+      <button id = 'scroll_to_top_button' style = 'display: none;'>&and;</button>
     </div>
     
     <div id = 'main_section_div'>
       <div id = 'events_section_div'>
-        <button onclick = 'addEvent(this);'>Nil</button>
-        <button onclick = 'addEvent(this);'>Event</button>
+        <button>Nil</button>
+        <button>Event</button>
         <fieldset>
           <legend>Category</legend>
-          <button onclick = 'addEvent(this);'>Event In Category</button>
+          <button>Event In Category</button>
           <fieldset>
             <legend>Subcategory</legend>
-            <button onclick = 'addEvent(this);'>Event In Subcategory</button>
+            <button>Event In Subcategory</button>
           </fieldset>
         </fieldset>
         <fieldset>
           <legend>Toggles</legend>
           <label>
-            <input type = 'checkbox' onchange = 'addEvent(this);'>
+            <input type = 'checkbox'>
             Togglable Event
           </label>
         </fieldset>
@@ -71,11 +58,11 @@
         <h1>Weekly</h1>
         
         <div id = 'week_picker_div' class = 'flex_row'>
-          <button class = 'flat_right' onclick = 'decreaseWeek();'>&lt;</button>
-          <select id = 'week_picker_div_select' onchange = 'updateTableAndWeekStatsDisplay();'>
+          <button id = 'week_decrease_btn' class = 'flat_right'>&lt;</button>
+          <select id = 'week_picker_div_select'>
             <option value = '0'>Week of 2000-01-01</option>
           </select>
-          <button class = 'flat_left' onclick = 'increaseWeek();'>&gt;</button>
+          <button id = 'week_increase_btn' class = 'flat_left'>&gt;</button>
         </div>
         
         <div id = 'schedule_table'>
@@ -144,22 +131,22 @@
         
         <h4>Event Mapping</h4>
         
-        <select id = 'event_mappings_select' onchange = 'updateChartsSectionRenderingOnly();'>
+        <select id = 'event_mappings_select'>
           <option>Null</option>
         </select>
         
         <fieldset id = 'collapse_stats_by_fieldset'>
           <legend>Collapse Stats By</legend>
           <label for = 'stats_collapse_none'>
-            <input type = 'radio' id = 'stats_collapse_none' name = 'collapse_stats_by' onchange = 'updateChartsSectionRenderingOnly();' checked>
+            <input type = 'radio' id = 'stats_collapse_none' name = 'collapse_stats_by' checked>
             None
           </label>
           <label for = 'stats_collapse_main_event'>
-            <input type = 'radio' id = 'stats_collapse_main_event' name = 'collapse_stats_by' onchange = 'updateChartsSectionRenderingOnly();'>
+            <input type = 'radio' id = 'stats_collapse_main_event' name = 'collapse_stats_by'>
             Main Event
           </label>
           <label for = 'stats_collapse_group'>
-            <input type = 'radio' id = 'stats_collapse_group' name = 'collapse_stats_by' onchange = 'updateChartsSectionRenderingOnly();'>
+            <input type = 'radio' id = 'stats_collapse_group' name = 'collapse_stats_by'>
             Group
           </label>
         </fieldset>
@@ -167,20 +154,20 @@
         <fieldset id = 'collapse_table_by_fieldset'>
           <legend>Collapse Table By</legend>
           <label for = 'table_collapse_none'>
-            <input type = 'radio' id = 'table_collapse_none' name = 'collapse_table_by' onchange = 'updateChartsSectionRenderingOnly();' checked>
+            <input type = 'radio' id = 'table_collapse_none' name = 'collapse_table_by' checked>
             None
           </label>
           <label for = 'table_collapse_identical_colors'>
-            <input type = 'radio' id = 'table_collapse_identical_colors' name = 'collapse_table_by' onchange = 'updateChartsSectionRenderingOnly();' checked>
+            <input type = 'radio' id = 'table_collapse_identical_colors' name = 'collapse_table_by' checked>
             Identical Colors
           </label>
           <label for = 'table_collapse_main_event'>
-            <input type = 'radio' id = 'table_collapse_main_event' name = 'collapse_table_by' onchange = 'updateChartsSectionRenderingOnly();'>
+            <input type = 'radio' id = 'table_collapse_main_event' name = 'collapse_table_by'>
             Main Event
           </label>
         </fieldset>
         
-        <button id = 'refresh_charts_button' onclick = 'updateChartsSection();'>Refresh</button>
+        <button id = 'refresh_charts_button'>Refresh</button>
       </div>
       
       <div id = 'data_section_div' style = 'display: none;'>
@@ -189,21 +176,21 @@
         <hr>
         
         <div class = 'flex_row'>
-          <button id = 'unremove_last_evt_btn' class = 'safe_bg' onclick = 'unRemoveLastEvent();'>Unremove Last</button>
-          <button id = 'remove_last_evt_btn' class = 'caution_bg' onclick = 'removeLastEvent();'>Remove Last</button>
+          <button id = 'un_remove_last_evt_btn' class = 'safe_bg'>Unremove Last</button>
+          <button id = 'remove_last_evt_btn' class = 'caution_bg'>Remove Last</button>
         </div>
         
         <div class = 'flex_row'>
           <h4>Purge:</h4>
-          <button id = 'purge_removed_entries_btn' class = 'caution_bg' onclick = 'purgeRemovedEntries();'>Removed</button>
-          <button id = 'purge_backtemporal_entries_btn' class = 'caution_bg' onclick = 'purgeBacktemporalEntries();'>Backtemporal</button>
-          <button id = 'both_purges_btn' class = 'caution_bg' onclick = 'bothPurgeEntries();'>Both</button>
+          <button id = 'purge_removed_entries_btn' class = 'caution_bg'>Removed</button>
+          <button id = 'purge_backtemporal_entries_btn' class = 'caution_bg'>Backtemporal</button>
+          <button id = 'both_purges_btn' class = 'caution_bg'>Both</button>
         </div>
         
         <div class = 'flex_row'>
           <h4>Latest Event:</h4>
-          <button id = 'set_last_evt_annotation_btn' onclick = 'setLastEventAnnotation();'>Set Annotation</button>
-          <button id = 'duplicate_evt_backwards_btn' onclick = 'duplicateEventBackwards();'>Duplicate Backwards</button>
+          <button id = 'set_last_evt_annotation_btn'>Set Annotation</button>
+          <button id = 'duplicate_evt_backwards_btn'>Duplicate Backwards</button>
         </div>
         
         <fieldset class = 'flex_row wrap'>
@@ -212,22 +199,22 @@
           </legend>
           
           <label for = 'data_section_show_removed'>
-            <input type = 'checkbox' id = 'data_section_show_removed' onchange = 'updateDataSectionDisplay();' checked>
+            <input type = 'checkbox' id = 'data_section_show_removed' checked>
             Removed
           </label>
           <label for = 'data_section_show_backtemporal'>
-            <input type = 'checkbox' id = 'data_section_show_backtemporal' onchange = 'updateDataSectionDisplay();' checked>
+            <input type = 'checkbox' id = 'data_section_show_backtemporal' checked>
             Backtemporal
           </label>
           <label for = 'data_section_show_duplicates'>
-            <input type = 'checkbox' id = 'data_section_show_duplicates' onchange = 'updateDataSectionDisplay();' checked>
+            <input type = 'checkbox' id = 'data_section_show_duplicates' checked>
             Duplicates
           </label>
         </fieldset>
         
         <div class = 'flex_row'>
           <h4>Events Shown:</h4>
-          <select id = 'data_events_shown' onchange = 'updateDataSectionDisplay();'>
+          <select id = 'data_events_shown'>
             <option>10</option>
             <option selected>50</option>
             <option>100</option>
@@ -237,7 +224,7 @@
             <option>All</option>
             <option>Custom</option>
           </select>
-          <input type = 'number' id = 'data_events_shown_custom' value = 50 style = 'display: none;' onchange = 'updateDataSectionDisplay();'>
+          <input type = 'number' id = 'data_events_shown_custom' value = 50 style = 'display: none;'>
         </div>
       </div>
       
@@ -251,7 +238,7 @@
           
           <div id = 'edit_extra_settings' class = 'flex_row wrap centered' style = 'display: none;'>
             <h4>Events Shown:</h4>
-            <select id = 'events_shown' onchange = 'reloadPseudoRawData();'>
+            <select id = 'events_shown'>
               <option>10</option>
               <option selected>50</option>
               <option>100</option>
@@ -261,12 +248,12 @@
               <option>All</option>
               <option>Custom</option>
             </select>
-            <input type = 'number' id = 'events_shown_custom' value = 50 style = 'display: none;' onchange = 'reloadPseudoRawData();'>
+            <input type = 'number' id = 'events_shown_custom' value = 50 style = 'display: none;'>
             
             <hr class = 'vertical'>
             
             <h4>Render Mode:</h4>
-            <select id = 'render_mode' onchange = 'reloadPseudoRawData();'>
+            <select id = 'render_mode'>
               <option>JSON</option>
               <option selected>Text-ish</option>
             </select>
@@ -274,25 +261,25 @@
             <hr class = 'vertical'>
             
             <label>
-              <input type = 'checkbox' id = 'edit_show_events' onchange = 'reloadPseudoRawData();' checked>
+              <input type = 'checkbox' id = 'edit_show_events' checked>
               Events
             </label>
             
             <label>
-              <input type = 'checkbox' id = 'edit_show_other_data' onchange = 'reloadPseudoRawData();'>
+              <input type = 'checkbox' id = 'edit_show_other_data'>
               Other Data
             </label>
           </div>
           
           <hr class = 'vertical'>
           
-          <button class = 'scroll_buttons' onclick = 'editPageScrollToTop();'>&and;</button>
-          <button class = 'scroll_buttons' onclick = 'editPageScrollToBottom();'>&or;</button>
+          <button id = 'edit_scroll_to_top_btn' class = 'scroll_buttons'>&and;</button>
+          <button id = 'edit_scroll_to_bottom_btn' class = 'scroll_buttons'>&or;</button>
           
           <hr class = 'vertical'>
           
-          <button id = 'reload_pseudo_raw_data_btn' onclick = 'reloadPseudoRawData();'>Reload</button>
-          <button id = 'set_pseudo_raw_data_btn' onclick = 'setPseudoRawData();'>Set</button>
+          <button id = 'reload_pseudo_raw_data_btn'>Reload</button>
+          <button id = 'set_pseudo_raw_data_btn'>Set</button>
         </div>
       </div>
       
@@ -318,18 +305,18 @@
             <span>Calculating Size...</span>
             <span id = 'storage_size_calc_progress_text'></span>
           </div>
-          <button id = 'storage_refresh_view_btn' onclick = 'refreshStorageCapacityView();'>Refresh</button>
-          <button id = 'storage_recalculate_max_btn' onclick = 'resetAndRefreshStorageCapacityView();'>Recalculate Max & Refresh</button>
+          <button id = 'storage_refresh_view_btn'>Refresh</button>
+          <button id = 'storage_recalculate_max_btn'>Recalculate Max & Refresh</button>
           <hr>
           <h3 class = 'med_top_gap'>Pages</h3>
-          <button onclick = 'switchExtrasPage(this);'>Storage</button>
-          <button onclick = 'switchExtrasPage(this);'>Raw Data</button>
-          <button onclick = 'switchExtrasPage(this);'>Settings</button>
-          <button onclick = 'switchExtrasPage(this);'>Developer</button>
+          <button id = 'extras_page_storage_btn'>Storage</button>
+          <button id = 'extras_page_raw_data_btn'>Raw Data</button>
+          <button id = 'extras_page_settings_btn'>Settings</button>
+          <button id = 'extras_page_developer_btn'>Developer</button>
         </div>
         
         <div id = 'storage_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_storage_return_btn'>Back to Main Page</button>
           
           <h3 class = 'med_top_gap'>LocalStorage Use</h3>
           <div class = 'meter'>
@@ -429,12 +416,12 @@
           
           <hr>
           
-          <button id = 'all_storage_refresh_view_btn' onclick = 'refreshAllStorageCapacityView();'>Refresh</button>
-          <button id = 'all_storage_recalculate_max_btn' onclick = 'resetAndRefreshAllStorageCapacityView();'>Recalculate Max & Refresh</button>
+          <button id = 'all_storage_refresh_view_btn'>Refresh</button>
+          <button id = 'all_storage_recalculate_max_btn'>Recalculate Max & Refresh</button>
         </div>
         
         <div id = 'raw_data_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_raw_data_return_btn'>Back to Main Page</button>
           
           <div id = 'raw_data_top_section_div'>
             <textarea id = 'raw_data_text' autocapitalize = 'off' spellcheck = 'false'></textarea>
@@ -442,47 +429,48 @@
           
           <div id = 'raw_data_bottom_section_div' class = 'wrap red_buttons'>
             <h4>Basic:</h4>
-            <button id = 'raw_data_save_btn' onclick = 'rawDataSave();'>Save</button>
-            <button id = 'raw_data_load_btn' onclick = 'rawDataLoad();'>Load</button>
-            <button id = 'raw_data_create_btn' onclick = 'rawDataCreate();'>Create</button>
-            <button onclick = 'rawDataDelete();'>Delete</button>
+            <button id = 'raw_data_save_btn'>Save</button>
+            <button id = 'raw_data_load_btn'>Load</button>
+            <button id = 'raw_data_create_btn'>Create</button>
+            <button id = 'raw_data_delete_btn'>Delete</button>
             <label for = 'raw_data_hide_data'>
-              <input type = 'checkbox' id = 'raw_data_hide_data' onchange = 'rawDataTextValue.updateHidden();' checked>
+              <input type = 'checkbox' id = 'raw_data_hide_data' checked>
               Hide Data
             </label>
             
             <h4>JSON:</h4>
-            <button onclick = 'rawDataPrettify();'>Prettify</button>
-            <button onclick = 'rawDataCondensify();'>Condensify</button>
-            <button onclick = 'rawDataValidate();'>Validate</button>
+            <button id = 'raw_data_prettify_btn'>Prettify</button>
+            <button id = 'raw_data_condensify_btn'>Condensify</button>
+            <button id = 'raw_data_validate_btn'>Validate</button>
             
             <h4>File:</h4>
             <div class = 'narrow_gap'>
-              <button class = 'flat_right' onclick = 'rawDataExportToFile();'>Export</button>
-              <button class = 'flat_left' onclick = 'rawDataExportToFileUTF16BEToUTF8();'>(UTF16BE -> UTF8)</button>
+              <button id = 'raw_data_export_to_file_btn' class = 'flat_right'>Export</button>
+              <button id = 'raw_data_export_to_file_enc_change_btn' class = 'flat_left'>(UTF16BE -> UTF8)</button>
             </div>
             <div class = 'narrow_gap'>
-              <button id = 'raw_data_import_from_file_btn' class = 'flat_right' onclick = 'rawDataImportFromFile();'>Import</button>
-              <button id = 'raw_data_import_from_file_2_btn' class = 'flat_left' onclick = 'rawDataImportFromFileUTF8ToUTF16BE();'>(UTF8 -> UTF16BE)</button>
+              <button id = 'raw_data_import_from_file_btn' class = 'flat_right'>Import</button>
+              <button id = 'raw_data_import_from_file_enc_change_btn' class = 'flat_left'>(UTF8 -> UTF16BE)</button>
             </div>
             
             <div>
               <h4>Scroll:</h4>
-              <button class = 'scroll_buttons' onclick = 'rawDataScrollToTop();'>&and;</button>
-              <button class = 'scroll_buttons' onclick = 'rawDataScrollToBottom();'>&or;</button>
+              <button id = 'raw_data_scroll_to_top_btn' class = 'scroll_buttons'>&and;</button>
+              <button id = 'raw_data_scroll_to_bottom_btn' class = 'scroll_buttons'>&or;</button>
             </div>
             
             <h4>In-Memory Data:</h4>
-            <button id = 'raw_data_save_in_mem_data_btn' onclick = 'rawDataSaveInMemoryData();'>Save</button>
-            <button id = 'raw_data_load_in_mem_data_btn' onclick = 'rawDataLoadInMemoryData();'>Load</button>
+            <button id = 'raw_data_save_in_mem_data_btn'>Save</button>
+            <button id = 'raw_data_load_in_mem_data_btn'>Load</button>
           </div>
         </div>
         
         <div id = 'settings_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_settings_return_btn'>Back to Main Page</button>
           
           <!--
           <h3 class = 'med_top_gap'>Storage Medium</h3>
+          TODO: Remoove the onchange and use addEventListener from within js:
           <select id = 'storage_medium_select' onchange = 'updateStorageMedium();'>
             <option selected>LocalStorage</option>
             <option>Origin Private File System</option>
@@ -490,7 +478,7 @@
           -->
           
           <h3 class = 'med_top_gap'>Storage Version</h3>
-          <select id = 'storage_version_select' onchange = 'updateStorageVersion();'>
+          <select id = 'storage_version_select'>
             <option value = 'V1' selected>V1</option>
             <option value = 'V1 UTF-8'>V1 UTF-8</option>
             <option value = 'V2'>V2</option>
@@ -501,16 +489,16 @@
           </select>
           
           <div class = 'btn_container med_top_gap'>
-            <button id = 'export_data_btn' class = 'flat_right' onclick = 'settingsExportData();'>Export Data to File</button>
-            <button id = 'export_data_2_btn' class = 'flat_left' onclick = 'settingsExportDataUTF16BEToUTF8();'>(UTF16BE -> UTF8)</button>
+            <button id = 'export_data_btn' class = 'flat_right'>Export Data to File</button>
+            <button id = 'export_data_enc_change_btn' class = 'flat_left'>(UTF16BE -> UTF8)</button>
           </div>
           
           <div class = 'btn_container med_top_gap'>
-            <button id = 'import_data_btn' class = 'caution_bg flat_right' onclick = 'settingsImportData();'>Import Data from File</button>
-            <button id = 'import_data_2_btn' class = 'caution_bg flat_left' onclick = 'settingsImportDataUTF8ToUTF16BE();'>(UTF8 -> UTF16BE)</button>
+            <button id = 'import_data_btn' class = 'caution_bg flat_right'>Import Data from File</button>
+            <button id = 'import_data_enc_change_btn' class = 'caution_bg flat_left'>(UTF8 -> UTF16BE)</button>
           </div>
           
-          <button id = 'delete_all_data_btn' class = 'caution_bg med_top_gap' onclick = 'settingsDeleteAllData();'>Delete All Data</button>
+          <button id = 'delete_all_data_btn' class = 'caution_bg med_top_gap'>Delete All Data</button>
           
           <hr class = 'large_top_gap'>
           
@@ -521,17 +509,17 @@
             <span id = 'persistence_status'>-</span>
           </div>
           
-          <button class = 'med_top_gap' onclick = 'requestPersistence();'>Request Persistence</button>
+          <button id = 'request_persistence_btn' class = 'med_top_gap'>Request Persistence</button>
         </div>
         
         <div id = 'developer_section_div' style = 'display: none;'>
-          <button onclick = 'switchExtrasPage(this);'>Back to Main Page</button>
+          <button id = 'extras_page_developer_return_btn'>Back to Main Page</button>
           
           <h1>[Button / Label] [Hover / Active] Checker</h1>
           <p>Used to check :hover (mouse over) and :active (mouse click) styles for buttons and label.</p>
           
           <label>
-            <input type = 'checkbox' id = 'button_developer_mode' onchange = 'updateDisplayedButtons();'>
+            <input type = 'checkbox' id = 'button_developer_mode'>
             Button Developer Mode
           </label>
           <p>Adds test buttons on events page to check the events page as well.</p>
@@ -610,43 +598,17 @@
     </div>
     
     <div id = 'scroll_to_bottom_button_div'>
-      <button id = 'scroll_to_bottom_button' style = 'display: none;' onclick = 'performScrollToBottom();'>&or;</button>
+      <button id = 'scroll_to_bottom_button' style = 'display: none;'>&or;</button>
     </div>
     
     <div id = 'bottom_menu_div' class = 'flex_row scroll'>
-      <button id = 'events_div_button' class = 'current_tab' onclick = 'switchPage(this);'>Events</button>
-      <button id = 'charts_div_button' onclick = 'switchPage(this);'>Charts</button>
-      <button id = 'data_div_button' onclick = 'switchPage(this);'>Data</button>
-      <button id = 'edit_div_button' onclick = 'switchPage(this);'>Edit</button>
-      <button id = 'extras_div_button' onclick = 'switchPage(this);'>Extras</button>
+      <button id = 'events_div_button' class = 'current_tab'>Events</button>
+      <button id = 'charts_div_button'>Charts</button>
+      <button id = 'data_div_button'>Data</button>
+      <button id = 'edit_div_button'>Edit</button>
+      <button id = 'extras_div_button'>Extras</button>
     </div>
     
-    <script src = 'scripts/constants.js'></script>
-    <script src = 'scripts/constant_css_colors.js'></script>
-    <script src = 'scripts/common.js'></script>
-    <script src = 'scripts/common_ui.js'></script>
-    <script src = 'scripts/lib/deep_obj_funcs.js'></script>
-    <script src = 'scripts/lib/binary.js'></script>
-    <script src = 'scripts/lib/critical_code.js'></script>
-    <script src = 'scripts/lib/async_manager.js'></script>
-    <script src = 'scripts/lib/localstorage_info.js'></script>
-    <script src = 'scripts/lib/file_import_export.js'></script>
-    <script src = 'scripts/lib/version_transmuter.js'></script>
-    <script src = 'scripts/lib/storage_manager.js'></script>
-    <script src = 'scripts/lib/event_manager.js'></script>
-    <script src = 'scripts/lib/ui/funcs.js'></script>
-    <script src = 'scripts/lib/ui/meter_manager.js'></script>
-    <script src = 'scripts/lib/ui/page_manager.js'></script>
-    <script src = 'scripts/lib/ui/select_w_custom.js'></script>
-    <script src = 'scripts/lib/ui/storage_meter_manager.js'></script>
-    <script src = 'scripts/globals.js'></script>
-    <script src = 'scripts/func_ui_updates.js'></script>
-    <script src = 'scripts/func_events.js'></script>
-    <script src = 'scripts/func_charts.js'></script>
-    <script src = 'scripts/func_edit.js'></script>
-    <script src = 'scripts/func_raw_data.js'></script>
-    <script src = 'scripts/func_settings.js'></script>
-    <script src = 'scripts/init_ui_updates.js'></script>
-    <script src = 'scripts/init.js'></script>
+    <script src = 'scripts/main.mjs' type = 'module'></script>
   </body>
 </html>
