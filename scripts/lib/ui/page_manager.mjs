@@ -53,7 +53,7 @@ export class PageManager {
     if (this.#currentPage == page) {
       this.#callDirtyBitEventListenersOnPage(page, dirtyBit);
     } else {
-      let queuedDirtyBits = this.#pages.get(page).queuedDirtyBits;
+      const queuedDirtyBits = this.#pages.get(page).queuedDirtyBits;
       
       if (queuedDirtyBits.has(dirtyBit)) {
         // remove preexisting entry so new entry goes on the bottom for priority reasons
@@ -65,7 +65,7 @@ export class PageManager {
   }
   
   #setDirtyBitAllPages(dirtyBit) {
-    for (let page of this.#pages.keys()) {
+    for (const page of this.#pages.keys()) {
       this.#setDirtyBitOnPage(page, dirtyBit);
     }
   }
@@ -73,7 +73,7 @@ export class PageManager {
   #clearQueuedDirtyBitsOnPage(page) {
     this.#checkPageExistence(page);
     
-    for (let dirtyBit of this.#pages.get(page).queuedDirtyBits) {
+    for (const dirtyBit of this.#pages.get(page).queuedDirtyBits) {
       this.#callDirtyBitEventListenersOnPage(page, dirtyBit);
       
       this.#pages.get(page).queuedDirtyBits.delete(dirtyBit);
@@ -83,7 +83,7 @@ export class PageManager {
   #callPageBeforeRenderEnterListeners(page) {
     this.#checkPageExistence(page);
     
-    for (let enterListener of this.#pages.get(page).beforeRenderEnterListeners) {
+    for (const enterListener of this.#pages.get(page).beforeRenderEnterListeners) {
       enterListener();
     }
   }
@@ -91,7 +91,7 @@ export class PageManager {
   #callPageAfterRenderEnterListeners(page) {
     this.#checkPageExistence(page);
     
-    for (let enterListener of this.#pages.get(page).afterRenderEnterListeners) {
+    for (const enterListener of this.#pages.get(page).afterRenderEnterListeners) {
       enterListener();
     }
   }
@@ -99,7 +99,7 @@ export class PageManager {
   #callPageBeforeHideExitListeners(page) {
     this.#checkPageExistence(page);
     
-    for (let exitListener of this.#pages.get(page).beforeHideExitListeners) {
+    for (const exitListener of this.#pages.get(page).beforeHideExitListeners) {
       exitListener();
     }
   }
@@ -107,7 +107,7 @@ export class PageManager {
   #callPageAfterHideExitListeners(page) {
     this.#checkPageExistence(page);
     
-    for (let exitListener of this.#pages.get(page).afterHideExitListeners) {
+    for (const exitListener of this.#pages.get(page).afterHideExitListeners) {
       exitListener();
     }
   }
@@ -115,7 +115,7 @@ export class PageManager {
   #showPageDiv(page) {
     this.#checkPageExistence(page);
     
-    let pageObj = this.#pages.get(page);
+    const pageObj = this.#pages.get(page);
     
     if (pageObj.htmlElem != null) {
       pageObj.htmlElem.style.display = '';
@@ -125,7 +125,7 @@ export class PageManager {
   #hidePageDiv(page) {
     this.#checkPageExistence(page);
     
-    let pageObj = this.#pages.get(page);
+    const pageObj = this.#pages.get(page);
     
     if (pageObj.htmlElem != null) {
       pageObj.htmlElem.style.display = 'none';
@@ -135,7 +135,7 @@ export class PageManager {
   #deactivatePageButton(page) {
     this.#checkPageExistence(page);
     
-    let pageObj = this.#pages.get(page);
+    const pageObj = this.#pages.get(page);
     
     if (pageObj.buttonElem != null && this.#selectedTabClassName != null) {
       pageObj.buttonElem.classList.remove(this.#selectedTabClassName);
@@ -145,7 +145,7 @@ export class PageManager {
   #activatePageButton(page) {
     this.#checkPageExistence(page);
     
-    let pageObj = this.#pages.get(page);
+    const pageObj = this.#pages.get(page);
     
     if (pageObj.buttonElem != null && this.#selectedTabClassName != null) {
       pageObj.buttonElem.classList.add(this.#selectedTabClassName);
@@ -186,7 +186,7 @@ export class PageManager {
       throw new Error(`Error: dirty bits already set`);
     }
     
-    for (let dirtyBit of dirtyBits) {
+    for (const dirtyBit of dirtyBits) {
       this.#addDirtyBit(dirtyBit);
     }
   }
@@ -218,15 +218,15 @@ export class PageManager {
       }
     );
     
-    for (let [ dirtyBit, listeners ] of Object.entries(data.dirtyBitListeners ?? {})) {
-      for (let listener of listeners) {
+    for (const [ dirtyBit, listeners ] of Object.entries(data.dirtyBitListeners ?? {})) {
+      for (const listener of listeners) {
         this.#addDirtyBitEventListener(page, dirtyBit, listener);
       }
     }
   }
   
   addPages(pagesObj) {
-    for (let [ name, data ] of Object.entries(pagesObj)) {
+    for (const [ name, data ] of Object.entries(pagesObj)) {
       this.addPage(name, data);
     }
   }

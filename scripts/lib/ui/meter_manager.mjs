@@ -29,7 +29,7 @@ export class MeterManager {
   #updateMeterWidthAndColor() {
     this.#meterDivElem.style.width = `${this.#value * 100}%`;
     
-    for (let colorMapEntry of this.#colorMap) {
+    for (const colorMapEntry of this.#colorMap) {
       if (colorMapEntry.max >= this.#value) {
         this.#meterDivElem.style.backgroundColor = colorMapEntry.color;
         break;
