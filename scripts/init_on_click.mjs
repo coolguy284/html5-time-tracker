@@ -149,6 +149,14 @@ function listen(elemOrElems, event, func) {
   }
 }
 
+function listenIncludeThis(elems, event, func) {
+  elems.forEach(elem => {
+    elem.addEventListener(event, () => {
+      func(elem);
+    });
+  });
+}
+
 export function initOnClick() {
   /* main scroll buttons */
   listen(SCROLL_TO_TOP_BTN, 'click', performScrollToTop);
@@ -249,23 +257,31 @@ export function initOnClick() {
   listen(BUTTON_DEVELOPER_MODE, 'change', updateDisplayedButtons);
   
   /* main > extras page navigation buttons */
-  [
-    EXTRAS_PAGE_STORAGE_BTN,
-    EXTRAS_PAGE_RAW_DATA_BTN,
-    EXTRAS_PAGE_SETTINGS_BTN,
-    EXTRAS_PAGE_DEVELOPER_BTN,
-    EXTRAS_PAGE_STORAGE_RETURN_BTN,
-    EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
-    EXTRAS_PAGE_SETTINGS_RETURN_BTN,
-    EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
-  ].forEach(elem => elem.addEventListener('click', () => { switchExtrasPage(elem); }));
+  listenIncludeThis(
+    [
+      EXTRAS_PAGE_STORAGE_BTN,
+      EXTRAS_PAGE_RAW_DATA_BTN,
+      EXTRAS_PAGE_SETTINGS_BTN,
+      EXTRAS_PAGE_DEVELOPER_BTN,
+      EXTRAS_PAGE_STORAGE_RETURN_BTN,
+      EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
+      EXTRAS_PAGE_SETTINGS_RETURN_BTN,
+      EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
+    ],
+    'click',
+    switchExtrasPage,
+  );
   
   /* main page navigation buttons */
-  [
-    EVENTS_DIV_BTN,
-    CHARTS_DIV_BTN,
-    DATA_DIV_BTN,
-    EDIT_DIV_BTN,
-    EXTRAS_DIV_BTN,
-  ].forEach(elem => elem.addEventListener('click', () => { switchPage(elem); }));
+  listenIncludeThis(
+    [
+      EVENTS_DIV_BTN,
+      CHARTS_DIV_BTN,
+      DATA_DIV_BTN,
+      EDIT_DIV_BTN,
+      EXTRAS_DIV_BTN,
+    ],
+    'click',
+    switchPage,
+  );
 }
