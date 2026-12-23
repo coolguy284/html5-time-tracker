@@ -19,7 +19,7 @@ import {
   scrollToTop,
 } from './lib/ui/funcs.mjs';
 
-let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
+const getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   taskName: 'getPseudoRawDataFromStorage',
   groupNames: ['storage'],
   critical: true,
@@ -38,10 +38,10 @@ let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   
   let events;
   
-  let numEvents = await eventManager.getNumEvents();
+  const numEvents = await eventManager.getNumEvents();
   
   if (numEvents > maxEventsShown) {
-    let elidedNum = numEvents - maxEventsShown;
+    const elidedNum = numEvents - maxEventsShown;
     
     events = [
       `<${elidedNum} event${elidedNum != 1 ? 's' : ''} elided>`,
@@ -69,7 +69,7 @@ let getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
   };
 });
 
-let setPseudoRawDataInStorage = asyncManager.wrapAsyncFunction({
+const setPseudoRawDataInStorage = asyncManager.wrapAsyncFunction({
   taskName: 'setPseudoRawDataInStorage',
   groupNames: ['storage'],
   critical: true,
@@ -99,9 +99,9 @@ let setPseudoRawDataInStorage = asyncManager.wrapAsyncFunction({
   
   if ('events' in pseudoRawData) {
     if (typeof pseudoRawData.events[0] == 'string') {
-      let match = /^<(\d+) events? elided>$/.exec(pseudoRawData.events[0]);
+      const match = /^<(\d+) events? elided>$/.exec(pseudoRawData.events[0]);
       
-      let startIndex = parseInt(match[1]);
+      const startIndex = parseInt(match[1]);
       
       if (Number.isSafeInteger(startIndex)) {
         await eventManager.spliceAndAddEvents(startIndex, Infinity, pseudoRawData.events.slice(1));
@@ -148,20 +148,20 @@ function boolToDigit(bool) {
 }
 
 function editViewTextToObject(text) {
-  let arr = text
+  const arr = text
     .trim()
     .split('\n\n\n')
     .map(x => x.trim())
     .filter(x => x.length > 0)
     .map(section => {
-      let match = /^([a-zA-Z]+):\n?(.*)$/s.exec(section);
+      const match = /^([a-zA-Z]+):\n?(.*)$/s.exec(section);
       
       if (!match) {
         return null;
       }
       
-      let key = match[1];
-      let value = match[2];
+      const key = match[1];
+      const value = match[2];
       
       switch (key) {
         case 'eventButtons':
@@ -176,12 +176,12 @@ function editViewTextToObject(text) {
         case 'events': {
           let day, tz;
           
-          let parsed = value
+          const parsed = value
             .split('\n');
           
-          let newParsed = [];
+          const newParsed = [];
           
-          for (let line of parsed) {
+          for (const line of parsed) {
             let match2;
             
             if (/^<\d+ events? elided>$/.test(line)) {
@@ -194,10 +194,10 @@ function editViewTextToObject(text) {
             } else if ((match2 = /^(UTC[-+]\d+:\d{2}):$/.exec(line)) != null) {
               tz = match2[1];
             } else if ((match2 = /^(\d{2}:\d{2}:\d{2}.\d{3} [AP]M) ([01-])([01-])( ?)(.*)$/.exec(line)) != null) {
-              let time = match2[1];
-              let visible = digitToBool(match2[2]);
-              let estimate = digitToBool(match2[3]);
-              let eventNameIsJson = match2[4] != ' ';
+              const time = match2[1];
+              const visible = digitToBool(match2[2]);
+              const estimate = digitToBool(match2[3]);
+              const eventNameIsJson = match2[4] != ' ';
               let eventName;
               try {
                 eventName = eventNameIsJson ? JSON.parse(match2[5]) : match2[5];
@@ -216,7 +216,7 @@ function editViewTextToObject(text) {
                 ),
               ]);
             } else if ((match2 = /^ ( ?)(.*)$/.exec(line)) != null) {
-              let annotationIsJson = match2[1] != ' ';
+              const annotationIsJson = match2[1] != ' ';
               let annotation;
               try {
                 annotation = annotationIsJson ? JSON.parse(match2[2]) : match2[2];
@@ -227,7 +227,7 @@ function editViewTextToObject(text) {
               if (newParsed.length <= 0) {
                 return null;
               } else {
-                let pastEvent = newParsed[newParsed.length - 1];
+                const pastEvent = newParsed[newParsed.length - 1];
                 
                 if (typeof pastEvent == 'string') {
                   return null;
@@ -288,14 +288,14 @@ function editViewObjectToText(obj) {
       trueEvents = obj.events;
     }
     
-    let textDays = [];
+    const textDays = [];
     let pastDay = null;
     let pastTZ = null;
     
-    for (let event of trueEvents) {
-      let tsSplit = event[0].split(' ');
-      let day = tsSplit[0];
-      let tz = tsSplit[3];
+    for (const event of trueEvents) {
+      const tsSplit = event[0].split(' ');
+      const day = tsSplit[0];
+      const tz = tsSplit[3];
       
       if (tz != pastTZ) {
         textDays.push([
@@ -342,15 +342,15 @@ function editViewObjectToText(obj) {
       textDays[textDays.length - 1][1].push(appendText);
     }
     
-    textDays = textDays
+    const textDaysProcessed = textDays
       .map(([day, events]) => {
         if (events.length < EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY * 2) {
           return [[day, events]];
         } else {
-          let numSections = Math.floor(events.length / EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY);
-          let sectionSize = Math.floor(events.length / numSections);
+          const numSections = Math.floor(events.length / EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY);
+          const sectionSize = Math.floor(events.length / numSections);
           
-          let result = [];
+          const result = [];
           
           for (let i = 0; i < numSections; i++) {
             if (i == numSections - 1) {
@@ -365,7 +365,7 @@ function editViewObjectToText(obj) {
       })
       .flat();
     
-    textValue += textDays.map(x => x[0] + x[1].join('')).join('\n');
+    textValue += textDaysProcessed.map(x => x[0] + x[1].join('')).join('\n');
   }
   
   return textValue.trim() + '\n';
@@ -375,7 +375,7 @@ export const setPseudoRawData = asyncManager.wrapAsyncFunctionWithButton(
   'setPseudoRawData',
   SET_PSEUDO_RAW_DATA_BTN,
   async () => {
-    let inputText = PSEUDO_RAW_DATA_TEXT.value;
+    const inputText = PSEUDO_RAW_DATA_TEXT.value;
     
     let parsedJson;
     

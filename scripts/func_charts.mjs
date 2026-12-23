@@ -139,7 +139,7 @@ function getEventStatsMap(startDayMiddleMillis, days) {
       const dayEvents = parsedEvents.day_events.get(dayString);
       
       if (dayEvents != null) {
-        for (let event of dayEvents) {
+        for (const event of dayEvents) {
           if (eventDurations.has(event[0])) {
             eventDurations.set(event[0], eventDurations.get(event[0]) + event[2]);
           } else {
@@ -149,9 +149,9 @@ function getEventStatsMap(startDayMiddleMillis, days) {
       }
     }
   } else {
-    for (let dayEventEntry of parsedEvents.day_events) {
-      let dayEvents = dayEventEntry[1];
-      for (let event of dayEvents) {
+    for (const dayEventEntry of parsedEvents.day_events) {
+      const dayEvents = dayEventEntry[1];
+      for (const event of dayEvents) {
         if (eventDurations.has(event[0])) {
           eventDurations.set(event[0], eventDurations.get(event[0]) + event[2]);
         } else {
@@ -164,12 +164,12 @@ function getEventStatsMap(startDayMiddleMillis, days) {
   // calculate total seconds
   let totalSeconds = 0;
   
-  for (let entry of eventDurations) {
+  for (const entry of eventDurations) {
     totalSeconds += entry[1];
   }
   
   // convert event durations to percentage of total
-  for (let entry of eventDurations) {
+  for (const entry of eventDurations) {
     eventDurations.set(entry[0], [entry[1], entry[1] / totalSeconds * 100]);
   }
   
@@ -184,10 +184,10 @@ function eventStatsMapToArr(eventStatsMap) {
 
 function fillParsedWeeks(eventsArr) {
   if (eventsArr.length == 0) {
-    let now = new Date();
-    let nowDateString = dateToDateString(now);
-    let beginningOfWeekMillis = getBeginningOfWeekMilliseconds(nowDateString);
-    let beginningOfWeekDateString = dateToDateString(new Date(beginningOfWeekMillis));
+    const now = new Date();
+    const nowDateString = dateToDateString(now);
+    const beginningOfWeekMillis = getBeginningOfWeekMilliseconds(nowDateString);
+    const beginningOfWeekDateString = dateToDateString(new Date(beginningOfWeekMillis));
     
     parsedEvents.weekly_stats = [
       [beginningOfWeekDateString, []]
@@ -197,15 +197,15 @@ function fillParsedWeeks(eventsArr) {
   
   parsedEvents.weekly_stats.splice(0, Infinity);
   
-  let firstDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[0][0]);
-  let firstWeekStartingMillis = getBeginningOfWeekMilliseconds(dateToDateString(new Date(firstDayStartingMillis)));
-  let lastDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[eventsArr.length - 1][0]);
-  let lastWeekStartingMillis = getBeginningOfWeekMilliseconds(dateToDateString(new Date(lastDayStartingMillis)));
-  let totalWeeks = Math.round((lastWeekStartingMillis - firstWeekStartingMillis) / 1000 / 3600 / 24 / 7) + 1; // rounding due to daylight savings changes
+  const firstDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[0][0]);
+  const firstWeekStartingMillis = getBeginningOfWeekMilliseconds(dateToDateString(new Date(firstDayStartingMillis)));
+  const lastDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[eventsArr.length - 1][0]);
+  const lastWeekStartingMillis = getBeginningOfWeekMilliseconds(dateToDateString(new Date(lastDayStartingMillis)));
+  const totalWeeks = Math.round((lastWeekStartingMillis - firstWeekStartingMillis) / 1000 / 3600 / 24 / 7) + 1; // rounding due to daylight savings changes
   
   for (let week = 0; week < totalWeeks; week++) {
-    let weekMiddleMillis = firstWeekStartingMillis + 7 * 24 * 3600 * 1000 * week + 12 * 3600 * 1000;
-    let weekStartDateStr = dateToDateString(new Date(weekMiddleMillis));
+    const weekMiddleMillis = firstWeekStartingMillis + 7 * 24 * 3600 * 1000 * week + 12 * 3600 * 1000;
+    const weekStartDateStr = dateToDateString(new Date(weekMiddleMillis));
     
     parsedEvents.weekly_stats.push([
       weekStartDateStr,
@@ -216,10 +216,10 @@ function fillParsedWeeks(eventsArr) {
 
 // function fillParsedMonths(eventsArr) {
 //   if (eventsArr.length == 0) {
-//     let now = new Date();
-//     let nowDateString = dateToDateString(now);
-//     let beginningOfMonthMillis = getBeginningOfMonthMilliseconds(nowDateString);
-//     let beginningOfMonthDateString = dateToDateString(new Date(beginningOfMonthMillis));
+//     const now = new Date();
+//     const nowDateString = dateToDateString(now);
+//     const beginningOfMonthMillis = getBeginningOfMonthMilliseconds(nowDateString);
+//     const beginningOfMonthDateString = dateToDateString(new Date(beginningOfMonthMillis));
     
 //     parsedEvents.monthly_stats = [
 //       [beginningOfMonthDateString, []]
@@ -229,18 +229,18 @@ function fillParsedWeeks(eventsArr) {
   
 //   parsedEvents.monthly_stats.splice(0, Infinity);
   
-//   let firstDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[0][0]);
-//   let firstMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(firstDayStartingMillis)));
-//   let lastDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[eventsArr.length - 1][0]);
-//   let lastMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(lastDayStartingMillis)));
-//   let totalMonths = Math.round((lastMonthStartingMillis - firstMonthStartingMillis) / 1000 / 3600 / 24 / (365.2425 / 12)) + 1; // rounding due to daylight savings changes
+//   const firstDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[0][0]);
+//   const firstMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(firstDayStartingMillis)));
+//   const lastDayStartingMillis = getBeginningOfDayMilliseconds(eventsArr[eventsArr.length - 1][0]);
+//   const lastMonthStartingMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(lastDayStartingMillis)));
+//   const totalMonths = Math.round((lastMonthStartingMillis - firstMonthStartingMillis) / 1000 / 3600 / 24 / (365.2425 / 12)) + 1; // rounding due to daylight savings changes
   
 //   for (let month = 0; month < totalMonths; month++) {
-//     let monthMiddleMillis = firstMonthStartingMillis + (365.2425 / 12) * 24 * 3600 * 1000 * month + 12 * 3600 * 1000 + (365.2425 / 12) * 24 * 1000 * 0.5;
-//     let monthStartMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis)));
-//     let monthEndMilis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis + (365.2425 / 12) * 24 * 3600 * 1000)));
-//     let monthStartDateStr = dateToDateString(new Date(monthStartMillis));
-//     let monthDays = Math.round((monthEndMilis - monthStartMillis) / 24 / 3600 / 1000);
+//     const monthMiddleMillis = firstMonthStartingMillis + (365.2425 / 12) * 24 * 3600 * 1000 * month + 12 * 3600 * 1000 + (365.2425 / 12) * 24 * 1000 * 0.5;
+//     const monthStartMillis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis)));
+//     const monthEndMilis = getBeginningOfMonthMilliseconds(dateToDateString(new Date(monthMiddleMillis + (365.2425 / 12) * 24 * 3600 * 1000)));
+//     const monthStartDateStr = dateToDateString(new Date(monthStartMillis));
+//     const monthDays = Math.round((monthEndMilis - monthStartMillis) / 24 / 3600 / 1000);
     
 //     parsedEvents.monthly_stats.push([
 //       monthStartDateStr,
@@ -260,7 +260,7 @@ function fillParsedAllTime(eventsArr) {
 
 export async function fillParsedEvents() {
   // preliminary filter of events array to only have visible events, and to ignore events where a future event has a smaller date/time than a past one
-  let eventsArr =
+  const eventsArr =
     (await eventManager.getAllEvents())
     .filter(x => x[2])
     .reduceRight((a, c) => {
@@ -268,9 +268,9 @@ export async function fillParsedEvents() {
         a.push(c);
         return a;
       } else {
-        let futureEvent = a[a.length - 1]; // accessing backwards for future event because array is reversed
-        let futureEventTime = dateStringToDate(futureEvent[0]).getTime();
-        let currentEventTime = dateStringToDate(c[0]).getTime();
+        const futureEvent = a[a.length - 1]; // accessing backwards for future event because array is reversed
+        const futureEventTime = dateStringToDate(futureEvent[0]).getTime();
+        const currentEventTime = dateStringToDate(c[0]).getTime();
         if (currentEventTime > futureEventTime) {
           return a;
         } else {
