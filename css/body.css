@@ -34,7 +34,7 @@ body {
 
 /* scroll button div stuff */
 
-#scroll_to_top_button_div, #scroll_to_bottom_button_div {
+#scroll_to_top_btn_div, #scroll_to_bottom_btn_div {
   height: 0;
   flex-direction: row-reverse;
   
@@ -46,11 +46,11 @@ body {
   }
 }
 
-#scroll_to_top_button_div {
+#scroll_to_top_btn_div {
   align-items: start;
 }
 
-#scroll_to_bottom_button_div {
+#scroll_to_bottom_btn_div {
   align-items: end;
 }
 
