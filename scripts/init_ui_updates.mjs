@@ -1,14 +1,14 @@
 import {
-  CHARTS_DIV_BUTTON,
+  CHARTS_DIV_BTN,
   CHARTS_SECTION_DIV,
   DATA_SECTION_DIV,
-  DATA_DIV_BUTTON,
+  DATA_DIV_BTN,
   DEVELOPER_SECTION_DIV,
   EDIT_SECTION_DIV,
-  EDIT_DIV_BUTTON,
-  EVENTS_DIV_BUTTON,
+  EDIT_DIV_BTN,
+  EVENTS_DIV_BTN,
   EVENTS_SECTION_DIV,
-  EXTRAS_DIV_BUTTON,
+  EXTRAS_DIV_BTN,
   EXTRAS_SECTION_DIV,
   EXTRAS_SECTION_MAIN_PAGE,
   RAW_DATA_SECTION_DIV,
@@ -59,7 +59,7 @@ export function initUiUpdates() {
   mainPageManager.addPages({
     'Events': {
       htmlElem: EVENTS_SECTION_DIV,
-      buttonElem: EVENTS_DIV_BUTTON,
+      buttonElem: EVENTS_DIV_BTN,
       dirtyBitListeners: {
         'eventsUpdate': [
           async () => await updateCurrentEventCheckboxes(),
@@ -72,7 +72,7 @@ export function initUiUpdates() {
     },
     'Charts': {
       htmlElem: CHARTS_SECTION_DIV,
-      buttonElem: CHARTS_DIV_BUTTON,
+      buttonElem: CHARTS_DIV_BTN,
       dirtyBitListeners: {
         'eventsUpdate': [
           async () => {
@@ -95,7 +95,7 @@ export function initUiUpdates() {
     },
     'Data': {
       htmlElem: DATA_SECTION_DIV,
-      buttonElem: DATA_DIV_BUTTON,
+      buttonElem: DATA_DIV_BTN,
       dirtyBitListeners: {
         'eventsUpdate': [
           async () => await updateDataSectionDisplay(),
@@ -114,7 +114,7 @@ export function initUiUpdates() {
     },
     'Edit': {
       htmlElem: EDIT_SECTION_DIV,
-      buttonElem: EDIT_DIV_BUTTON,
+      buttonElem: EDIT_DIV_BTN,
       dirtyBitListeners: {
         'eventsUpdate': [
           async () => await reloadPseudoRawData(),
@@ -129,7 +129,7 @@ export function initUiUpdates() {
     },
     'Extras': {
       htmlElem: EXTRAS_SECTION_DIV,
-      buttonElem: EXTRAS_DIV_BUTTON,
+      buttonElem: EXTRAS_DIV_BTN,
       beforeRenderEnterListeners: [
         () => extrasPageManager.activate(),
       ],

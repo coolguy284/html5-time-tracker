@@ -3,8 +3,8 @@ import {
   ALL_STORAGE_REFRESH_VIEW_BTN,
   BOTH_PURGES_BTN,
   BUTTON_DEVELOPER_MODE,
-  CHARTS_DIV_BUTTON,
-  DATA_DIV_BUTTON,
+  CHARTS_DIV_BTN,
+  DATA_DIV_BTN,
   DATA_EVENTS_SHOWN,
   DATA_EVENTS_SHOWN_CUSTOM,
   DATA_SECTION_SHOW_BACKTEMPORAL,
@@ -12,18 +12,18 @@ import {
   DATA_SECTION_SHOW_REMOVED,
   DELETE_ALL_DATA_BTN,
   DUPLICATE_EVT_BACKWARDS_BTN,
-  EDIT_DIV_BUTTON,
+  EDIT_DIV_BTN,
   EDIT_SCROLL_TO_BOTTOM_BTN,
   EDIT_SCROLL_TO_TOP_BTN,
   EDIT_SHOW_EVENTS,
   EDIT_SHOW_OTHER_DATA,
   EVENT_MAPPINGS_SELECT,
-  EVENTS_DIV_BUTTON,
+  EVENTS_DIV_BTN,
   EVENTS_SHOWN,
   EVENTS_SHOWN_CUSTOM,
   EXPORT_DATA_BTN,
   EXPORT_DATA_ENC_CHANGE_BTN,
-  EXTRAS_DIV_BUTTON,
+  EXTRAS_DIV_BTN,
   EXTRAS_PAGE_DEVELOPER_BTN,
   EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
   EXTRAS_PAGE_RAW_DATA_BTN,
@@ -52,13 +52,13 @@ import {
   RAW_DATA_SCROLL_TO_TOP_BTN,
   RAW_DATA_SCROLL_TO_BOTTOM_BTN,
   RAW_DATA_VALIDATE_BTN,
-  REFRESH_CHARTS_BUTTON,
+  REFRESH_CHARTS_BTN,
   RELOAD_PSEUDO_RAW_DATA_BTN,
   REMOVE_LAST_EVT_BTN,
   RENDER_MODE,
   REQUEST_PERSISTENCE_BTN,
-  SCROLL_TO_BOTTOM_BUTTON,
-  SCROLL_TO_TOP_BUTTON,
+  SCROLL_TO_BOTTOM_BTN,
+  SCROLL_TO_TOP_BTN,
   SET_LAST_EVT_ANNOTATION_BTN,
   SET_PSEUDO_RAW_DATA_BTN,
   STATS_COLLAPSE_GROUP,
@@ -138,8 +138,8 @@ import {
 } from './func_ui_updates.mjs';
 
 export function initOnClick() {
-  SCROLL_TO_TOP_BUTTON.addEventListener('click', () => { performScrollToTop(); });
-  SCROLL_TO_BOTTOM_BUTTON.addEventListener('click', () => { performScrollToBottom(); });
+  SCROLL_TO_TOP_BTN.addEventListener('click', () => { performScrollToTop(); });
+  SCROLL_TO_BOTTOM_BTN.addEventListener('click', () => { performScrollToBottom(); });
   WEEK_DECREASE_BTN.addEventListener('click', () => { decreaseWeek(); });
   WEEK_INCREASE_BTN.addEventListener('click', () => { increaseWeek(); });
   WEEK_PICKER_DIV_SELECT.addEventListener('change', () => { updateTableAndWeekStatsDisplay(); });
@@ -152,7 +152,7 @@ export function initOnClick() {
     TABLE_COLLAPSE_IDENTICAL_COLORS,
     TABLE_COLLAPSE_MAIN_EVENT,
   ].forEach(elem => elem.addEventListener('change', () => { updateChartsSectionRenderingOnly(); }));
-  REFRESH_CHARTS_BUTTON.addEventListener('click', () => { updateChartsSection(); });
+  REFRESH_CHARTS_BTN.addEventListener('click', () => { updateChartsSection(); });
   UN_REMOVE_LAST_EVT_BTN.addEventListener('click', () => { unRemoveLastEvent(); });
   REMOVE_LAST_EVT_BTN.addEventListener('click', () => { removeLastEvent(); });
   PURGE_REMOVED_ENTRIES_BTN.addEventListener('click', () => { purgeRemovedEntries(); });
@@ -217,10 +217,10 @@ export function initOnClick() {
   REQUEST_PERSISTENCE_BTN.addEventListener('click', () => { requestPersistence(); });
   BUTTON_DEVELOPER_MODE.addEventListener('change', () => { updateDisplayedButtons(); });
   [
-    EVENTS_DIV_BUTTON,
-    CHARTS_DIV_BUTTON,
-    DATA_DIV_BUTTON,
-    EDIT_DIV_BUTTON,
-    EXTRAS_DIV_BUTTON,
+    EVENTS_DIV_BTN,
+    CHARTS_DIV_BTN,
+    DATA_DIV_BTN,
+    EDIT_DIV_BTN,
+    EXTRAS_DIV_BTN,
   ].forEach(elem => elem.addEventListener('click', () => { switchPage(elem); }));
 }

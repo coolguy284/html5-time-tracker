@@ -5,14 +5,14 @@ export const CURRENT_EVENT_TEXT = current_event_text;
 
 /* main scroll buttons */
 export const SCROLL_TO_TOP_BTN = scroll_to_top_btn;
-export const SCROLL_TO_BOTTOM_BUTTON = scroll_to_bottom_btn;
+export const SCROLL_TO_BOTTOM_BTN = scroll_to_bottom_btn;
 
 /* main page navigation buttons */
-export const EVENTS_DIV_BUTTON = events_div_btn;
-export const CHARTS_DIV_BUTTON = charts_div_btn;
-export const DATA_DIV_BUTTON = data_div_btn;
-export const EDIT_DIV_BUTTON = edit_div_btn;
-export const EXTRAS_DIV_BUTTON = extras_div_btn;
+export const EVENTS_DIV_BTN = events_div_btn;
+export const CHARTS_DIV_BTN = charts_div_btn;
+export const DATA_DIV_BTN = data_div_btn;
+export const EDIT_DIV_BTN = edit_div_btn;
+export const EXTRAS_DIV_BTN = extras_div_btn;
 
 export const SCHEDULE_TABLE_MAIN_SECTION = schedule_table_main_section;
 export const WEEK_PICKER_DIV_SELECT = week_picker_div_select;
@@ -47,7 +47,7 @@ export const IMPORT_DATA_ENC_CHANGE_BTN = import_data_enc_change_btn;
 export const DELETE_ALL_DATA_BTN = delete_all_data_btn;
 export const EVENTS_SECTION_DIV = events_section_div;
 export const BUTTON_DEVELOPER_MODE = button_developer_mode;
-export const REFRESH_CHARTS_BUTTON = refresh_charts_btn;
+export const REFRESH_CHARTS_BTN = refresh_charts_btn;
 export const TOTAL_TIME_P = total_time_p;
 export const ALL_TIME_STATS_DIV = all_time_stats_div;
 export const ALL_TIME_TOTAL_TIME_P = all_time_total_time_p;
@@ -108,7 +108,6 @@ export const EDIT_SCROLL_TO_BOTTOM_BTN = edit_scroll_to_bottom_btn;
 export const EXTRAS_PAGE_RAW_DATA_BTN = extras_page_raw_data_btn;
 export const RAW_DATA_EXPORT_TO_FILE_BTN = raw_data_export_to_file_btn;
 export const EXTRAS_PAGE_STORAGE_RETURN_BTN = extras_page_storage_return_btn;
-export const SCROLL_TO_BOTTOM_BUTTON = scroll_to_bottom_btn;
 export const RAW_DATA_CONDENSIFY_BTN = raw_data_condensify_btn;
 export const WEEK_DECREASE_BTN = week_decrease_btn;
 export const RAW_DATA_SCROLL_TO_TOP_BTN = raw_data_scroll_to_top_btn;

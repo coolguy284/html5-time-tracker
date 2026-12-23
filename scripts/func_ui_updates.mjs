@@ -36,9 +36,9 @@ import {
   EVENT_MAPPINGS_SELECT,
   EVENTS_SECTION_DIV,
   PERSISTENCE_STATUS,
-  REFRESH_CHARTS_BUTTON,
-  SCROLL_TO_BOTTOM_BUTTON,
-  SCROLL_TO_TOP_BUTTON,
+  REFRESH_CHARTS_BTN,
+  SCROLL_TO_BOTTOM_BTN,
+  SCROLL_TO_TOP_BTN,
   STATS_DIV,
   STORAGE_DATA_AVAILABLE_BYTES,
   STORAGE_DATA_BYTES,
@@ -411,7 +411,7 @@ function updateChartsSectionMappingSelect() {
 
 export const updateChartsSection = asyncManager.wrapAsyncFunctionWithButton(
   'updateChartsSection',
-  REFRESH_CHARTS_BUTTON,
+  REFRESH_CHARTS_BTN,
   async () => {
     await fillParsedEvents();
     updateWeekSelect();
@@ -1041,13 +1041,13 @@ export function checkDataSectionScrollHeight() {
 }
 
 function showScrollButtons() {
-  SCROLL_TO_TOP_BUTTON.style.display = '';
-  SCROLL_TO_BOTTOM_BUTTON.style.display = '';
+  SCROLL_TO_TOP_BTN.style.display = '';
+  SCROLL_TO_BOTTOM_BTN.style.display = '';
 }
 
 export function hideScrollButtons() {
-  SCROLL_TO_TOP_BUTTON.style.display = 'none';
-  SCROLL_TO_BOTTOM_BUTTON.style.display = 'none';
+  SCROLL_TO_TOP_BTN.style.display = 'none';
+  SCROLL_TO_BOTTOM_BTN.style.display = 'none';
 }
 
 export function performScrollToTop() {
