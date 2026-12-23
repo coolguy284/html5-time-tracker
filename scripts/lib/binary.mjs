@@ -187,7 +187,7 @@ export function codePointArrayToUtf16BEString(codePointArray) {
   const utf16StringArray = [];
   
   for (const codePoint of codePointArray) {
-    if (codePoint > 1048576) {
+    if (codePoint >= 0x110000) {
       // codepoint is too big for utf16be
       throw new Error('Codepoint is too big for utf16be');
     } else if (codePoint > 0xffff) {
