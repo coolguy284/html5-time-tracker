@@ -103,7 +103,7 @@ import {
 // top banner update
 
 export async function updateTopBanner() {
-  let latestEventName = (await eventManager.getLatestVisibleEvent())?.[1] ?? 'None';
+  const latestEventName = (await eventManager.getLatestVisibleEvent())?.[1] ?? 'None';
   
   CURRENT_EVENT_TEXT.textContent = latestEventName;
 }
@@ -121,11 +121,11 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
     removeAllChildren(parentElem);
   }
   
-  for (let [ eventOrCategoryName, data ] of Object.entries(eventButtonsSubset)) {
+  for (const [ eventOrCategoryName, data ] of Object.entries(eventButtonsSubset)) {
     if (typeof data == 'object' && !Array.isArray(data)) {
       // handle nested group
-      let fieldsetElem = document.createElement('fieldset');
-      let legendElem = document.createElement('legend');
+      const fieldsetElem = document.createElement('fieldset');
+      const legendElem = document.createElement('legend');
       legendElem.textContent = eventOrCategoryName;
       fieldsetElem.appendChild(legendElem);
       parentElem.appendChild(fieldsetElem);
@@ -143,7 +143,7 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
       }
       
       if (objectType == 'button') {
-        let buttonElem = document.createElement('button');
+        const buttonElem = document.createElement('button');
         buttonElem.textContent = eventOrCategoryName;
         buttonElem.dataset.type = 'normal';
         buttonElem.dataset.event = eventOrCategoryName;
@@ -152,11 +152,11 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
         
         eventButtons[eventOrCategoryName] = buttonElem;
       } else if (objectType == 'toggle') {
-        let labelElem = document.createElement('label');
-        let inputElem = document.createElement('input');
+        const labelElem = document.createElement('label');
+        const inputElem = document.createElement('input');
         inputElem.type = 'checkbox';
         inputElem.addEventListener('change', addEvent.bind(null, inputElem));
-        let textElem = document.createTextNode(eventOrCategoryName);
+        const textElem = document.createTextNode(eventOrCategoryName);
         labelElem.appendChild(inputElem);
         labelElem.appendChild(textElem);
         parentElem.appendChild(labelElem);
@@ -164,20 +164,20 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
         toggleInputs.push([eventOrCategoryName, inputElem]);
         eventButtons[eventOrCategoryName] = labelElem;
       } else if (objectType == 'seperator') {
-        let hrElem = document.createElement('hr');
+        const hrElem = document.createElement('hr');
         parentElem.appendChild(hrElem);
       } else if (objectType == 'button-custom-one-time') {
-        let buttonElem = document.createElement('button');
+        const buttonElem = document.createElement('button');
         buttonElem.textContent = eventOrCategoryName;
         buttonElem.dataset.type = 'one time custom';
         buttonElem.addEventListener('click', addEvent.bind(null, buttonElem));
         parentElem.appendChild(buttonElem);
       } else if (objectType == 'button-custom') {
-        let buttonElem = document.createElement('button');
+        const buttonElem = document.createElement('button');
         buttonElem.textContent = eventOrCategoryName;
         buttonElem.dataset.type = 'custom';
         
-        let categoryPath = objectParams?.categoryPath;
+        const categoryPath = objectParams?.categoryPath;
         
         if (categoryPath != null) {
           buttonElem.dataset.categoryPath = JSON.stringify(categoryPath);
@@ -197,83 +197,83 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
     
     if (BUTTON_DEVELOPER_MODE.checked) {
       // fieldset setup
-      let fieldsetElem = document.createElement('fieldset');
+      const fieldsetElem = document.createElement('fieldset');
       
-      let legendElem = document.createElement('legend');
+      const legendElem = document.createElement('legend');
       legendElem.textContent = 'Developer';
       fieldsetElem.appendChild(legendElem);
       
       // button
-      let testButton = document.createElement('button');
+      const testButton = document.createElement('button');
       testButton.textContent = 'Button Test';
       fieldsetElem.appendChild(testButton);
       
       // disabled button
-      let testDisabledButton = document.createElement('button');
+      const testDisabledButton = document.createElement('button');
       testDisabledButton.textContent = 'Disabled Button Test';
       testDisabledButton.disabled = true;
       fieldsetElem.appendChild(testDisabledButton);
       
       // label
-      let testLabel = document.createElement('label');
+      const testLabel = document.createElement('label');
       
-      let testLabelInput = document.createElement('input');
+      const testLabelInput = document.createElement('input');
       testLabelInput.type = 'checkbox';
       
-      let testLabelText = document.createTextNode('Label Test');
+      const testLabelText = document.createTextNode('Label Test');
       
       testLabel.appendChild(testLabelInput);
       testLabel.appendChild(testLabelText);
       fieldsetElem.appendChild(testLabel);
       
       // disabled label
-      let testDisabledLabel = document.createElement('label');
+      const testDisabledLabel = document.createElement('label');
       
-      let testDisabledLabelInput = document.createElement('input');
+      const testDisabledLabelInput = document.createElement('input');
       testDisabledLabelInput.type = 'checkbox';
       testDisabledLabelInput.disabled = true;
       
-      let testDisabledLabelText = document.createTextNode('Disabled Label Test');
+      const testDisabledLabelText = document.createTextNode('Disabled Label Test');
       
       testDisabledLabel.appendChild(testDisabledLabelInput);
       testDisabledLabel.appendChild(testDisabledLabelText);
       fieldsetElem.appendChild(testDisabledLabel);
       
       // current event button
-      let testCurrentEventButton = document.createElement('button');
+      const testCurrentEventButton = document.createElement('button');
       testCurrentEventButton.textContent = 'Button Test';
       testCurrentEventButton.classList.add('current_event');
       fieldsetElem.appendChild(testCurrentEventButton);
       
       // disabled current event button
-      let testCurrentEventDisabledButton = document.createElement('button');
+      const testCurrentEventDisabledButton = document.createElement('button');
       testCurrentEventDisabledButton.textContent = 'Disabled Button Test';
       testCurrentEventDisabledButton.disabled = true;
       testCurrentEventDisabledButton.classList.add('current_event');
       fieldsetElem.appendChild(testCurrentEventDisabledButton);
       
       // current event label
-      let testCurrentEventLabel = document.createElement('label');
+      const testCurrentEventLabel = document.createElement('label');
       testCurrentEventLabel.classList.add('current_event');
       
-      let testCurrentEventLabelInput = document.createElement('input');
+      const testCurrentEventLabelInput = document.createElement('input');
       testCurrentEventLabelInput.type = 'checkbox';
       
-      let testCurrentEventLabelText = document.createTextNode('Label Test');
+      const testCurrentEventLabelText = document.createTextNode('Label Test');
       
       testCurrentEventLabel.appendChild(testCurrentEventLabelInput);
       testCurrentEventLabel.appendChild(testCurrentEventLabelText);
       fieldsetElem.appendChild(testCurrentEventLabel);
       
       // disabled current event label
-      let testCurrentEventDisabledLabel = document.createElement('label');
+      const testCurrentEventDisabledLabel = document.createElement('label');
       testCurrentEventDisabledLabel.classList.add('current_event');
       
-      let testCurrentEventDisabledLabelInput = document.createElement('input');
+      const testCurrentEventDisabledLabelInput = document.createElement('input');
       testCurrentEventDisabledLabelInput.type = 'checkbox';
       testCurrentEventDisabledLabelInput.disabled = true;
       
-      let testCurrentEventDisabledLabelText = document.createTextNode('Disabled Label Test');
+      const testCurrentEventDisabledLabelText = document.createTextNode('Disabled Label Test');
       
       testCurrentEventDisabledLabel.appendChild(testCurrentEventDisabledLabelInput);
       testCurrentEventDisabledLabel.appendChild(testCurrentEventDisabledLabelText);
@@ -288,8 +288,8 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
 export async function updateCurrentEventButtonHighlight() {
   let currentEvent = (await eventManager.getLatestVisibleEvent())?.[1];
   
-  let currentHighlightedEventSplit = currentHighlightedEvent == null ? [] : currentHighlightedEvent.split(MULTI_EVENT_SPLIT);
-  let currentEventSplit = currentEvent == null ? [] : currentEvent.split(MULTI_EVENT_SPLIT);
+  const currentHighlightedEventSplit = currentHighlightedEvent == null ? [] : currentHighlightedEvent.split(MULTI_EVENT_SPLIT);
+  const currentEventSplit = currentEvent == null ? [] : currentEvent.split(MULTI_EVENT_SPLIT);
   
   if (eventArrOnlyToggles(currentEventSplit) && currentEventSplit.length != 0) {
     currentEventSplit.push(EVENT_NOTHING);
@@ -298,8 +298,8 @@ export async function updateCurrentEventButtonHighlight() {
   currentEvent = currentEvent == null ? null : currentEventSplit.join(MULTI_EVENT_SPLIT);
   
   if (currentEvent != currentHighlightedEvent) {
-    let currentHighlightedEventSet = new Set(currentHighlightedEventSplit);
-    let currentEventSet = new Set(currentEventSplit);
+    const currentHighlightedEventSet = new Set(currentHighlightedEventSplit);
+    const currentEventSet = new Set(currentEventSplit);
     
     for (const highlightedEvent of currentHighlightedEventSet) {
       if (!currentEventSet.has(highlightedEvent) && highlightedEvent in eventButtons) {
@@ -318,10 +318,10 @@ export async function updateCurrentEventButtonHighlight() {
 }
 
 export async function updateCurrentEventCheckboxes() {
-  let latestEvent = await eventManager.getLatestVisibleEvent();
+  const latestEvent = await eventManager.getLatestVisibleEvent();
   // TODO: sync this with toggleInputs?
   if (latestEvent != null) {
-    let togglesOnSet = new Set(latestEvent[1].split(MULTI_EVENT_SPLIT).filter(x => x in toggleInputsObject));
+    const togglesOnSet = new Set(latestEvent[1].split(MULTI_EVENT_SPLIT).filter(x => x in toggleInputsObject));
     
     for (const toggleEvent in toggleInputsObject) {
       toggleInputsObject[toggleEvent].checked = togglesOnSet.has(toggleEvent);
@@ -338,7 +338,7 @@ function getAllEventsFromEventButtonsList(currentEventButtons, eventsWithButtons
     eventsWithButtons = new Set();
   }
   
-  for (let [ key, value ] of Object.entries(currentEventButtons)) {
+  for (const [ key, value ] of Object.entries(currentEventButtons)) {
     if (typeof value == 'object' && !Array.isArray(value)) {
       getAllEventsFromEventButtonsList(value, eventsWithButtons);
     } else if (value == 'button' || value == 'toggle') {
@@ -352,15 +352,15 @@ function getAllEventsFromEventButtonsList(currentEventButtons, eventsWithButtons
 }
 
 export async function addEventButtonIfNotAlready(eventName, categoryPath) {
-  let currentEventButtons = await eventManager.getEventButtons();
+  const currentEventButtons = await eventManager.getEventButtons();
   
-  let eventsWithButtons = getAllEventsFromEventButtonsList(currentEventButtons);
+  const eventsWithButtons = getAllEventsFromEventButtonsList(currentEventButtons);
   
   if (eventsWithButtons.has(eventName)) return;
   
   let categoryObject = currentEventButtons;
   
-  for (let pathEntry of categoryPath) {
+  for (const pathEntry of categoryPath) {
     if (!(pathEntry in categoryObject)) {
       categoryObject[pathEntry] = {};
     }
@@ -381,12 +381,12 @@ export async function updateChartsSectionMainEventsUpdate() {
 }
 
 function updateChartsSectionMappingSelect() {
-  let oldValue = EVENT_MAPPINGS_SELECT.value;
+  const oldValue = EVENT_MAPPINGS_SELECT.value;
   
   removeAllChildren(EVENT_MAPPINGS_SELECT);
   
   for (const eventMapping in eventMappings) {
-    let mappingOption = document.createElement('option');
+    const mappingOption = document.createElement('option');
     mappingOption.textContent = eventMapping;
     mappingOption.setAttribute('value', eventMapping);
     if (eventMapping == oldValue) {
@@ -399,7 +399,7 @@ function updateChartsSectionMappingSelect() {
   EVENT_MAPPINGS_SELECT.value = oldValue;
   
   if (EVENT_MAPPINGS_SELECT.value == '' && oldValue != '') {
-    let eventMappingsArr = Object.keys(eventMappings);
+    const eventMappingsArr = Object.keys(eventMappings);
     
     if (eventMappingsArr.length > 0) {
       EVENT_MAPPINGS_SELECT.value = eventMappingsArr[0];
@@ -424,9 +424,9 @@ function updateWeekSelect() {
   removeAllChildren(WEEK_PICKER_DIV_SELECT);
   
   for (let weekIndex = 0; weekIndex < parsedEvents.weekly_stats.length; weekIndex++) {
-    let weekDateString = parsedEvents.weekly_stats[weekIndex][0];
+    const weekDateString = parsedEvents.weekly_stats[weekIndex][0];
     
-    let weekOption = document.createElement('option');
+    const weekOption = document.createElement('option');
     weekOption.textContent = `Week of ${weekDateString}`;
     weekOption.setAttribute('value', weekIndex);
     if (weekIndex == parsedEvents.weekly_stats.length - 1) {
@@ -443,22 +443,22 @@ export function updateChartsSectionRenderingOnly() {
 }
 
 export function updateTableAndWeekStatsDisplay() {
-  let weekData = parsedEvents.weekly_stats[WEEK_PICKER_DIV_SELECT.value];
+  const weekData = parsedEvents.weekly_stats[WEEK_PICKER_DIV_SELECT.value];
   
-  let startDayMiddleMillis = new Date(weekData[0]).getTime() + 12 * 3600 * 1000;
+  const startDayMiddleMillis = new Date(weekData[0]).getTime() + 12 * 3600 * 1000;
   
   for (let day = 0; day < 7; day++) {
-    let dayMiddleMillis = startDayMiddleMillis + 24 * 3600 * 1000 * day;
-    let dayString = dateToDateString(new Date(dayMiddleMillis));
+    const dayMiddleMillis = startDayMiddleMillis + 24 * 3600 * 1000 * day;
+    const dayString = dateToDateString(new Date(dayMiddleMillis));
     
-    let dayData = parsedEvents.day_events.get(dayString) ?? [];
+    const dayData = parsedEvents.day_events.get(dayString) ?? [];
     
-    let dayTd = tableTds[day];
+    const dayTd = tableTds[day];
     
     removeAllChildrenButOne(dayTd);
     
     dayData.forEach((x, i) => {
-      let eventDiv = document.createElement('div');
+      const eventDiv = document.createElement('div');
       
       if (i == 0 && x[1] != 0) {
         eventDiv.style.marginTop = `${x[1] / 86_400 * TABLE_DATA_FULL_HEIGHT}rem`;
@@ -492,13 +492,13 @@ export function updateTableAndWeekStatsDisplay() {
     });
   }
   
-  let totalTimeSeconds = updateStatsDisplay_Helper(weekData[1], STATS_DIV);
+  const totalTimeSeconds = updateStatsDisplay_Helper(weekData[1], STATS_DIV);
   
   TOTAL_TIME_P.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7 * 100).toFixed(3).padStart(6, '0')}% (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')} / 168:00)`;
 }
 
 function updateAllStatsDisplay() {
-  let totalTimeSeconds = updateStatsDisplay_Helper(parsedEvents.all_time_stats, ALL_TIME_STATS_DIV);
+  const totalTimeSeconds = updateStatsDisplay_Helper(parsedEvents.all_time_stats, ALL_TIME_STATS_DIV);
   
   ALL_TIME_TOTAL_TIME_P.textContent = `Total: ${(totalTimeSeconds / 86_400 / 7).toFixed(3)} weeks (${(Math.floor(totalTimeSeconds / 3_600) + '').padStart(2, '0')}:${(Math.floor(totalTimeSeconds / 60 % 60) + '').padStart(2, '0')})`;
 }
@@ -542,13 +542,13 @@ function updateStatsDisplay_Helper(statsArr, statsElem) {
   
   let totalTimeSeconds = 0;
   
-  for (let entry of statsArr) {
-    let spanElem = document.createElement('span');
+  for (const entry of statsArr) {
+    const spanElem = document.createElement('span');
     
-    let spanElemColorBlock = document.createElement('span');
+    const spanElemColorBlock = document.createElement('span');
     spanElemColorBlock.style.minWidth = `${STATS_ENTRY_COLOR_BLOCK_WIDTH}rem`;
     
-    let spanElemTextNode = document.createTextNode(`${entry[2].toFixed(3).padStart(6, '0')}% (${(Math.floor(entry[1] / 3_600) + '').padStart(2, '0')}:${(Math.floor(entry[1] / 60 % 60) + '').padStart(2, '0')}) ${entry[0]}`);
+    const spanElemTextNode = document.createTextNode(`${entry[2].toFixed(3).padStart(6, '0')}% (${(Math.floor(entry[1] / 3_600) + '').padStart(2, '0')}:${(Math.floor(entry[1] / 60 % 60) + '').padStart(2, '0')}) ${entry[0]}`);
     
     spanElem.appendChild(spanElemColorBlock);
     spanElem.appendChild(spanElemTextNode);
@@ -603,14 +603,14 @@ export const updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton
     // put array contents on data_div
     let eventsArr, backtemporalEvents;
     
-    let maxDisplayedEvents = dataPageEventsShown.get();
+    const maxDisplayedEvents = dataPageEventsShown.get();
     
     if (maxDisplayedEvents != Infinity) {
       // trim events list
       
-      let numEvents = await eventManager.getNumEvents();
-      let startIndex = Math.max(numEvents - maxDisplayedEvents, 0);
-      let stopIndex = numEvents;
+      const numEvents = await eventManager.getNumEvents();
+      const startIndex = Math.max(numEvents - maxDisplayedEvents, 0);
+      const stopIndex = numEvents;
       
       eventsArr = await eventManager.getEventsSlice(startIndex, stopIndex);
       
@@ -640,11 +640,11 @@ export const updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton
       
       // hide duplicates
       if (!DATA_SECTION_SHOW_DUPLICATES.checked) {
-        let newProcessedEventsArr = [];
+        const newProcessedEventsArr = [];
         
         let lastEventName = null, lastEventAnnotation = null, lastEventVisible = null;
         
-        for (let event of processedEventsArr) {
+        for (const event of processedEventsArr) {
           if (event[1] != lastEventName || event[4] != lastEventAnnotation || event[2] != lastEventVisible) {
             newProcessedEventsArr.push(event);
             lastEventName = event[1];
@@ -666,12 +666,12 @@ export const updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton
       let eventSpanText = '';
       let lastHidden = null, lastBacktemporal = null;
       
-      let addSpan = () => {
+      const addSpan = () => {
         if (eventSpanText.length <= 0) {
           return;
         }
         
-        let eventSpan = document.createElement('span');
+        const eventSpan = document.createElement('span');
         
         if (lastHidden) {
           // event is hidden
@@ -698,14 +698,14 @@ export const updateDataSectionDisplay = asyncManager.wrapAsyncFunctionWithButton
           eventString += '\n  ';
           
           if (DATA_VIEW_ADDL_INFO_BIG_INDENT) {
-            eventString += '                                    ';
+            eventString += ' '.repeat(36);
           }
           
           eventString += `Addl. Info: ${x[4]}`;
         }
         
-        let currentHidden = !x[2];
-        let currentBacktemporal = backtemporalEvents.has(x);
+        const currentHidden = !x[2];
+        const currentBacktemporal = backtemporalEvents.has(x);
         
         if (currentHidden != lastHidden || currentBacktemporal != lastBacktemporal) {
           addSpan();
@@ -758,7 +758,7 @@ export const refreshStorageCapacityView = asyncManager.wrapAsyncFunction({
   try {
     storageUsedMeter.blankStorageCapacityView();
     
-    let report = await storageManager.mediumSpaceReport(x => storageUsedMeter.setStorageCalcProgress(x));
+    const report = await storageManager.mediumSpaceReport(x => storageUsedMeter.setStorageCalcProgress(x));
     
     storageUsedMeter.setStorageCapacityView(report.totalBytes, report.usedBytes, report.freeBytes);
   } catch (e) {
@@ -804,7 +804,7 @@ export const resetAndRefreshStorageCapacityView = asyncManager.wrapAsyncFunction
   }
   
   try {
-    let report = await storageManager.mediumSpaceReport();
+    const report = await storageManager.mediumSpaceReport();
     
     storageUsedMeter.setStorageCapacityView(report.totalBytes, report.usedBytes, report.freeBytes);
   } catch (e) {
@@ -845,7 +845,7 @@ export const refreshAllStorageCapacityView = asyncManager.wrapAsyncFunction({
   try {
     localStorageUsedMeter.blankStorageCapacityView();
     
-    let report = await localStorageReport(x => localStorageUsedMeter.setStorageCalcProgress(x));
+    const report = await localStorageReport(x => localStorageUsedMeter.setStorageCalcProgress(x));
     
     localStorageUsedMeter.setStorageCapacityView(report.totalBytes, report.usedBytes, report.freeBytes);
     
@@ -891,7 +891,7 @@ export const resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunct
   await localStorageInfoRecalculate(x => localStorageUsedMeter.setStorageCalcProgress(x));
   
   try {
-    let report = await localStorageReport();
+    const report = await localStorageReport();
     
     localStorageUsedMeter.setStorageCapacityView(report.totalBytes, report.usedBytes, report.freeBytes);
     
@@ -909,34 +909,34 @@ export const resetAndRefreshAllStorageCapacityView = asyncManager.wrapAsyncFunct
 async function refreshTotalStorageCapacityView() {
   // update total storage progress
   
-  let storageUsed = await navigator.storage.estimate();
+  const storageUsed = await navigator.storage.estimate();
   
   totalStorageUsedMeter.setStorageCapacityView(storageUsed.quota, storageUsed.usage, storageUsed.quota - storageUsed.usage);
   
   // update other stats
   
-  let numEvents = await eventManager.getNumEvents();
+  const numEvents = await eventManager.getNumEvents();
   
-  let now = Date.now();
+  const now = Date.now();
   let startTime = (await eventManager.getEventByIndex(0))?.[0];
   if (startTime == null) {
     startTime = now;
   } else {
     startTime = dateStringToDate(startTime).getTime();
   }
-  let days = (now - startTime) / 86400 / 1000;
+  const days = (now - startTime) / 86400 / 1000;
   
-  let chars = await storageManager.getUsedSizeInChars();
-  let bytes = await storageManager.getUsedSizeInBytes();
+  const chars = await storageManager.getUsedSizeInChars();
+  const bytes = await storageManager.getUsedSizeInBytes();
   
-  let report = await storageManager.mediumSpaceReport();
-  let bytesDisk = report.usedBytes;
-  let availableBytes = report.freeBytes;
-  let totalBytes = report.totalBytes;
+  const report = await storageManager.mediumSpaceReport();
+  const bytesDisk = report.usedBytes;
+  const availableBytes = report.freeBytes;
+  const totalBytes = report.totalBytes;
   
-  let percentFull = bytesDisk / totalBytes;
-  let totalDays = days / percentFull;
-  let daysTillFull = totalDays - days;
+  const percentFull = bytesDisk / totalBytes;
+  const totalDays = days / percentFull;
+  const daysTillFull = totalDays - days;
   
   STORAGE_DATA_EVENTS.textContent = `${commaifyDecimal(numEvents)} events`;
   STORAGE_DATA_DAYS.textContent = `${commaifyDecimal(days, 3)} days`;
@@ -963,7 +963,7 @@ export function updateRawDataDisplay() {
 // extras > settings page updates
 
 // async function updateSettingsPageMediumSelect() {
-//   let medium = await eventManager.getMediumFormat();
+//   const medium = await eventManager.getMediumFormat();
   
 //   switch (medium) {
 //     case 'LocalStorage':
@@ -977,7 +977,7 @@ export function updateRawDataDisplay() {
 // }
 
 export function updateSettingsPageVersionSelect() {
-  let version = eventManager.getMediumVer();
+  const version = eventManager.getMediumVer();
   
   if (version.major == 1 && version.minor == 0 && version.format == 'json') {
     STORAGE_VERSION_SELECT.value = 'V1';
@@ -1021,7 +1021,7 @@ export function switchPage(buttonElem) {
 }
 
 export function switchExtrasPage(buttonElem) {
-  let buttonText = buttonElem.textContent;
+  const buttonText = buttonElem.textContent;
   
   if (buttonText == 'Back to Main Page') {
     extrasPageManager.switchPage('Main');
@@ -1051,13 +1051,13 @@ export function hideScrollButtons() {
 }
 
 export function performScrollToTop() {
-  let currentHtmlElem = mainPageManager.getCurrentPageHTMLElem();
+  const currentHtmlElem = mainPageManager.getCurrentPageHTMLElem();
   
   currentHtmlElem.scrollTop = 0;
 }
 
 export function performScrollToBottom() {
-  let currentHtmlElem = mainPageManager.getCurrentPageHTMLElem();
+  const currentHtmlElem = mainPageManager.getCurrentPageHTMLElem();
   
   currentHtmlElem.scrollTop = currentHtmlElem.scrollHeight;
 }
