@@ -83,12 +83,12 @@ function getRawDataTextValue() {
   if (RAW_DATA_TEXT.style.display == 'none') {
     return null;
   } else {
-    let value = rawDataTextValue.get();
+    const value = rawDataTextValue.get();
     
     if (value.startsWith('binary:\n')) {
-      let hexString = value.slice(8);
+      const hexString = value.slice(8);
       
-      let bytes = [];
+      const bytes = [];
       
       for (let i = 0; i < hexString.length; i += 2) {
         bytes.push(parseInt(hexString.slice(i, i + 2), 16));
@@ -96,7 +96,7 @@ function getRawDataTextValue() {
       
       return uint8ArrayToPackedUtf16BE(bytes);
     } else if (value.startsWith('utf-8:\n')) {
-      let utf8String = value.slice(7);
+      const utf8String = value.slice(7);
       
       return uint8ArrayToPackedUtf16BE(codePointArrayToUtf8Bytes(utf16BEStringToCodePointArray(utf8String)));
     } else {
@@ -109,7 +109,7 @@ function getRawDataTextStatus() {
   if (RAW_DATA_TEXT.style.display == 'none') {
     return null;
   } else {
-    let value = rawDataTextValue.get();
+    const value = rawDataTextValue.get();
     
     if (value.startsWith('binary:\n')) {
       return 'binary';
@@ -125,12 +125,12 @@ function getRawDataTextValueAsUTF8Only() {
   if (RAW_DATA_TEXT.style.display == 'none') {
     throw new Error('rawdata not utf-8');
   } else {
-    let value = rawDataTextValue.get();
+    const value = rawDataTextValue.get();
     
     if (value.startsWith('binary:\n')) {
       throw new Error('rawdata not utf-8');
     } else if (value.startsWith('utf-8:\n')) {
-      let utf8String = value.slice(7);
+      const utf8String = value.slice(7);
       
       return utf8String;
     } else {
@@ -146,12 +146,12 @@ function setRawDataTextValue(value) {
     rawDataTextValue.set('');
   } else {
     if (value[0] == '0' || value[0] == '1') {
-      let firstChar = String.fromCharCode(Math.floor(value.charCodeAt(1) / 256));
+      const firstChar = String.fromCharCode(Math.floor(value.charCodeAt(1) / 256));
       
       if (firstChar == '{' || firstChar == '[') {
         rawDataTextValue.set('utf-8:\n' + codePointArrayToUtf16BEString(utf8BytesToCodePointArray(packedUtf16BEToUint8Array(value))));
       } else {
-        let bytes = packedUtf16BEToUint8Array(value);
+        const bytes = packedUtf16BEToUint8Array(value);
         
         rawDataTextValue.set('binary:\n' + Array.from(bytes).map(x => x.toString(16).padStart(2, '0')).join(''));
       }
@@ -175,7 +175,7 @@ export const rawDataSave = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataSave',
   RAW_DATA_SAVE_BTN,
   async () => {
-    let textValue = getRawDataTextValue();
+    const textValue = getRawDataTextValue();
     
     if (textValue != null) {
       await storageManager.setDataAsUtf16(textValue);
@@ -217,7 +217,7 @@ export function rawDataDelete() {
 }
 
 export function rawDataExportToFile() {
-  let textValue = getRawDataTextValue();
+  const textValue = getRawDataTextValue();
   
   if (textValue != null) {
     let resultUint8Array;
@@ -238,7 +238,7 @@ export function rawDataExportToFile() {
 }
 
 export function rawDataExportToFileUTF16BEToUTF8() {
-  let textValue = getRawDataTextValue();
+  const textValue = getRawDataTextValue();
   
   if (textValue != null) {
     switch (getRawDataTextStatus()) {
@@ -258,7 +258,7 @@ export const rawDataImportFromFile = asyncManager.wrapAsyncFunctionWithButton(
   'rawDataImportFromFile',
   [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN],
   async () => {
-    let fileArr = await importDataFromFile();
+    const fileArr = await importDataFromFile();
     
     if (fileArr == null) return;
     
@@ -280,13 +280,13 @@ export const rawDataImportFromFileUTF8ToUTF16BE = asyncManager.wrapAsyncFunction
   'rawDataImportFromFileUTF8ToUTF16BE',
   [RAW_DATA_IMPORT_FROM_FILE_BTN, RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN],
   async () => {
-    let fileArr = await importDataFromFile();
+    const fileArr = await importDataFromFile();
     
     if (fileArr == null) return;
     
     if (fileArr[0] == '{'.charCodeAt(0) || fileArr[0] == '['.charCodeAt(0)) {
       // utf8 encoded file
-      let textValue = utf8BytesToJsString(fileArr);
+      const textValue = utf8BytesToJsString(fileArr);
       setRawDataTextValue(textValue);
     } else {
       alert('Error: input file must be utf-8');
@@ -314,7 +314,7 @@ export function prettifyJson(jsonValue, depth) {
     json = jsonValue;
   }
   
-  let newJsonString = JSON.stringify(json);
+  const newJsonString = JSON.stringify(json);
   
   if (newJsonString.length > RAW_DATA_PRETTIFY_LINE_LIMIT) {
     if (Array.isArray(json)) {

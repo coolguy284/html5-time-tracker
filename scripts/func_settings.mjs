@@ -29,7 +29,7 @@ export const settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportData',
   [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
   async () => {
-    let textValue = await storageManager.getDataAsUtf16();
+    const textValue = await storageManager.getDataAsUtf16();
     
     if (textValue != null) {
       let resultUint8Array;
@@ -49,7 +49,7 @@ export const settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWit
   'settingsExportDataUTF16BEToUTF8',
   [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
   async () => {
-    let textValue = await storageManager.getDataAsUtf16();
+    const textValue = await storageManager.getDataAsUtf16();
     
     if (textValue != null) {
       if (textValue[0] == '0' || textValue[0] == '1') {
@@ -65,7 +65,7 @@ export const settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportData',
   [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
   async () => {
-    let fileArr = await importDataFromFile();
+    const fileArr = await importDataFromFile();
     
     if (fileArr == null) return;
     
@@ -88,13 +88,13 @@ export const settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWit
   'settingsImportDataUTF8ToUTF16BE',
   [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
   async () => {
-    let fileArr = await importDataFromFile();
+    const fileArr = await importDataFromFile();
     
     if (fileArr == null) return;
     
     if (fileArr[0] == '{'.charCodeAt(0) || fileArr[0] == '['.charCodeAt(0)) {
       // utf8 encoded file
-      let textValue = utf8BytesToJsString(fileArr);
+      const textValue = utf8BytesToJsString(fileArr);
       
       await storageManager.setDataAsUtf16(textValue);
       dispatchStorageUpdate();

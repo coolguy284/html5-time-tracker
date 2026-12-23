@@ -32,7 +32,7 @@ import {
 export async function addEvent(elem) {
   // get data
   
-  let eventTime = new Date();
+  const eventTime = new Date();
   
   let eventNamesArr = toggleInputs.map(x => x[1].checked ? x[0] : null).filter(x => x);
   
@@ -56,7 +56,7 @@ export async function addEvent(elem) {
         if (eventName == null) return;
         
         try {
-          let categoryPath = 'categoryPath' in elem.dataset ? JSON.parse(elem.dataset.categoryPath) : [];
+          const categoryPath = 'categoryPath' in elem.dataset ? JSON.parse(elem.dataset.categoryPath) : [];
           
           await addEventButtonIfNotAlready(eventName, categoryPath);
         } catch {
@@ -72,9 +72,9 @@ export async function addEvent(elem) {
       eventNamesArr.push(eventName);
     }
   } else {
-    let latestEventIndex = await eventManager.getLatestVisibleEventIndex();
+    const latestEventIndex = await eventManager.getLatestVisibleEventIndex();
     if (latestEventIndex > -1) {
-      let latestEventNameArr = (await eventManager.getEventByIndex(latestEventIndex))[1].split(MULTI_EVENT_SPLIT).filter(x => !(x in toggleInputsObject));
+      const latestEventNameArr = (await eventManager.getEventByIndex(latestEventIndex))[1].split(MULTI_EVENT_SPLIT).filter(x => !(x in toggleInputsObject));
       if (latestEventNameArr.length > 1) {
         eventNamesArr.push(...latestEventNameArr);
       } else if (latestEventNameArr.length == 1) {
@@ -87,7 +87,7 @@ export async function addEvent(elem) {
     }
   }
   
-  let eventName = eventNamesArr.length ? eventNamesArr.join(MULTI_EVENT_SPLIT) : EVENT_NOTHING;
+  const eventName = eventNamesArr.length ? eventNamesArr.join(MULTI_EVENT_SPLIT) : EVENT_NOTHING;
   
   // add to internal events array
   await eventManager.addEvent(eventName, eventTime);
@@ -97,10 +97,10 @@ export const removeLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'removeLastEvent',
   REMOVE_LAST_EVT_BTN,
   async () => {
-    let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
+    const latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
     
     if (latestVisibleEventIndex >= 0) {
-      let eventEntry = await eventManager.getEventByIndex(latestVisibleEventIndex);
+      const eventEntry = await eventManager.getEventByIndex(latestVisibleEventIndex);
       eventEntry[2] = false;
       await eventManager.setEventAtIndex(latestVisibleEventIndex, eventEntry);
     }
@@ -111,11 +111,11 @@ export const unRemoveLastEvent = asyncManager.wrapAsyncFunctionWithButton(
   'unRemoveLastEvent',
   UN_REMOVE_LAST_EVT_BTN,
   async () => {
-    let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
-    let numEvents = await eventManager.getNumEvents();
+    const latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
+    const numEvents = await eventManager.getNumEvents();
     
     if (numEvents > 0 && latestVisibleEventIndex < numEvents - 1) {
-      let eventEntry = await eventManager.getEventByIndex(latestVisibleEventIndex + 1);
+      const eventEntry = await eventManager.getEventByIndex(latestVisibleEventIndex + 1);
       eventEntry[2] = true;
       await eventManager.setEventAtIndex(latestVisibleEventIndex + 1, eventEntry);
     }
@@ -159,15 +159,15 @@ export const duplicateEventBackwards = asyncManager.wrapAsyncFunctionWithButton(
   'duplicateEventBackwards',
   DUPLICATE_EVT_BACKWARDS_BTN,
   async () => {
-    let minutesBack = Number(prompt('Minutes back?'));
+    const minutesBack = Number(prompt('Minutes back?'));
     
     if (!Number.isFinite(minutesBack) || minutesBack == 0) return;
     
-    let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
+    const latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
     
     if (latestVisibleEventIndex <= 0) return;
     
-    let lastEvent = await eventManager.getEventByIndex(latestVisibleEventIndex);
+    const lastEvent = await eventManager.getEventByIndex(latestVisibleEventIndex);
     
     await eventManager.spliceAndAddEvents(
       latestVisibleEventIndex,
@@ -183,15 +183,15 @@ export const setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
   'setLastEventAnnotation',
   SET_LAST_EVT_ANNOTATION_BTN,
   async () => {
-    let annotation = prompt('Annotation?');
+    const annotation = prompt('Annotation?');
     
     if (annotation == null) return;
     
-    let latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
+    const latestVisibleEventIndex = await eventManager.getLatestVisibleEventIndex();
     
     if (latestVisibleEventIndex <= 0) return;
     
-    let lastEvent = await eventManager.getEventByIndex(latestVisibleEventIndex);
+    const lastEvent = await eventManager.getEventByIndex(latestVisibleEventIndex);
     
     if (annotation.length > 0) {
       lastEvent[4] = annotation;
