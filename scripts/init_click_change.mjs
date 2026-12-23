@@ -157,7 +157,7 @@ function listenIncludeThis(elems, event, func) {
   });
 }
 
-export function initOnClick() {
+export function initClickChange() {
   /* main scroll buttons */
   listen(SCROLL_TO_TOP_BTN, 'click', performScrollToTop);
   listen(SCROLL_TO_BOTTOM_BTN, 'click', performScrollToBottom);

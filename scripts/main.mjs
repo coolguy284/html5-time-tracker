@@ -1,7 +1,7 @@
 import { init } from './init.mjs';
-import { initOnClick } from './init_on_click.mjs';
+import { initClickChange } from './init_click_change.mjs';
 import { initUiUpdates } from './init_ui_updates.mjs';
 
-initOnClick();
+initClickChange();
 initUiUpdates();
 init();
