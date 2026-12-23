@@ -131,7 +131,7 @@ export const parsedEvents = {
 
 export const tableTds = Array.from(SCHEDULE_TABLE_MAIN_SECTION.children).slice(1);
 export const toggleInputs = [];
-export let toggleInputsObject = {};
+export let toggleInputsMap = new Map();
 export let toggleEventsSet = new Set();
 export let eventButtons = {};
 export let eventPriorities = {};
@@ -139,7 +139,7 @@ export let eventMappings = {};
 export let currentHighlightedEvent = null;
 
 export function recalculateToggleInputsVars() {
-  toggleInputsObject = Object.fromEntries(toggleInputs);
+  toggleInputsMap = new Map(toggleInputs);
   toggleEventsSet = new Set(toggleInputs.map(x => x[0]));
 }
 

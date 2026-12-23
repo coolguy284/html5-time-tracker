@@ -91,7 +91,7 @@ import {
   storageUsedMeter,
   tableTds,
   toggleInputs,
-  toggleInputsObject,
+  toggleInputsMap,
   totalStorageUsedMeter,
   updateEventVars,
 } from './globals.mjs';
@@ -319,16 +319,16 @@ export async function updateCurrentEventButtonHighlight() {
 
 export async function updateCurrentEventCheckboxes() {
   const latestEvent = await eventManager.getLatestVisibleEvent();
-  // TODO: sync this with toggleInputs?
+  
   if (latestEvent != null) {
-    const togglesOnSet = new Set(latestEvent[1].split(MULTI_EVENT_SPLIT).filter(x => x in toggleInputsObject));
+    const togglesOnSet = new Set(latestEvent[1].split(MULTI_EVENT_SPLIT).filter(x => toggleInputsMap.has(x)));
     
-    for (const toggleEvent in toggleInputsObject) {
-      toggleInputsObject[toggleEvent].checked = togglesOnSet.has(toggleEvent);
+    for (const [ toggleEvent, toggleEventCheckbox ] of toggleInputsMap) {
+      toggleEventCheckbox.checked = togglesOnSet.has(toggleEvent);
     }
   } else {
-    for (const toggleEvent in toggleInputsObject) {
-      toggleInputsObject[toggleEvent].checked = false;
+    for (const toggleEventCheckbox of toggleInputsMap.values()) {
+      toggleEventCheckbox.checked = false;
     }
   }
 }

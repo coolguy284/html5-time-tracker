@@ -26,7 +26,7 @@ import {
   globalEventTarget,
   // storageManager,
   toggleInputs,
-  toggleInputsObject,
+  toggleInputsMap,
 } from './globals.mjs';
 
 export async function addEvent(elem) {
@@ -74,7 +74,7 @@ export async function addEvent(elem) {
   } else {
     const latestEventIndex = await eventManager.getLatestVisibleEventIndex();
     if (latestEventIndex > -1) {
-      const latestEventNameArr = (await eventManager.getEventByIndex(latestEventIndex))[1].split(MULTI_EVENT_SPLIT).filter(x => !(x in toggleInputsObject));
+      const latestEventNameArr = (await eventManager.getEventByIndex(latestEventIndex))[1].split(MULTI_EVENT_SPLIT).filter(x => !toggleInputsMap.has(x));
       if (latestEventNameArr.length > 1) {
         eventNamesArr.push(...latestEventNameArr);
       } else if (latestEventNameArr.length == 1) {
