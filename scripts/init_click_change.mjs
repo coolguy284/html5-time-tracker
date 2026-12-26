@@ -22,18 +22,14 @@ import {
   EVENTS_SHOWN,
   EVENTS_SHOWN_CUSTOM,
   EXPORT_DATA_BTN,
-  EXPORT_DATA_ENC_CHANGE_BTN,
   EXTRAS_DIV_BTN,
   EXTRAS_PAGE_DEVELOPER_BTN,
   EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
-  EXTRAS_PAGE_RAW_DATA_BTN,
-  EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
   EXTRAS_PAGE_SETTINGS_BTN,
   EXTRAS_PAGE_SETTINGS_RETURN_BTN,
   EXTRAS_PAGE_STORAGE_BTN,
   EXTRAS_PAGE_STORAGE_RETURN_BTN,
   IMPORT_DATA_BTN,
-  IMPORT_DATA_ENC_CHANGE_BTN,
   PURGE_BACKTEMPORAL_ENTRIES_BTN,
   PURGE_REMOVED_ENTRIES_BTN,
   REFRESH_CHARTS_BTN,
@@ -81,9 +77,7 @@ import {
 import {
   settingsDeleteAllData,
   settingsExportData,
-  settingsExportDataUTF16BEToUTF8,
   settingsImportData,
-  settingsImportDataUTF8ToUTF16BE,
 } from './func_settings.mjs';
 import {
   performScrollToBottom,
@@ -192,9 +186,7 @@ export function initClickChange() {
   
   /* main > extras > settings section */
   listen(EXPORT_DATA_BTN, 'click', settingsExportData);
-  listen(EXPORT_DATA_ENC_CHANGE_BTN, 'click', settingsExportDataUTF16BEToUTF8);
   listen(IMPORT_DATA_BTN, 'click', settingsImportData);
-  listen(IMPORT_DATA_ENC_CHANGE_BTN, 'click', settingsImportDataUTF8ToUTF16BE);
   listen(DELETE_ALL_DATA_BTN, 'click', settingsDeleteAllData);
   listen(REQUEST_PERSISTENCE_BTN, 'click', requestPersistence);
   
@@ -205,11 +197,9 @@ export function initClickChange() {
   listenIncludeThis(
     [
       EXTRAS_PAGE_STORAGE_BTN,
-      EXTRAS_PAGE_RAW_DATA_BTN,
       EXTRAS_PAGE_SETTINGS_BTN,
       EXTRAS_PAGE_DEVELOPER_BTN,
       EXTRAS_PAGE_STORAGE_RETURN_BTN,
-      EXTRAS_PAGE_RAW_DATA_RETURN_BTN,
       EXTRAS_PAGE_SETTINGS_RETURN_BTN,
       EXTRAS_PAGE_DEVELOPER_RETURN_BTN,
     ],

@@ -11,7 +11,6 @@ import {
   EXTRAS_DIV_BTN,
   EXTRAS_SECTION_DIV,
   EXTRAS_SECTION_MAIN_PAGE,
-  RAW_DATA_SECTION_DIV,
   SETTINGS_SECTION_DIV,
   STORAGE_SECTION_DIV,
 } from './constant_elems.mjs';
@@ -27,7 +26,6 @@ import {
   updateCurrentEventCheckboxes,
   updateDataSectionDisplay,
   updateDisplayedButtons,
-  updateRawDataDisplay,
   updateSettingsPagePersistenceStatus,
   updateTopBanner,
 } from './func_ui_updates.mjs';
@@ -171,14 +169,6 @@ export function initUiUpdates() {
       dirtyBitListeners: {
         'storageUpdate': [
           () => refreshAllStorageCapacityView(),
-        ],
-      },
-    },
-    'Raw Data': {
-      htmlElem: RAW_DATA_SECTION_DIV,
-      dirtyBitListeners: {
-        'storageUpdate': [
-          () => updateRawDataDisplay(),
         ],
       },
     },

@@ -4,9 +4,7 @@ import {
 } from './lib/binary.mjs';
 import {
   DELETE_ALL_DATA_BTN,
-  EXPORT_DATA_ENC_CHANGE_BTN,
   EXPORT_DATA_BTN,
-  IMPORT_DATA_ENC_CHANGE_BTN,
   IMPORT_DATA_BTN,
 } from './constant_elems.mjs';
 import { dispatchStorageUpdate } from './func_events.mjs';
@@ -27,7 +25,7 @@ import {
 
 export const settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportData',
-  [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
+  [EXPORT_DATA_BTN],
   async () => {
     const textValue = await storageManager.getDataAsUtf16();
     
@@ -45,25 +43,9 @@ export const settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   }
 );
 
-export const settingsExportDataUTF16BEToUTF8 = asyncManager.wrapAsyncFunctionWithButton(
-  'settingsExportDataUTF16BEToUTF8',
-  [EXPORT_DATA_BTN, EXPORT_DATA_ENC_CHANGE_BTN],
-  async () => {
-    const textValue = await storageManager.getDataAsUtf16();
-    
-    if (textValue != null) {
-      if (textValue[0] == '0' || textValue[0] == '1') {
-        alert('Error: data must be of type text (utf-16 BE)');
-      } else {
-        exportDataToFile(textValue, 'archive.txt');
-      }
-    }
-  }
-);
-
 export const settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportData',
-  [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
+  [IMPORT_DATA_BTN],
   async () => {
     const fileArr = await importDataFromFile();
     
@@ -81,26 +63,6 @@ export const settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
     
     await storageManager.setDataAsUtf16(textValue);
     dispatchStorageUpdate();
-  }
-);
-
-export const settingsImportDataUTF8ToUTF16BE = asyncManager.wrapAsyncFunctionWithButton(
-  'settingsImportDataUTF8ToUTF16BE',
-  [IMPORT_DATA_BTN, IMPORT_DATA_ENC_CHANGE_BTN],
-  async () => {
-    const fileArr = await importDataFromFile();
-    
-    if (fileArr == null) return;
-    
-    if (fileArr[0] == '{'.charCodeAt(0) || fileArr[0] == '['.charCodeAt(0)) {
-      // utf8 encoded file
-      const textValue = utf8BytesToJsString(fileArr);
-      
-      await storageManager.setDataAsUtf16(textValue);
-      dispatchStorageUpdate();
-    } else {
-      alert('Error: input file must be utf-8');
-    }
   }
 );
 
