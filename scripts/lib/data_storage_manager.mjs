@@ -6,16 +6,6 @@ export class DataStorageManager {
     return 'LocalStorage';
   }
   
-  async getMediumFormat() {
-    if (LOCALSTORAGE_MAIN_STORAGE_KEY in localStorage) {
-      return 'LocalStorage';
-    // } else if (false/* await navigator.storage.getDirectory(OPFS_MAIN_FOLDER) */) { // TODO
-    //   return 'OPFS';
-    } else {
-      return DataStorageManager.getDefaultMediumFormat();
-    }
-  }
-  
   async getDataFormatInMedium() {
     switch (await this.getMediumFormat()) {
       case 'LocalStorage': {

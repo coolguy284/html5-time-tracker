@@ -7,6 +7,7 @@ import {
   EVENT_INITIAL_TIMESTAMP,
   EVENT_MAPPINGS_DEFAULT_EVENT_GROUP,
   EVENT_NOTHING,
+  LOCALSTORAGE_MAIN_STORAGE_KEY,
   MULTI_EVENT_SPLIT,
   PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT,
 } from '../constants.mjs';
@@ -1009,9 +1010,9 @@ export class VersionTransmuter {
 }
 
 export function getLocalStorageDataOld() {
-  // TODO
+  return localStorage[LOCALSTORAGE_MAIN_STORAGE_KEY];
 }
 
 export function deleteLocalStorageDataOld() {
-  // TODO
+  delete localStorage[LOCALSTORAGE_MAIN_STORAGE_KEY];
 }
