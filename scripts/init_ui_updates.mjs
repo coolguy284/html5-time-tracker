@@ -29,7 +29,6 @@ import {
   updateDisplayedButtons,
   updateRawDataDisplay,
   updateSettingsPagePersistenceStatus,
-  updateSettingsPageVersionSelect,
   updateTopBanner,
 } from './func_ui_updates.mjs';
 import {
@@ -186,9 +185,6 @@ export function initUiUpdates() {
     'Settings': {
       htmlElem: SETTINGS_SECTION_DIV,
       dirtyBitListeners: {
-        'storageUpdate': [
-          () => updateSettingsPageVersionSelect(),
-        ],
         'persistUpdate': [
           () => updateSettingsPagePersistenceStatus(),
         ],

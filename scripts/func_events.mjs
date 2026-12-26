@@ -9,8 +9,6 @@ import {
   PURGE_REMOVED_ENTRIES_BTN,
   REMOVE_LAST_EVT_BTN,
   SET_LAST_EVT_ANNOTATION_BTN,
-  // STORAGE_MEDIUM_SELECT,
-  STORAGE_VERSION_SELECT,
   UN_REMOVE_LAST_EVT_BTN,
 } from './constant_elems.mjs';
 import {
@@ -200,82 +198,6 @@ export const setLastEventAnnotation = asyncManager.wrapAsyncFunctionWithButton(
     }
     
     await eventManager.setEventAtIndex(latestVisibleEventIndex, lastEvent);
-  }
-);
-
-// function updateStorageMedium() {
-//   switch (STORAGE_MEDIUM_SELECT.value) {
-//     case 'LocalStorage':
-//       storageManager.setMediumFormat('LocalStorage');
-//       break;
-    
-//     case 'Origin Private File System':
-//       storageManager.setMediumFormat('OPFS');
-//       break;
-//   }
-// }
-
-export const updateStorageVersion = asyncManager.wrapAsyncFunctionWithButton(
-  'updateStorageVersion',
-  STORAGE_VERSION_SELECT,
-  async () => {
-    switch (STORAGE_VERSION_SELECT.value) {
-      case 'V1':
-        await eventManager.setMediumVer({
-          major: 1,
-          minor: 0,
-          format: 'json',
-        });
-        break;
-      
-      case 'V1 UTF-8':
-        await eventManager.setMediumVer({
-          major: 1,
-          minor: 0,
-          format: 'json utf-8',
-        });
-        break;
-      
-      case 'V2':
-        await eventManager.setMediumVer({
-          major: 2,
-          minor: 0,
-          format: 'json',
-        });
-        break;
-      
-      case 'V2 UTF-8':
-        await eventManager.setMediumVer({
-          major: 2,
-          minor: 0,
-          format: 'json utf-8',
-        });
-        break;
-      
-      case 'V3':
-        await eventManager.setMediumVer({
-          major: 3,
-          minor: 0,
-          format: 'json',
-        });
-        break;
-      
-      case 'V3 UTF-8':
-        await eventManager.setMediumVer({
-          major: 3,
-          minor: 0,
-          format: 'json utf-8',
-        });
-        break;
-      
-      case 'V3 Binary':
-        await eventManager.setMediumVer({
-          major: 3,
-          minor: 0,
-          format: 'binary',
-        });
-        break;
-    }
   }
 );
 

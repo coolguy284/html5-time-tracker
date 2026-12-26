@@ -177,3 +177,42 @@ export function normalizeSlice(start, end, length) {
   
   return [start, end];
 }
+
+export function prettifyJson(jsonValue, depth) {
+  if (depth == null) depth = 0;
+  
+  let json;
+  
+  if (typeof jsonValue == 'string') {
+    if (jsonValue.startsWith('+')) {
+      json = jsonValue.slice(1);
+    } else {
+      try {
+        json = JSON.parse(jsonValue);
+      } catch {
+        alert('Error: raw data not json');
+        throw new Error('raw data not json');
+      }
+    }
+  } else {
+    json = jsonValue;
+  }
+  
+  const newJsonString = JSON.stringify(json);
+  
+  if (newJsonString.length > RAW_DATA_PRETTIFY_LINE_LIMIT) {
+    if (Array.isArray(json)) {
+      return '[\n' +
+        json.map(x => '  '.repeat(depth + 1) + prettifyJson(typeof x == 'string' ? '+' + x : x, depth + 1)).join(',\n') +
+        '\n' + '  '.repeat(depth) + ']';
+    } else if (typeof json == 'object') {
+      return '{\n' +
+        Object.entries(json).map(([k, v]) => '  '.repeat(depth + 1) + `${JSON.stringify(k)}: ${prettifyJson(typeof v == 'string' ? '+' + v : v, depth + 1)}`).join(',\n') +
+        '\n' + '  '.repeat(depth) + '}';
+    } else {
+      return newJsonString;
+    }
+  } else {
+    return newJsonString;
+  }
+}

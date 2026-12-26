@@ -1,3 +1,4 @@
+import { prettifyJson } from './common.mjs';
 import {
   EDIT_SHOW_EVENTS,
   EDIT_SHOW_OTHER_DATA,
@@ -12,7 +13,6 @@ import {
   editPageEventsShown,
   eventManager,
 } from './globals.mjs';
-import { prettifyJson } from './func_raw_data.mjs';
 import { deepEqual } from './lib/deep_obj_funcs.mjs';
 import {
   scrollToBottom,

@@ -35,27 +35,7 @@ export class EventManager {
     this.#storageManager = storageManager;
   }
   
-  // static methods
-  
-  static getLatestVer() {
-    const latestVer = VersionTransmuter.getLatestVer();
-    
-    return {
-      major: latestVer.major,
-      minor: latestVer.minor,
-      format: latestVer.format,
-    };
-  }
-  
   // data saving and loading
-  
-  getMediumVer() {
-    return {
-      major: this.#mediumMajorVer,
-      minor: this.#mediumMinorVer,
-      format: this.#mediumFormat,
-    };
-  }
   
   #setMediumVer(version) {
     this.#mediumMajorVer = version.major;
@@ -184,28 +164,6 @@ export class EventManager {
     if (this.#events == null) {
       await this.loadFromMediumOrFillWithDefault();
     }
-  }
-  
-  async setMediumVer(opts) {
-    if (!('major' in opts)) {
-      throw new Error('opts must contain majorVer');
-    }
-    
-    if (!('minor' in opts)) {
-      throw new Error('opts must contain minorVer');
-    }
-    
-    if (!('format' in opts)) {
-      throw new Error('opts must contain format');
-    }
-    
-    this.#setMediumVer({
-      major: opts.major,
-      minor: opts.minor,
-      format: opts.format,
-    });
-    
-    await this.saveOrCreateNew();
   }
   
   // data access

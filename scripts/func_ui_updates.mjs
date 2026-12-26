@@ -53,7 +53,6 @@ import {
   STORAGE_DATA_PERCENT_FULL,
   STORAGE_DATA_TOTAL_BYTES,
   STORAGE_DATA_TOTAL_DAYS_TILL_FULL,
-  STORAGE_VERSION_SELECT,
   STORAGE_RECALCULATE_MAX_BTN,
   STORAGE_REFRESH_VIEW_BTN,
   TOTAL_TIME_P,
@@ -68,7 +67,6 @@ import {
 } from './constants.mjs';
 import { fillParsedEvents } from './func_charts.mjs';
 import { addEvent } from './func_events.mjs';
-import { rawDataLoad } from './func_raw_data.mjs';
 import {
   allStorageErrorPrinted,
   asyncManager,
@@ -953,48 +951,7 @@ async function refreshTotalStorageCapacityView() {
   STORAGE_DATA_TOTAL_DAYS_TILL_FULL.textContent = `${commaifyDecimal(totalDays, 3)} days`;
 }
 
-// extras > raw data page updates
-
-export function updateRawDataDisplay() {
-  // put raw data contents on raw_data_text
-  rawDataLoad();
-}
-
 // extras > settings page updates
-
-// async function updateSettingsPageMediumSelect() {
-//   const medium = await eventManager.getMediumFormat();
-  
-//   switch (medium) {
-//     case 'LocalStorage':
-//       STORAGE_MEDIUM_SELECT.value = 'LocalStorage';
-//       break;
-    
-//     case 'OPFS':
-//       STORAGE_MEDIUM_SELECT.value = 'Origin Private File System';
-//       break;
-//   }
-// }
-
-export function updateSettingsPageVersionSelect() {
-  const version = eventManager.getMediumVer();
-  
-  if (version.major == 1 && version.minor == 0 && version.format == 'json') {
-    STORAGE_VERSION_SELECT.value = 'V1';
-  } else if (version.major == 1 && version.minor == 0 && version.format == 'json utf-8') {
-    STORAGE_VERSION_SELECT.value = 'V1 UTF-8';
-  } else if (version.major == 2 && version.minor == 0 && version.format == 'json') {
-    STORAGE_VERSION_SELECT.value = 'V2';
-  } else if (version.major == 2 && version.minor == 0 && version.format == 'json utf-8') {
-    STORAGE_VERSION_SELECT.value = 'V2 UTF-8';
-  } else if (version.major == 3 && version.minor == 0 && version.format == 'json') {
-    STORAGE_VERSION_SELECT.value = 'V3';
-  } else if (version.major == 3 && version.minor == 0 && version.format == 'json utf-8') {
-    STORAGE_VERSION_SELECT.value = 'V3 UTF-8';
-  }/* else if (version.major == 3 && version.minor == 0 && version.format == 'binary') {
-    STORAGE_VERSION_SELECT.value = 'V3 Binary';
-  }*/
-}
 
 export const updateSettingsPagePersistenceStatus = asyncManager.wrapAsyncFunction({
   taskName: 'updateSettingsPagePersistenceStatus',

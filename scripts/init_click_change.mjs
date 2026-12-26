@@ -36,22 +36,6 @@ import {
   IMPORT_DATA_ENC_CHANGE_BTN,
   PURGE_BACKTEMPORAL_ENTRIES_BTN,
   PURGE_REMOVED_ENTRIES_BTN,
-  RAW_DATA_CONDENSIFY_BTN,
-  RAW_DATA_CREATE_BTN,
-  RAW_DATA_DELETE_BTN,
-  RAW_DATA_EXPORT_TO_FILE_BTN,
-  RAW_DATA_EXPORT_TO_FILE_ENC_CHANGE_BTN,
-  RAW_DATA_HIDE_DATA,
-  RAW_DATA_IMPORT_FROM_FILE_BTN,
-  RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN,
-  RAW_DATA_LOAD_BTN,
-  RAW_DATA_LOAD_IN_MEM_DATA_BTN,
-  RAW_DATA_PRETTIFY_BTN,
-  RAW_DATA_SAVE_BTN,
-  RAW_DATA_SAVE_IN_MEM_DATA_BTN,
-  RAW_DATA_SCROLL_TO_TOP_BTN,
-  RAW_DATA_SCROLL_TO_BOTTOM_BTN,
-  RAW_DATA_VALIDATE_BTN,
   REFRESH_CHARTS_BTN,
   RELOAD_PSEUDO_RAW_DATA_BTN,
   REMOVE_LAST_EVT_BTN,
@@ -66,7 +50,6 @@ import {
   STATS_COLLAPSE_NONE,
   STORAGE_RECALCULATE_MAX_BTN,
   STORAGE_REFRESH_VIEW_BTN,
-  STORAGE_VERSION_SELECT,
   TABLE_COLLAPSE_IDENTICAL_COLORS,
   TABLE_COLLAPSE_MAIN_EVENT,
   TABLE_COLLAPSE_NONE,
@@ -94,26 +77,7 @@ import {
   requestPersistence,
   setLastEventAnnotation,
   unRemoveLastEvent,
-  updateStorageVersion,
 } from './func_events.mjs';
-import {
-  rawDataCondensify,
-  rawDataCreate,
-  rawDataDelete,
-  rawDataExportToFile,
-  rawDataExportToFileUTF16BEToUTF8,
-  rawDataImportFromFile,
-  rawDataImportFromFileUTF8ToUTF16BE,
-  rawDataLoad,
-  rawDataLoadInMemoryData,
-  rawDataPrettify,
-  rawDataSave,
-  rawDataSaveInMemoryData,
-  rawDataScrollToBottom,
-  rawDataScrollToTop,
-  rawDataTextValue,
-  rawDataValidate,
-} from './func_raw_data.mjs';
 import {
   settingsDeleteAllData,
   settingsExportData,
@@ -226,26 +190,7 @@ export function initClickChange() {
   listen(ALL_STORAGE_REFRESH_VIEW_BTN, 'click', refreshAllStorageCapacityView);
   listen(ALL_STORAGE_RECALCULATE_MAX_BTN, 'click', resetAndRefreshAllStorageCapacityView);
   
-  /* main > extras > raw data section */
-  listen(RAW_DATA_SAVE_BTN, 'click', rawDataSave);
-  listen(RAW_DATA_LOAD_BTN, 'click', rawDataLoad);
-  listen(RAW_DATA_CREATE_BTN, 'click', rawDataCreate);
-  listen(RAW_DATA_DELETE_BTN, 'click', rawDataDelete);
-  listen(RAW_DATA_HIDE_DATA, 'change', () => { rawDataTextValue.updateHidden(); });
-  listen(RAW_DATA_PRETTIFY_BTN, 'click', rawDataPrettify);
-  listen(RAW_DATA_CONDENSIFY_BTN, 'click', rawDataCondensify);
-  listen(RAW_DATA_VALIDATE_BTN, 'click', rawDataValidate);
-  listen(RAW_DATA_EXPORT_TO_FILE_BTN, 'click', rawDataExportToFile);
-  listen(RAW_DATA_EXPORT_TO_FILE_ENC_CHANGE_BTN, 'click', rawDataExportToFileUTF16BEToUTF8);
-  listen(RAW_DATA_IMPORT_FROM_FILE_BTN, 'click', rawDataImportFromFile);
-  listen(RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN, 'click', rawDataImportFromFileUTF8ToUTF16BE);
-  listen(RAW_DATA_SCROLL_TO_TOP_BTN, 'click', rawDataScrollToTop);
-  listen(RAW_DATA_SCROLL_TO_BOTTOM_BTN, 'click', rawDataScrollToBottom);
-  listen(RAW_DATA_SAVE_IN_MEM_DATA_BTN, 'click', rawDataSaveInMemoryData);
-  listen(RAW_DATA_LOAD_IN_MEM_DATA_BTN, 'click', rawDataLoadInMemoryData);
-  
   /* main > extras > settings section */
-  listen(STORAGE_VERSION_SELECT, 'change', updateStorageVersion);
   listen(EXPORT_DATA_BTN, 'click', settingsExportData);
   listen(EXPORT_DATA_ENC_CHANGE_BTN, 'click', settingsExportDataUTF16BEToUTF8);
   listen(IMPORT_DATA_BTN, 'click', settingsImportData);
