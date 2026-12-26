@@ -101,33 +101,10 @@ export const STORAGE_DATA_TOTAL_DAYS_TILL_FULL = storage_data_total_days_till_fu
 export const ALL_STORAGE_REFRESH_VIEW_BTN = all_storage_refresh_view_btn;
 export const ALL_STORAGE_RECALCULATE_MAX_BTN = all_storage_recalculate_max_btn;
 
-/* main > extras > raw data section */
-export const RAW_DATA_SECTION_DIV = raw_data_section_div;
-export const RAW_DATA_TEXT = raw_data_text;
-export const RAW_DATA_SAVE_BTN = raw_data_save_btn;
-export const RAW_DATA_LOAD_BTN = raw_data_load_btn;
-export const RAW_DATA_CREATE_BTN = raw_data_create_btn;
-export const RAW_DATA_DELETE_BTN = raw_data_delete_btn;
-export const RAW_DATA_HIDE_DATA = raw_data_hide_data;
-export const RAW_DATA_PRETTIFY_BTN = raw_data_prettify_btn;
-export const RAW_DATA_CONDENSIFY_BTN = raw_data_condensify_btn;
-export const RAW_DATA_VALIDATE_BTN = raw_data_validate_btn;
-export const RAW_DATA_EXPORT_TO_FILE_BTN = raw_data_export_to_file_btn;
-export const RAW_DATA_EXPORT_TO_FILE_ENC_CHANGE_BTN = raw_data_export_to_file_enc_change_btn;
-export const RAW_DATA_IMPORT_FROM_FILE_BTN = raw_data_import_from_file_btn;
-export const RAW_DATA_IMPORT_FROM_FILE_ENC_CHANGE_BTN = raw_data_import_from_file_enc_change_btn;
-export const RAW_DATA_SCROLL_TO_TOP_BTN = raw_data_scroll_to_top_btn;
-export const RAW_DATA_SCROLL_TO_BOTTOM_BTN = raw_data_scroll_to_bottom_btn;
-export const RAW_DATA_SAVE_IN_MEM_DATA_BTN = raw_data_save_in_mem_data_btn;
-export const RAW_DATA_LOAD_IN_MEM_DATA_BTN = raw_data_load_in_mem_data_btn;
-
 /* main > extras > settings section */
 export const SETTINGS_SECTION_DIV = settings_section_div;
-export const STORAGE_VERSION_SELECT = storage_version_select;
 export const EXPORT_DATA_BTN = export_data_btn;
-export const EXPORT_DATA_ENC_CHANGE_BTN = export_data_enc_change_btn;
 export const IMPORT_DATA_BTN = import_data_btn;
-export const IMPORT_DATA_ENC_CHANGE_BTN = import_data_enc_change_btn;
 export const DELETE_ALL_DATA_BTN = delete_all_data_btn;
 export const PERSISTENCE_STATUS = persistence_status;
 export const REQUEST_PERSISTENCE_BTN = request_persistence_btn;
@@ -138,11 +115,9 @@ export const BUTTON_DEVELOPER_MODE = button_developer_mode;
 
 /* main > extras page navigation buttons */
 export const EXTRAS_PAGE_STORAGE_BTN = extras_page_storage_btn;
-export const EXTRAS_PAGE_RAW_DATA_BTN = extras_page_raw_data_btn;
 export const EXTRAS_PAGE_SETTINGS_BTN = extras_page_settings_btn;
 export const EXTRAS_PAGE_DEVELOPER_BTN = extras_page_developer_btn;
 export const EXTRAS_PAGE_STORAGE_RETURN_BTN = extras_page_storage_return_btn;
-export const EXTRAS_PAGE_RAW_DATA_RETURN_BTN = extras_page_raw_data_return_btn;
 export const EXTRAS_PAGE_SETTINGS_RETURN_BTN = extras_page_settings_return_btn;
 export const EXTRAS_PAGE_DEVELOPER_RETURN_BTN = extras_page_developer_return_btn;
 
