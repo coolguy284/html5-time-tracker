@@ -35,20 +35,6 @@ export class EventManager {
     this.#storageManager = storageManager;
   }
   
-  // data saving and loading
-  
-  #setMediumVer(version) {
-    this.#mediumMajorVer = version.major;
-    this.#mediumMinorVer = version.minor;
-    this.#mediumFormat = version.format;
-    
-    this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
-  }
-  
-  #setStorageVersionToLatest() {
-    this.#setMediumVer(EventManager.getLatestVer());
-  }
-  
   // fill events with default option
   #fillWithDefault() {
     const defaultContents = VersionTransmuter.getDefaultContents();
