@@ -12,22 +12,11 @@ database:
     data:
       key: 0
       value: object {
-        TODO: update stuff below this:
-        ["eventNamesList"]: array: lists out every event name used by later code
-          [
-            string: event name string,
-            ...
-          ]
-        ["eventButtonsKeyList"]: array: lists out every string in a button or category's name
-          [
-            string: button/category name string,
-            ...
-          ]
         ["eventButtons"]: array: arbitrarily nested listing of visible buttons corresponding to events
           [
             zero or more entries of the following format:
-            array [
-              [0] entry type:
+            object {
+              type: number: entry type:
                 1 = button
                 2 = toggle
                 3 = seperator
@@ -35,44 +24,44 @@ database:
                 5 = button-custom
                 6 = category
               entry type button:
-                [1] number (eventIndex): button's event index
+                buttonEventName: string: button / event name
               entry type toggle:
-                [1] number (eventIndex): toggle's event index
+                buttonEventName: string: button / event name
               entry type seperator:
                 nothing
               entry type button-custom-one-time:
-                [1] number (eventButtonsKeyIndex): button's name index
+                buttonName: string: button name
               entry type button-custom:
-                [1] number (eventButtonsKeyIndex): button's name index
-                [2] array (categoryPath): path to category of custom button
+                buttonName: string: button name
+                categoryPath: array: path to category of custom button
                   [
                     zero or more entries of the following format:
                     number: eventButtonsKeyIndex,
                     ...
                   ]
               entry type category:
-                [1] number (eventButtonsKeyIndex): category's name index
-                [2] array (subcopy of eventButtons list)
-            ],
+                categoryName: string: category name
+                eventButtons: array: subcopy of eventButtons list
+            },
             ...
           ]
         ["eventPriorities"]: array: list of events by priority
           (lower index is higher priority)
           [
             zero or more entries of the following format:
-            number (eventIndex): index of event
+            string (eventName): event name
             ...
           ]
         ["eventMappings"]: array: contains category mapping and coloring information
           [
             zero or more entries of the following format:
-            array [
-              [0] string: mapping name,
-              [1] array (groupNamesList) [
+            object {
+              mappingName: string,
+              groupNamesList: array [
                 zero or more entries of the following format:
                 string: group name string
               ],
-              [2] array (eventToGroup) [
+              eventToGroup: array [
                 zero or more entries of the following format:
                 array: entry [
                   [0] number (eventIndex),
@@ -80,10 +69,10 @@ database:
                 ],
                 ...
               ],
-              [3] array (groupToColor) [
+              groupToColor: array [
                 zero or more entries of the following format:
-                array: entry [
-                  [0] number (groupNamesIndex),
+                array: object {
+                  groupNames [0] number (groupNamesIndex),
                   [1] number: color entry type,
                   entry type 0:
                     [2] number: css color name index,
@@ -98,9 +87,9 @@ database:
                     [5] number: alpha value,
                   entry type 3:
                     [2] string: css color string,
-                ],
+                },
               ],
-            ],
+            },
             ...
           ]
       }
