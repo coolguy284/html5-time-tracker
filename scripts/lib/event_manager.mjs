@@ -5,7 +5,7 @@ import {
 } from '../common.mjs';
 import { EVENT_NOTHING } from '../constants.mjs';
 import { deepClone } from './deep_obj_funcs.mjs';
-import { VersionTransmuter } from './version_transmuter.mjs';
+import { VersionTransmuter } from './storage_lib.mjs';
 
 export class EventManager {
   // instance fields
@@ -19,7 +19,7 @@ export class EventManager {
   #mediumMinorVer;
   #mediumFormat;
   #compressed;
-  
+   
   #jsEventTarget = new EventTarget();
   /*
     4 events:

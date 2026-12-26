@@ -1007,3 +1007,11 @@ export class VersionTransmuter {
     return worstPossibleDataLossNum;
   }
 }
+
+export function getLocalStorageDataOld() {
+  // TODO
+}
+
+export function deleteLocalStorageDataOld() {
+  // TODO
+}
