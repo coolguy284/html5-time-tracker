@@ -7,8 +7,7 @@ unless otherwise specified, all ints are big endian
 
 binary (shown here as bits):
   <7 bytes>: 'CGTPLNR'
-  xxxxxxxx: u8: major version (3 only)
-  xxxxxxxx: u8: minor version (0 only)
+  <utf-8 codepoint>: major version (4 only)
   ------ba: u8: prefile flags byte
     a: bit: if true, remainder of file is compressed with deflate-raw
     b: bit: if true, there is an uncompressed events array at the end of the file
