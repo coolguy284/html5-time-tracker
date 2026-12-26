@@ -57,36 +57,32 @@ database:
             zero or more entries of the following format:
             object {
               mappingName: string,
-              groupNamesList: array [
-                zero or more entries of the following format:
-                string: group name string
-              ],
               eventToGroup: array [
                 zero or more entries of the following format:
-                array: entry [
-                  [0] number (eventIndex),
-                  [1] number (groupNamesIndex),
-                ],
+                array: object {
+                  eventIndex: string,
+                  groupName: string,
+                },
                 ...
               ],
               groupToColor: array [
                 zero or more entries of the following format:
                 array: object {
-                  groupNames [0] number (groupNamesIndex),
-                  [1] number: color entry type,
-                  entry type 0:
-                    [2] number: css color name index,
-                  entry type 1:
-                    [2] number: red value,
-                    [3] number: green value,
-                    [4] number: blue value,
-                  entry type 2:
-                    [2] number: red value,
-                    [3] number: green value,
-                    [4] number: blue value,
-                    [5] number: alpha value,
-                  entry type 3:
-                    [2] string: css color string,
+                  groupName: number,
+                  colorType: number,
+                  color type 0:
+                    cssColorNameIndex: number,
+                  color type 1:
+                    red: number,
+                    green: number,
+                    blue: number,
+                  color type 2:
+                    red: number,
+                    green: number,
+                    blue: number,
+                    alpha: number,
+                  color type 3:
+                    cssColor: string,
                 },
               ],
             },
@@ -125,5 +121,5 @@ database:
     base object store: events
     key path: activeEvents
 
-see binary documentation file for css color names and variable names explanation
+see css color file for css color names
 ```
