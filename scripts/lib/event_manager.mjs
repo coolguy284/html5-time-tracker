@@ -26,7 +26,14 @@ export class EventManager {
   // helper functions
   
   static #oldLocalStorageToDB(db) {
+    const {
+      eventButtons,
+      eventPriorities,
+      eventMappings,
+      events,
+    } = convertToV3MemoryFormat(getLocalStorageDataOld());
     
+    // TODO
   }
   
   #jsDispatchEvent(evt) {
