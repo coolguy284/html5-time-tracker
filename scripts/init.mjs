@@ -6,7 +6,6 @@ import {
 } from './constant_elems.mjs';
 import {
   AUTO_GO_TO_BUTTON_DEVELOPER_PAGE,
-  LOCALSTORAGE_MAIN_STORAGE_KEY,
   TABLE_DATA_FULL_HEIGHT,
   SESSIONSTORAGE_STORAGE_UPDATE_KEY,
 } from './constants.mjs';
@@ -20,11 +19,8 @@ import {
   updateSettingsPagePersistenceStatus,
 } from './func_ui_updates.mjs';
 import {
-  eventManager,
   extrasPageManager,
-  globalEventTarget,
   mainPageManager,
-  storageManager,
 } from './globals.mjs';
 
 export async function init() {
@@ -47,11 +43,7 @@ export async function init() {
   });
   
   addEventListener('storage', evt => {
-    if (evt.storageArea == localStorage) {
-      if (evt.key == LOCALSTORAGE_MAIN_STORAGE_KEY) {
-        dispatchStorageUpdate();
-      }
-    } else if (evt.storageArea == sessionStorage) {
+    if (evt.storageArea == sessionStorage) {
       if (evt.key == SESSIONSTORAGE_STORAGE_UPDATE_KEY && evt.newValue == null) {
         dispatchStorageUpdate();
       }

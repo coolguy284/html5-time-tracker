@@ -1009,6 +1009,12 @@ export class VersionTransmuter {
   }
 }
 
+// TODO: fixup stuff above this^
+
+function convertToV3MemoryFormat(data) {
+  // TODO
+}
+
 export function getLocalStorageDataOld() {
   return localStorage[LOCALSTORAGE_MAIN_STORAGE_KEY];
 }
@@ -1017,6 +1023,6 @@ export function deleteLocalStorageDataOld() {
   delete localStorage[LOCALSTORAGE_MAIN_STORAGE_KEY];
 }
 
-function convertToV3MemoryFormat(data) {
-  // TODO
+export function localStorageDataOldPresent() {
+  return LOCALSTORAGE_MAIN_STORAGE_KEY in localStorage;
 }

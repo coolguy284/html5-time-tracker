@@ -25,6 +25,10 @@ export class EventManager {
   
   // helper functions
   
+  static #oldLocalStorageToDB(db) {
+    
+  }
+  
   #jsDispatchEvent(evt) {
     return this.#jsEventTarget.dispatchEvent(evt);
   }
@@ -33,12 +37,23 @@ export class EventManager {
     const request = indexedDB.open(DATABASE_NAME, STORAGE_VERSION);
     
     let upgradeOccurred = false;
+    let localStorageTransferOccurred = false;
     
     request.onupgradeneeded = evt => {
       const db = evt.target.result;
+      
       db.createObjectStore('otherData');
+      
       const eventsStore = db.createObjectStore('events');
+      
       eventsStore.createIndex('eventNames', 'activeEvents');
+      
+      if (localStorageDataOldPresent()) {
+        EventManager.#oldLocalStorageToDB(db);
+        
+        localStorageTransferOccurred = true;
+      }
+      
       upgradeOccurred = true;
     };
     
@@ -46,6 +61,10 @@ export class EventManager {
     
     if (upgradeOccurred) {
       this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
+    }
+    
+    if (localStorageTransferOccurred) {
+      deleteLocalStorageDataOld();
     }
     
     return db;
@@ -80,7 +99,7 @@ export class EventManager {
     this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
   }
   
-  // TODO: fixup below this:
+  // TODO: fixup stuff below this:
   
   // instance fields
   
