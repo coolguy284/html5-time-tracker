@@ -27,7 +27,7 @@ import {
   storageManager,
 } from './globals.mjs';
 
-export function init() {
+export async function init() {
   BUTTON_DEVELOPER_MODE.checked = false;
   SCHEDULE_TABLE_MAIN_SECTION_TIMES_DIV.style.height = `${TABLE_DATA_FULL_HEIGHT}rem`;
   
@@ -62,25 +62,16 @@ export function init() {
     EDIT_EXTRA_SETTINGS.style.display = EDIT_EXTRA_SETTINGS_DETAILS.open ? '' : 'none';
   });
   
-  globalEventTarget.addEventListener('storageUpdate', async () => {
-    if (await storageManager.getMediumFormat() == 'LocalStorage') {
-      await eventManager.loadFromMediumOrFillWithDefault();
-    }
-  });
-  
   mainPageManager.switchPage('Events');
   extrasPageManager.deactivateWithPage('Main');
   
-  (async () => {
-    await Promise.all([
-      eventManager.loadFromMediumOrFillWithDefault(),
-      refreshStorageCapacityView(),
-      updateSettingsPagePersistenceStatus(),
-    ]);
-    
-    if (AUTO_GO_TO_BUTTON_DEVELOPER_PAGE) {
-      mainPageManager.switchPage('Extras');
-      extrasPageManager.switchPage('Developer');
-    }
-  })();
+  await Promise.all([
+    refreshStorageCapacityView(),
+    updateSettingsPagePersistenceStatus(),
+  ]);
+  
+  if (AUTO_GO_TO_BUTTON_DEVELOPER_PAGE) {
+    mainPageManager.switchPage('Extras');
+    extrasPageManager.switchPage('Developer');
+  }
 }

@@ -106,18 +106,53 @@ export class EventManager {
     });
   }
   
-  static async #getDatabase() {
+  async #getDatabase() {
     const request = indexedDB.open(DATABASE_NAME, STORAGE_VERSION);
+    
+    let upgradeOccurred = false;
+    
     request.onupgradeneeded = evt => {
       const db = evt.target.result;
-      db.createObjectStore();
+      db.createObjectStore('otherData');
+      const eventsStore = db.createObjectStore('events');
+      eventsStore.createIndex('eventNames', 'activeEvents');
+      upgradeOccurred = true;
     };
+    
     const db = await EventManager.#awaitDBTransaction(request);
+    
+    if (upgradeOccurred) {
+      this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
+    }
+    
     return db;
   }
   
-  async loadFromMediumOrFillWithDefault() {
-    await EventManager.#getDatabase();
+  async prepareDatabase() {
+    await this.#getDatabase();
+  }
+  
+  async exportAsUint8Array() {
+    // TODO
+  }
+  
+  async importFromUint8Array(fileUint8Array) {
+    // TODO
+    return;
+    
+    let textValue;
+    
+    if (fileUint8Array[0] == 0 && (fileUint8Array[1] == '{'.charCodeAt(0) || fileUint8Array[1] == '['.charCodeAt(0))) {
+      // utf16be encoded file; mode "text"
+      textValue = uint8ArrayToUtf16BE(fileUint8Array);
+    } else {
+      // utf8 / binary encoded file
+      textValue = uint8ArrayToPackedUtf16BE(fileUint8Array);
+    }
+    
+    await storageManager.setDataAsUtf16(textValue);
+    
+    this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
   }
   
   // returns true on success, false on failure
@@ -166,7 +201,7 @@ export class EventManager {
   
   async #loadIfNotAlready() {
     if (this.#events == null) {
-      await this.loadFromMediumOrFillWithDefault();
+      await this.prepareDatabase();
     }
   }
   

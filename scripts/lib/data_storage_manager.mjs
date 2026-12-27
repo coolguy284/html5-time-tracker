@@ -2,10 +2,6 @@ import { LOCALSTORAGE_MAIN_STORAGE_KEY } from '../constants.mjs';
 import { localStorageReport } from './localstorage_info.mjs';
 
 export class DataStorageManager {
-  static getDefaultMediumFormat() {
-    return 'LocalStorage';
-  }
-  
   async getDataFormatInMedium() {
     switch (await this.getMediumFormat()) {
       case 'LocalStorage': {

@@ -27,19 +27,9 @@ export const settingsExportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsExportData',
   [EXPORT_DATA_BTN],
   async () => {
-    const textValue = await storageManager.getDataAsUtf16();
+    const resultUint8Array = await eventManager.exportAsUint8Array();
     
-    if (textValue != null) {
-      let resultUint8Array;
-      
-      if (textValue[0] == '0' || textValue[0] == '1') {
-        resultUint8Array = packedUtf16BEToUint8Array(textValue);
-      } else {
-        resultUint8Array = utf16BEToUint8Array(textValue);
-      }
-      
-      exportDataToFile(resultUint8Array, 'archive.txt');
-    }
+    exportDataToFile(resultUint8Array, 'archive.txt');
   }
 );
 
@@ -47,22 +37,11 @@ export const settingsImportData = asyncManager.wrapAsyncFunctionWithButton(
   'settingsImportData',
   [IMPORT_DATA_BTN],
   async () => {
-    const fileArr = await importDataFromFile();
+    const fileUint8Array = await importDataFromFile();
     
-    if (fileArr == null) return;
+    if (fileUint8Array == null) return;
     
-    let textValue;
-    
-    if (fileArr[0] == 0 && (fileArr[1] == '{'.charCodeAt(0) || fileArr[1] == '['.charCodeAt(0))) {
-      // utf16be encoded file; mode "text"
-      textValue = uint8ArrayToUtf16BE(fileArr);
-    } else {
-      // utf8 / binary encoded file
-      textValue = uint8ArrayToPackedUtf16BE(fileArr);
-    }
-    
-    await storageManager.setDataAsUtf16(textValue);
-    dispatchStorageUpdate();
+    await eventManager.importFromUint8Array(fileUint8Array);
   }
 );
 

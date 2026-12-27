@@ -8,7 +8,7 @@ note: all numbers are stored as strings if they are outside the safe integer ran
 database:
   version: 4
   
-  object store other data:
+  object store otherData:
     data:
       key: 0
       value: object {
