@@ -1,23 +1,12 @@
 import {
-  packedUtf16BEToUint8Array,
-  utf16BEToUint8Array,
-} from './lib/binary.mjs';
-import {
   DELETE_ALL_DATA_BTN,
   EXPORT_DATA_BTN,
   IMPORT_DATA_BTN,
 } from './constant_elems.mjs';
-import { dispatchStorageUpdate } from './func_events.mjs';
 import {
   asyncManager,
   eventManager,
-  storageManager,
 } from './globals.mjs';
-import {
-  utf8BytesToJsString,
-  uint8ArrayToPackedUtf16BE,
-  uint8ArrayToUtf16BE,
-} from './lib/binary.mjs';
 import {
   exportDataToFile,
   importDataFromFile,

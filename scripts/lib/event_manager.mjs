@@ -14,6 +14,76 @@ import { VersionTransmuter } from './storage_lib.mjs';
 export class EventManager {
   // instance fields
   
+  #jsEventTarget = new EventTarget();
+  /*
+    4 events:
+      eventsUpdate
+      eventButtonsUpdate
+      eventMappingsPrioritiesUpdate
+      storageUpdate
+  */
+  
+  // helper functions
+  
+  #jsDispatchEvent(evt) {
+    return this.#jsEventTarget.dispatchEvent(evt);
+  }
+  
+  async #getDatabase() {
+    const request = indexedDB.open(DATABASE_NAME, STORAGE_VERSION);
+    
+    let upgradeOccurred = false;
+    
+    request.onupgradeneeded = evt => {
+      const db = evt.target.result;
+      db.createObjectStore('otherData');
+      const eventsStore = db.createObjectStore('events');
+      eventsStore.createIndex('eventNames', 'activeEvents');
+      upgradeOccurred = true;
+    };
+    
+    const db = await EventManager.#awaitDBTransaction(request);
+    
+    if (upgradeOccurred) {
+      this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
+    }
+    
+    return db;
+  }
+  
+  // public functions
+  
+  async prepareDatabase() {
+    await this.#getDatabase();
+  }
+  
+  async exportAsUint8Array() {
+    // TODO
+  }
+  
+  async importFromUint8Array(fileUint8Array) {
+    // TODO
+    return;
+    
+    let textValue;
+    
+    if (fileUint8Array[0] == 0 && (fileUint8Array[1] == '{'.charCodeAt(0) || fileUint8Array[1] == '['.charCodeAt(0))) {
+      // utf16be encoded file; mode "text"
+      textValue = uint8ArrayToUtf16BE(fileUint8Array);
+    } else {
+      // utf8 / binary encoded file
+      textValue = uint8ArrayToPackedUtf16BE(fileUint8Array);
+    }
+    
+    await storageManager.setDataAsUtf16(textValue);
+    
+    this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
+  }
+  
+  // TODO: fixup below this:
+  
+  // instance fields
+  
   #storageManager;
   #eventButtons;
   #eventPriorities;
@@ -23,15 +93,6 @@ export class EventManager {
   #mediumMinorVer;
   #mediumFormat;
   #compressed;
-   
-  #jsEventTarget = new EventTarget();
-  /*
-    4 events:
-      eventsUpdate
-      eventButtonsUpdate
-      eventMappingsPrioritiesUpdate
-      storageUpdate
-  */
   
   // constructor
   
@@ -104,55 +165,6 @@ export class EventManager {
       request.onerror = evt => { j(evt.target.error); };
       request.onsuccess = evt => { r(evt.target.result); };
     });
-  }
-  
-  async #getDatabase() {
-    const request = indexedDB.open(DATABASE_NAME, STORAGE_VERSION);
-    
-    let upgradeOccurred = false;
-    
-    request.onupgradeneeded = evt => {
-      const db = evt.target.result;
-      db.createObjectStore('otherData');
-      const eventsStore = db.createObjectStore('events');
-      eventsStore.createIndex('eventNames', 'activeEvents');
-      upgradeOccurred = true;
-    };
-    
-    const db = await EventManager.#awaitDBTransaction(request);
-    
-    if (upgradeOccurred) {
-      this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
-    }
-    
-    return db;
-  }
-  
-  async prepareDatabase() {
-    await this.#getDatabase();
-  }
-  
-  async exportAsUint8Array() {
-    // TODO
-  }
-  
-  async importFromUint8Array(fileUint8Array) {
-    // TODO
-    return;
-    
-    let textValue;
-    
-    if (fileUint8Array[0] == 0 && (fileUint8Array[1] == '{'.charCodeAt(0) || fileUint8Array[1] == '['.charCodeAt(0))) {
-      // utf16be encoded file; mode "text"
-      textValue = uint8ArrayToUtf16BE(fileUint8Array);
-    } else {
-      // utf8 / binary encoded file
-      textValue = uint8ArrayToPackedUtf16BE(fileUint8Array);
-    }
-    
-    await storageManager.setDataAsUtf16(textValue);
-    
-    this.#jsDispatchEvent(new CustomEvent('storageUpdate'));
   }
   
   // returns true on success, false on failure
@@ -439,9 +451,5 @@ export class EventManager {
   
   jsRemoveEventListener(...args) {
     this.#jsEventTarget.removeEventListener(...args);
-  }
-  
-  #jsDispatchEvent(evt) {
-    return this.#jsEventTarget.dispatchEvent(evt);
   }
 }
