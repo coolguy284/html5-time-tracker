@@ -6,191 +6,36 @@
   <body>
     <div id = 'results'></div>
     
-    <script>
-      const LOCALSTORAGE_TEST_KEY = 'e'; // the key that is accessed for localstorage testing
-      const LOCALSTORAGE_TOTAL_SIZE_KEY = 'c284-localStorageSizeChars'; // the key that is set to the size of the localstorage, for convenience
+    <script type = 'module'>
+      import {
+        findMaxLocalStorageLength,
+        localStorageStoresExactly,
+      } from '../scripts/lib/localstorage_info.mjs';
       
-      // pauses execution for a short period of time
-      function pauseExecution() {
-        return new Promise(r => setTimeout(r, 15));
-      }
-      
-      // finds the maximum input of a function that returns true, using exponentially increasing binary search
-      async function findMaxInput(inputFunc) {
-        let lowerBound = 0, upperBound = 2;
-        
-        // doubling phase
-        while (inputFunc(upperBound)) {
-          lowerBound = upperBound;
-          upperBound *= 2;
-          results.innerText += `Rising: ${lowerBound} ${upperBound}\n`;
-          await pauseExecution();
-        }
-        
-        // now function returned false for first time, now find where it was false
-        while (upperBound - lowerBound > 0) {
-          const trueHalfway = (lowerBound + upperBound) / 2;
-          const lowerHalfway = Math.floor(trueHalfway);
-          const upperHalfway = Math.ceil(trueHalfway);
-          
-          if (inputFunc(lowerHalfway)) {
-            lowerBound = upperHalfway;
-          } else {
-            upperBound = lowerHalfway;
-          }
-          results.innerText += `Narrowing: ${lowerBound} ${upperBound}\n`;
-          await pauseExecution();
-        }
-        
-        return lowerBound - 1;
-      }
-      
-      // tests whether localstorage can handle a string as long as the input char times length
-      function localStorageCanHandle(char, length) {
-        try {
-          localStorage[LOCALSTORAGE_TEST_KEY] = char.repeat(length);
-          delete localStorage[LOCALSTORAGE_TEST_KEY];
-          return true;
-        } catch {
-          return false;
-        }
-      }
-      
-      // returns how many times char can be repeated and still fit in localstorage
-      async function findMaxLocalStorageLength(char) {
-        return await findMaxInput(localStorageCanHandle.bind(null, char));
-      }
-      
-      // returns whether localstorage successfully stored the string without altering it
-      function localStorageStoresExactly(string) {
-        localStorage[LOCALSTORAGE_TEST_KEY] = string;
-        const success = localStorage[LOCALSTORAGE_TEST_KEY] == string;
-        delete localStorage[LOCALSTORAGE_TEST_KEY];
-        return success;
+      function resultAppend(text) {
+        results.innerText += `Rising: ${text}\n`;
       }
       
       (async () => {
         let result;
         
-        result = await findMaxLocalStorageLength('e');
+        result = await findMaxLocalStorageLength('e', resultAppend);
         results.innerText += `\nResult for "e": ${result}\n\n`;
         
-        result = await findMaxLocalStorageLength('\u7861'); // U+7861; 硡
+        result = await findMaxLocalStorageLength('\u7861', resultAppend); // U+7861; 硡
         results.innerText += `\nResult for "\u7861" ("\\u7861"): ${result}\n\n`;
         
-        result = await findMaxLocalStorageLength('\ud83d\ude78'); // U+1F678; 🙸
+        result = await findMaxLocalStorageLength('\ud83d\ude78', resultAppend); // U+1F678; 🙸
         results.innerText += `\nResult for "\ud83d\ude78" ("\ud83d\ude78"; U+1F678): ${result}\n\n`;
         
         const everyCharCode = new Array(65536).fill().map((_, i) => String.fromCharCode(i)).join('');
-        result = localStorageStoresExactly(everyCharCode);
+        result = localStorageStoresExactly(everyCharCode) == null;
         results.innerText += `\nResult for storing every char code: ${result ? 'Success' : 'Failure'}\n\n`;
         
         const invalidSurrogatePair = '\udfff\udbff';
-        result = localStorageStoresExactly(invalidSurrogatePair);
+        result = localStorageStoresExactly(invalidSurrogatePair) == null;
         results.innerText += `\nResult for storing an invalid surrogate pair ("${invalidSurrogatePair}"; "\udfff\udbff"): ${result ? 'Success' : 'Failure'}\n\n`;
       })();
-      
-      // gets total amount of characters currently in localStorage, using quota calculation
-      function getLocalStorageUsageInChars() {
-        return Object.keys(localStorage).map(x => x.length + localStorage[x].length).reduce((a, c) => a + c, 0);
-      }
-      
-      // checks to make sure localstorage sanely stores strings (meaning utf-16, and without string alteration)
-      // if it is sane, returns an object describing the capabilities of the localstorage
-      async function localStorageTest() {
-        // test localstorage
-        
-        const maxLengthE = (await findMaxLocalStorageLength('e')) + LOCALSTORAGE_TEST_KEY.length;
-        const maxLengthUnicode = (await findMaxLocalStorageLength('\u7861')) + LOCALSTORAGE_TEST_KEY.length;
-        
-        if (maxLengthE != maxLengthUnicode) {
-          return {
-            sane: false,
-            problem: 'LocalStorage does not treat strings as utf-16',
-          };
-        }
-        
-        const maxLengthBigUnicode = (await findMaxLocalStorageLength('\ud83d\ude78')) + LOCALSTORAGE_TEST_KEY.length;
-        
-        if (maxLengthBigUnicode != Math.floor(maxLengthUnicode / 2)) {
-          return {
-            sane: false,
-            problem: 'LocalStorage does not treat U+10000 and above as surrogate pairs',
-          };
-        }
-        
-        const everyCharCode = new Array(65536).fill().map((_, i) => String.fromCharCode(i)).join('');
-        
-        if (!localStorageStoresExactly(everyCharCode)) {
-          return {
-            sane: false,
-            problem: 'LocalStorage does not perfectly preserve strings',
-          };
-        }
-        
-        const invalidSurrogatePair = '\udfff\udbff';
-        
-        if (!localStorageStoresExactly(invalidSurrogatePair)) {
-          return {
-            sane: false,
-            problem: 'LocalStorage does not perfectly preserve strings',
-          };
-        }
-        
-        // by this point localstorage is proven sane, so a report can be made
-        
-        const maxSizeInChars = maxLengthE + getLocalStorageUsageInChars();
-        
-        return {
-          sane: true,
-          maxSizeInChars,
-          maxSizeInBytes: maxSizeInChars * 2,
-        };
-      }
-      
-      // gets total size of localstorage in characters, assuming sanity
-      async function getTotalLocalStorageSizeInChars() {
-        // quota size of localstorage test key name must be included
-        return getLocalStorageUsageInChars() + (await findMaxLocalStorageLength('e')) + LOCALSTORAGE_TEST_KEY.length;
-      }
-      
-      // generates a report of localstorage usage, assuming sanity
-      async function localStorageReport() {
-        const usedChars = getLocalStorageUsageInChars();
-        const totalChars = await getTotalLocalStorageSizeInChars();
-        const freeChars = totalChars - usedChars;
-        
-        return {
-          usedChars,
-          freeChars,
-          totalChars,
-          usedBytes: usedChars * 2,
-          freeBytes: freeChars * 2,
-          totalBytes: totalChars * 2,
-        };
-      }
-      
-      // same as above but stores total size of localstorage in a localstorage entry so it doesn't need to be tested again
-      async function localStorageReport_CacheableVer() {
-        const totalChars = parseInt(localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY]);
-        
-        if (!Number.isSafeInteger(totalChars)) {
-          totalChars = await getTotalLocalStorageSizeInChars();
-          localStorage[LOCALSTORAGE_TOTAL_SIZE_KEY] = totalChars;
-        }
-        
-        const usedChars = getLocalStorageUsageInChars();
-        const freeChars = totalChars - usedChars;
-        
-        return {
-          usedChars,
-          freeChars,
-          totalChars,
-          usedBytes: usedChars * 2,
-          freeBytes: freeChars * 2,
-          totalBytes: totalChars * 2,
-        };
-      }
     </script>
   </body>
 </html>

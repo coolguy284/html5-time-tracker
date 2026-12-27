@@ -4,8 +4,8 @@ const LOCALSTORAGE_TOTAL_SIZE_KEY = 'c284-localStorageSizeChars'; // the key tha
 const LOCALSTORAGE_MAX_TEST_SIZE = 10e9; // maximum size in chars that we are willing to test
 
 // pauses execution for a short period of time
-function pauseExecution() {
-  return new Promise(r => setTimeout(r, 15));
+async function pauseExecution() {
+  await new Promise(r => setTimeout(r, 15));
 }
 
 // finds the maximum input of a function that returns true, using exponentially increasing binary search
@@ -83,12 +83,12 @@ function localStorageCanHandle(char, length) {
 }
 
 // returns how many times char can be repeated and still fit in localstorage
-async function findMaxLocalStorageLength(char, progressFunc) {
+export async function findMaxLocalStorageLength(char, progressFunc) {
   return await findMaxValidInputOfFunc(localStorageCanHandle.bind(null, char), LOCALSTORAGE_MAX_TEST_SIZE, progressFunc);
 }
 
 // returns null if localstorage successfully stored the string without altering it, object with difference info if not
-function localStorageStoresExactly(string) {
+export function localStorageStoresExactly(string) {
   localStorage[LOCALSTORAGE_TEST_KEY] = string;
   const newString = localStorage[LOCALSTORAGE_TEST_KEY];
   delete localStorage[LOCALSTORAGE_TEST_KEY];
