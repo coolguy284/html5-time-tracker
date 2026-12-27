@@ -9,8 +9,8 @@ export const EVENT_INITIAL_TIMESTAMP = new Date('2023-08-23').getTime();
 // storage constants
 export const LOCALSTORAGE_MAIN_STORAGE_KEY = 'html5_time_planner_events_arr';
 export const SESSIONSTORAGE_STORAGE_UPDATE_KEY = 'html5_time_planner_storage_update';
-// const OPFS_MAIN_FOLDER = 'html5_time_planner';
-// const  OPFS_MAIN_STORAGE_FILE = 'events_arr';
+export const DATABASE_NAME = 'html5_time_planner_data';
+export const STORAGE_VERSION = 4;
 export const PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT = true;
 
 // render constants

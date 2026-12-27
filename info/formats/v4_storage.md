@@ -19,7 +19,7 @@ database:
               type: number: entry type:
                 1 = button
                 2 = toggle
-                3 = seperator
+                3 = separator
                 4 = button-custom-one-time
                 5 = button-custom
                 6 = category
@@ -27,7 +27,7 @@ database:
                 buttonEventName: string: button / event name
               entry type toggle:
                 buttonEventName: string: button / event name
-              entry type seperator:
+              entry type separator:
                 nothing
               entry type button-custom-one-time:
                 buttonName: string: button name

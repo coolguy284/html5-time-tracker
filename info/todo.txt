@@ -1,5 +1,5 @@
+TODOs in files
 html5-time-tracker rewrite:
-  use es modules
   charts page weekly, monthly, daily, yearly; only pulls data necessary for current page (maybe auto updates some cached page of time data)
 update html5-time-tracker to use IndexedDB, also only have upgrade paths from old versions, not downgrade paths
   known versions:

@@ -31,7 +31,7 @@ binary (shown here as bits):
           0 = terminator
           1 = button
           2 = toggle
-          3 = seperator
+          3 = separator
           4 = button-custom-one-time
           5 = button-custom
           6 = category
@@ -43,7 +43,7 @@ binary (shown here as bits):
           <eventIndex>: button's event index
         entry type toggle:
           <eventIndex>: toggle's event index
-        entry type seperator:
+        entry type separator:
           nothing
         entry type button-custom-one-time:
           <eventButtonsKeyIndex>: button's name index

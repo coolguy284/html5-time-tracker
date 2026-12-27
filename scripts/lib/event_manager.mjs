@@ -3,7 +3,11 @@ import {
   dateToFullString,
   normalizeSlice,
 } from '../common.mjs';
-import { EVENT_NOTHING } from '../constants.mjs';
+import {
+  DATABASE_NAME,
+  EVENT_NOTHING,
+  STORAGE_VERSION,
+} from '../constants.mjs';
 import { deepClone } from './deep_obj_funcs.mjs';
 import { VersionTransmuter } from './storage_lib.mjs';
 
@@ -95,11 +99,25 @@ export class EventManager {
     }
   }
   
+  static async #awaitDBTransaction(request) {
+    return await new Promise((r, j) => {
+      request.onerror = evt => { j(evt.target.error); };
+      request.onsuccess = evt => { r(evt.target.result); };
+    });
+  }
+  
+  static async #getDatabase() {
+    const request = indexedDB.open(DATABASE_NAME, STORAGE_VERSION);
+    request.onupgradeneeded = evt => {
+      const db = evt.target.result;
+      db.createObjectStore();
+    };
+    const db = await EventManager.#awaitDBTransaction(request);
+    return db;
+  }
+  
   async loadFromMediumOrFillWithDefault() {
-    if (!(await this.#attemptLoadFromMedium())) {
-      this.#setStorageVersionToLatest();
-      this.#fillWithDefault();
-    }
+    await EventManager.#getDatabase();
   }
   
   // returns true on success, false on failure
