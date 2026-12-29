@@ -25,7 +25,7 @@ export class EventManager {
   
   // helper functions
   
-  static #oldLocalStorageToDB(db) {
+  static async #oldLocalStorageToDB(otherData, eventsStore) {
     const {
       eventButtons,
       eventPriorities,
@@ -33,7 +33,34 @@ export class EventManager {
       events,
     } = convertToV3MemoryFormat(getLocalStorageDataOld());
     
-    // TODO
+    await EventManager.#awaitDBTransaction(
+      otherData.put(
+        {
+          eventButtons,
+          eventPriorities,
+          eventMappings,
+        },
+        0,
+      ),
+    );
+    
+    for (const event of eventsStore) {
+      await EventManager.#awaitDBTransaction(
+        eventsStore.put(
+          {
+            // TODO
+          },
+          [event[0], index],
+        ),
+      );
+    }
+  }
+  
+  static async #awaitDBTransaction(request) {
+    return await new Promise((r, j) => {
+      request.onerror = evt => { j(evt.target.error); };
+      request.onsuccess = evt => { r(evt.target.result); };
+    });
   }
   
   #jsDispatchEvent(evt) {
@@ -46,17 +73,17 @@ export class EventManager {
     let upgradeOccurred = false;
     let localStorageTransferOccurred = false;
     
-    request.onupgradeneeded = evt => {
+    request.onupgradeneeded = async evt => {
       const db = evt.target.result;
       
-      db.createObjectStore('otherData');
+      const otherData = db.createObjectStore('otherData');
       
       const eventsStore = db.createObjectStore('events');
       
       eventsStore.createIndex('eventNames', 'activeEvents');
       
       if (localStorageDataOldPresent()) {
-        EventManager.#oldLocalStorageToDB(db);
+        await EventManager.#oldLocalStorageToDB(otherData, eventsStore);
         
         localStorageTransferOccurred = true;
       }
@@ -184,13 +211,6 @@ export class EventManager {
     } else {
       return false;
     }
-  }
-  
-  static async #awaitDBTransaction(request) {
-    return await new Promise((r, j) => {
-      request.onerror = evt => { j(evt.target.error); };
-      request.onsuccess = evt => { r(evt.target.result); };
-    });
   }
   
   // returns true on success, false on failure
