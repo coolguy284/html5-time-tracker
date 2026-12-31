@@ -15,33 +15,48 @@ import {
   utf8BytesToCodePointArray,
 } from './binary.mjs';
 
+// TODO: finish string vs uint8array support
+// TODO: v4 in memory format eventbuttons should use term separator
+
 class VersionTransmuter {
   #data = null;
   
   /*
     format options:
       memory
-      json
-      json utf-8
+      json string
+      json uint8array
+      json utf-8 string
+      json utf-8 uint8array
       binary
   */
   static #versionIndices = [
     { major: 1, minor: 0 },
     { major: 2, minor: 0 },
     { major: 3, minor: 0 },
+    { major: 4, minor: 0 },
   ];
   static #validVersions = [
     { major: 1, minor: 0, format: 'memory' },
-    { major: 1, minor: 0, format: 'json' },
-    { major: 1, minor: 0, format: 'json utf-8' },
+    { major: 1, minor: 0, format: 'json string' },
+    { major: 1, minor: 0, format: 'json uint8array' },
+    { major: 1, minor: 0, format: 'json utf-8 string' },
+    { major: 1, minor: 0, format: 'json utf-8 uint8array' },
     
     { major: 2, minor: 0, format: 'memory' },
-    { major: 2, minor: 0, format: 'json' },
-    { major: 2, minor: 0, format: 'json utf-8' },
+    { major: 2, minor: 0, format: 'json string' },
+    { major: 2, minor: 0, format: 'json uint8array' },
+    { major: 2, minor: 0, format: 'json utf-8 string' },
+    { major: 2, minor: 0, format: 'json utf-8 uint8array' },
     
     { major: 3, minor: 0, format: 'memory' },
-    { major: 3, minor: 0, format: 'json' },
-    { major: 3, minor: 0, format: 'json utf-8' },
+    { major: 3, minor: 0, format: 'json string' },
+    { major: 3, minor: 0, format: 'json uint8array' },
+    { major: 3, minor: 0, format: 'json utf-8 string' },
+    { major: 3, minor: 0, format: 'json utf-8 uint8array' },
+    
+    { major: 4, minor: 0, format: 'memory' },
+    { major: 4, minor: 0, format: 'binary' },
   ];
   static #possibleDataLossTransitions = {
     /*
@@ -65,9 +80,9 @@ class VersionTransmuter {
   
   static getLatestVer() {
     return {
-      major: 3,
+      major: 4,
       minor: 0,
-      format: 'json utf-8',
+      format: 'binary',
     }
   }
   
@@ -175,6 +190,13 @@ class VersionTransmuter {
           major: 3,
           minor: 0,
         };
+      } else if (obj.majorVer == 4) {
+        // v4
+        
+        return {
+          major: 4,
+          minor: 0,
+        };
       } else {
         return false;
       }
@@ -182,7 +204,7 @@ class VersionTransmuter {
   }
   
   // return true if success, false if not
-  #detectFormatAndPrune() {
+  #detectFormat() {
     if (typeof this.#data == 'string') {
       if (this.#data[0] == '0' || this.#data[0] == '1') {
         // binary data
@@ -207,7 +229,7 @@ class VersionTransmuter {
               this.#setDataVersion({
                 major: format.major,
                 minor: format.minor,
-                format: 'json utf-8',
+                format: 'json utf-8 string',
               });
             }
           } catch {
@@ -233,13 +255,15 @@ class VersionTransmuter {
             this.#setDataVersion({
               major: format.major,
               minor: format.minor,
-              format: 'json',
+              format: 'json string',
             });
           }
         } catch {
           return false;
         }
       }
+    } else if (this.#data instanceof Uint8Array) {
+      // TODO
     } else {
       // memory versions
       
@@ -253,11 +277,6 @@ class VersionTransmuter {
           minor: format.minor,
           format: 'memory',
         });
-        
-        if (this.#majorVer >= 2) {
-          delete this.#data.majorVer;
-          delete this.#data.minorVer;
-        }
       }
     }
     
@@ -271,7 +290,7 @@ class VersionTransmuter {
   setData(data) {
     this.#data = data;
     
-    if (!this.#detectFormatAndPrune()) {
+    if (!this.#detectFormat()) {
       this.#data = null;
       return false;
     }
@@ -306,11 +325,22 @@ class VersionTransmuter {
     }
     
     switch (this.#format) {
-      case 'json':
+      case 'json string':
         this.#transmuteJSONToMemory();
         break;
       
-      case 'json utf-8':
+      case 'json utf-8 string':
+        this.#transmuteJSONUTF8ToJSON();
+        this.#transmuteJSONToMemory();
+        break;
+      
+      case 'json binary':
+        this.#transmuteBinaryToString();
+        this.#transmuteJSONToMemory();
+        break;
+      
+      case 'json utf-8 binary':
+        this.#transmuteBinaryToString();
         this.#transmuteJSONUTF8ToJSON();
         this.#transmuteJSONToMemory();
         break;
@@ -558,17 +588,17 @@ class VersionTransmuter {
   //   });
   // }
   
-  static #v3_getEventIndex(event, eventNamesList) {
-    if (typeof event != 'string') {
-      throw new Error('cannot get event index of non string');
-    }
+  // static #v3_getEventIndex(event, eventNamesList) {
+  //   if (typeof event != 'string') {
+  //     throw new Error('cannot get event index of non string');
+  //   }
     
-    if (event == EVENT_NOTHING) {
-      return 0;
-    } else {
-      return eventNamesList.indexOf(event) + 1;
-    }
-  }
+  //   if (event == EVENT_NOTHING) {
+  //     return 0;
+  //   } else {
+  //     return eventNamesList.indexOf(event) + 1;
+  //   }
+  // }
   
   static #v3_getEventByIndex(eventIndex, eventNamesList) {
     if (typeof eventIndex != 'number') {
@@ -794,83 +824,83 @@ class VersionTransmuter {
     return Array.from(eventNames);
   }
   
-  static #v3_getAllEventButtonKeys(eventButtons, eventButtonsKeyList) {
-    if (eventButtonsKeyList == null) {
-      eventButtonsKeyList = new Set();
-    }
+  // static #v3_getAllEventButtonKeys(eventButtons, eventButtonsKeyList) {
+  //   if (eventButtonsKeyList == null) {
+  //     eventButtonsKeyList = new Set();
+  //   }
     
-    for (const entry of Object.entries(eventButtons)) {
-      let objectType;
+  //   for (const entry of Object.entries(eventButtons)) {
+  //     let objectType;
       
-      if (typeof entry[1] == 'string') {
-        objectType = entry[1];
-      } else if (Array.isArray(entry[1])) {
-        objectType = entry[1][0];
-      } else {
-        eventButtonsKeyList.add(entry[0]);
-        VersionTransmuter.#v3_getAllEventButtonKeys(entry[1], eventButtonsKeyList);
-        continue;
-      }
+  //     if (typeof entry[1] == 'string') {
+  //       objectType = entry[1];
+  //     } else if (Array.isArray(entry[1])) {
+  //       objectType = entry[1][0];
+  //     } else {
+  //       eventButtonsKeyList.add(entry[0]);
+  //       VersionTransmuter.#v3_getAllEventButtonKeys(entry[1], eventButtonsKeyList);
+  //       continue;
+  //     }
       
-      switch (objectType) {
-        case 'button-custom':
-        case 'button-custom-one-time':
-          eventButtonsKeyList.add(entry[0]);
-          break;
-      }
-    }
+  //     switch (objectType) {
+  //       case 'button-custom':
+  //       case 'button-custom-one-time':
+  //         eventButtonsKeyList.add(entry[0]);
+  //         break;
+  //     }
+  //   }
     
-    return eventButtonsKeyList;
-  }
+  //   return eventButtonsKeyList;
+  // }
   
-  static #v3_getEventButtonsArr(eventButtons, eventNamesList, eventButtonsKeyList) {
-    return Object.entries(eventButtons).map(entry => {
-      if (typeof entry[1] == 'object' && !Array.isArray(entry[1])) {
-        return [
-          6,
-          eventButtonsKeyList.indexOf(entry[0]),
-          VersionTransmuter.#v3_getEventButtonsArr(entry[1], eventNamesList, eventButtonsKeyList),
-        ];
-      } else {
-        let objectType;
+  // static #v3_getEventButtonsArr(eventButtons, eventNamesList, eventButtonsKeyList) {
+  //   return Object.entries(eventButtons).map(entry => {
+  //     if (typeof entry[1] == 'object' && !Array.isArray(entry[1])) {
+  //       return [
+  //         6,
+  //         eventButtonsKeyList.indexOf(entry[0]),
+  //         VersionTransmuter.#v3_getEventButtonsArr(entry[1], eventNamesList, eventButtonsKeyList),
+  //       ];
+  //     } else {
+  //       let objectType;
         
-        if (Array.isArray(entry[1])) {
-          objectType = entry[1][0];
-        } else {
-          objectType = entry[1];
-        }
+  //       if (Array.isArray(entry[1])) {
+  //         objectType = entry[1][0];
+  //       } else {
+  //         objectType = entry[1];
+  //       }
         
-        switch (objectType) {
-          case 'button':
-            return [1, VersionTransmuter.#v3_getEventIndex(entry[0], eventNamesList)];
+  //       switch (objectType) {
+  //         case 'button':
+  //           return [1, VersionTransmuter.#v3_getEventIndex(entry[0], eventNamesList)];
           
-          case 'toggle':
-            return [2, VersionTransmuter.#v3_getEventIndex(entry[0], eventNamesList)];
+  //         case 'toggle':
+  //           return [2, VersionTransmuter.#v3_getEventIndex(entry[0], eventNamesList)];
           
-          case 'seperator':
-            return [3];
+  //         case 'seperator':
+  //           return [3];
           
-          case 'button-custom-one-time':
-            return [4, eventButtonsKeyList.indexOf(entry[0])];
+  //         case 'button-custom-one-time':
+  //           return [4, eventButtonsKeyList.indexOf(entry[0])];
           
-          case 'button-custom':
-            if (Array.isArray(entry[1])) {
-              return [
-                5,
-                eventButtonsKeyList.indexOf(entry[0]),
-                entry[1][1].categoryPath.map(x => eventButtonsKeyList.indexOf(x)),
-              ];
-            } else {
-              return [
-                5,
-                eventButtonsKeyList.indexOf(entry[0]),
-                [],
-              ];
-            }
-        }
-      }
-    });
-  }
+  //         case 'button-custom':
+  //           if (Array.isArray(entry[1])) {
+  //             return [
+  //               5,
+  //               eventButtonsKeyList.indexOf(entry[0]),
+  //               entry[1][1].categoryPath.map(x => eventButtonsKeyList.indexOf(x)),
+  //             ];
+  //           } else {
+  //             return [
+  //               5,
+  //               eventButtonsKeyList.indexOf(entry[0]),
+  //               [],
+  //             ];
+  //           }
+  //       }
+  //     }
+  //   });
+  // }
   
   // static #v3_getColorParameters(cssColor) {
   //   const colorsListIndex = CSS_COLORS_LIST.indexOf(cssColor);
@@ -997,6 +1027,9 @@ export function getDefaultMemoryContents() {
   return VersionTransmuter.getDefaultContents();
 }
 
+// TODO: convert use of this to vlatest memory format
+// TODO: add indexeddb format to convert to? or maybe have logic in event manager
+
 export function convertToV3MemoryFormat(data) {
   const versionLoader = new VersionTransmuter();
   
@@ -1016,21 +1049,3 @@ export function convertToV3MemoryFormat(data) {
   
   return convertedData;
 }
-
-// function getDataFormatInMedium() {
-//   const dataString = await this.getDataAsUtf16();
-  
-//   if (dataString == null) {
-//     return null;
-//   } else if (dataString[0] == '0' || dataString[0] == '1') {
-//     const firstChar = String.fromCharCode(Math.floor(dataString.charCodeAt(1) / 256));
-    
-//     if (firstChar == '[' || firstChar == '{') {
-//       return 'utf-8';
-//     } else {
-//       return 'binary';
-//     }
-//   } else {
-//     return 'text';
-//   }
-// }

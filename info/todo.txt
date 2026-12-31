@@ -1,3 +1,5 @@
+fix charts page errors on page load
+
 TODOs in files
 html5-time-tracker rewrite:
   charts page weekly, monthly, daily, yearly; only pulls data necessary for current page (maybe auto updates some cached page of time data)
@@ -31,8 +33,6 @@ specific steps:
   do other things
 
 original todolist:
-rename "seperator" to "separator" in format
-
 option for separators in eventmappings
 eventpriority of event not in priority list should be higher than other events
 somehow null text appears when clicking buttons in rawdataview (this happened before the hidden checkbox update)

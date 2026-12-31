@@ -161,7 +161,7 @@ export async function updateDisplayedButtons(parentElem, eventButtonsSubset) {
         
         toggleInputs.push([eventOrCategoryName, inputElem]);
         eventButtons[eventOrCategoryName] = labelElem;
-      } else if (objectType == 'seperator') {
+      } else if (objectType == 'separator') {
         const hrElem = document.createElement('hr');
         parentElem.appendChild(hrElem);
       } else if (objectType == 'button-custom-one-time') {

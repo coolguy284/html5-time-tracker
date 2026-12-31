@@ -186,21 +186,9 @@ export class EventManager {
   
   // instance fields
   
-  #storageManager;
-  #eventButtons;
-  #eventPriorities;
-  #eventMappings;
-  #events;
-  #mediumMajorVer;
-  #mediumMinorVer;
-  #mediumFormat;
-  #compressed;
-  
   // constructor
   
-  constructor(storageManager) {
-    this.#storageManager = storageManager;
-  }
+  constructor() {}
   
   // fill events with default option
   #fillWithDefault() {
