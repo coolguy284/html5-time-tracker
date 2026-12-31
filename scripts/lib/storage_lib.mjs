@@ -1,6 +1,4 @@
 import {
-  dateStringToDate,
-  dateStringToTZOffset,
   dateToFullStringWithOffset,
 } from '../common.mjs';
 import {
@@ -13,10 +11,7 @@ import {
 import { CSS_COLORS_LIST } from '../constant_css_colors.mjs';
 import {
   codePointArrayToUtf16BEString,
-  codePointArrayToUtf8Bytes,
   packedUtf16BEToUint8Array,
-  uint8ArrayToPackedUtf16BE,
-  utf16BEStringToCodePointArray,
   utf8BytesToCodePointArray,
 } from './binary.mjs';
 
@@ -60,10 +55,8 @@ class VersionTransmuter {
     },
     1: {
       up: 1,
-      down: 2,
     },
     2: {
-      down: 1,
     },
   };
   #majorVer = null;
@@ -305,6 +298,13 @@ class VersionTransmuter {
       return;
     }
     
+    let currentVersionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
+    const newVersionIndex = VersionTransmuter.#getVersionIndex(version.major, version.minor);
+    
+    if (currentVersionIndex > newVersionIndex) {
+      throw new Error('cannot convert version downward');
+    }
+    
     switch (this.#format) {
       case 'json':
         this.#transmuteJSONToMemory();
@@ -320,30 +320,20 @@ class VersionTransmuter {
         break;
     }
     
-    let currentVersionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
-    const newVersionIndex = VersionTransmuter.#getVersionIndex(version.major, version.minor);
-    
-    if (currentVersionIndex < newVersionIndex) {
-      while (currentVersionIndex < newVersionIndex) {
-        this.#upgradeMemoryVersion();
-        currentVersionIndex++;
-      }
-    } else if (currentVersionIndex > newVersionIndex) {
-      while (currentVersionIndex > newVersionIndex) {
-        this.#downgradeMemoryVersion();
-        currentVersionIndex--;
-      }
+    while (currentVersionIndex < newVersionIndex) {
+      this.#upgradeMemoryVersion();
+      currentVersionIndex++;
     }
     
     switch (version.format) {
-      case 'json':
-        this.#transmuteMemoryToJSON();
-        break;
+      // case 'json':
+      //   this.#transmuteMemoryToJSON();
+      //   break;
       
-      case 'json utf-8':
-        this.#transmuteMemoryToJSON();
-        this.#transmuteJSONToJSONUTF8();
-        break;
+      // case 'json utf-8':
+      //   this.#transmuteMemoryToJSON();
+      //   this.#transmuteJSONToJSONUTF8();
+      //   break;
       
       case 'binary':
         this.#transmuteMemoryToBinary();
@@ -375,29 +365,29 @@ class VersionTransmuter {
     }
   }
   
-  #downgradeMemoryVersion() {
-    if (this.#format != 'memory') {
-      throw new Error('cannot downgrade non memory version');
-    }
+  // #downgradeMemoryVersion() {
+  //   if (this.#format != 'memory') {
+  //     throw new Error('cannot downgrade non memory version');
+  //   }
     
-    const versionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
+  //   const versionIndex = VersionTransmuter.#getVersionIndex(this.#majorVer, this.#minorVer);
     
-    if (versionIndex <= 0) {
-      throw new Error('cannot downgrade version past 0');
-    }
+  //   if (versionIndex <= 0) {
+  //     throw new Error('cannot downgrade version past 0');
+  //   }
     
-    switch (versionIndex) {
-      case 1:
-        // v2.0
-        this.#transmuteMemoryV2toV1();
-        break;
+  //   switch (versionIndex) {
+  //     case 1:
+  //       // v2.0
+  //       this.#transmuteMemoryV2toV1();
+  //       break;
       
-      case 2:
-        // v3.0
-        this.#transmuteMemoryV3toV2();
-        break;
-    }
-  }
+  //     case 2:
+  //       // v3.0
+  //       this.#transmuteMemoryV3toV2();
+  //       break;
+  //   }
+  // }
   
   #transmuteJSONToMemory() {
     const parsed = JSON.parse(this.#data);
@@ -457,52 +447,52 @@ class VersionTransmuter {
     throw new Error('not implemented');
   }
   
-  #transmuteMemoryToJSON() {
-    if (this.#majorVer == 1 && this.#minorVer == 0) {
-      this.#data = JSON.stringify(this.#data);
-    } else if (this.#majorVer == 2 && this.#minorVer == 0) {
-      this.#data = JSON.stringify({
-        majorVer: 2,
-        minorVer: 0,
-        eventButtons: this.#data.eventButtons,
-        eventPriorities: this.#data.eventPriorities,
-        eventMappings: this.#data.eventMappings,
-        events: this.#data.events,
-      });
-    } else if (this.#majorVer == 3 && this.#minorVer == 0) {
-      const eventNamesList = VersionTransmuter.v3_getAllEventNames(this.#data.events, this.#data.eventButtons, this.#data.eventPriorities, this.#data.eventMappings);
-      const eventButtonsKeyList = Array.from(VersionTransmuter.#v3_getAllEventButtonKeys(this.#data.eventButtons));
+  // #transmuteMemoryToJSON() {
+  //   if (this.#majorVer == 1 && this.#minorVer == 0) {
+  //     this.#data = JSON.stringify(this.#data);
+  //   } else if (this.#majorVer == 2 && this.#minorVer == 0) {
+  //     this.#data = JSON.stringify({
+  //       majorVer: 2,
+  //       minorVer: 0,
+  //       eventButtons: this.#data.eventButtons,
+  //       eventPriorities: this.#data.eventPriorities,
+  //       eventMappings: this.#data.eventMappings,
+  //       events: this.#data.events,
+  //     });
+  //   } else if (this.#majorVer == 3 && this.#minorVer == 0) {
+  //     const eventNamesList = VersionTransmuter.v3_getAllEventNames(this.#data.events, this.#data.eventButtons, this.#data.eventPriorities, this.#data.eventMappings);
+  //     const eventButtonsKeyList = Array.from(VersionTransmuter.#v3_getAllEventButtonKeys(this.#data.eventButtons));
       
-      const eventButtons = VersionTransmuter.#v3_getEventButtonsArr(this.#data.eventButtons, eventNamesList, eventButtonsKeyList);
-      const eventPriorities = this.#data.eventPriorities.map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
-      const eventMappings = VersionTransmuter.#v3_getEventMappingsArr(this.#data.eventMappings, eventNamesList);
-      const events = VersionTransmuter.#v3_getEventsArr(this.#data.events, eventNamesList);
+  //     const eventButtons = VersionTransmuter.#v3_getEventButtonsArr(this.#data.eventButtons, eventNamesList, eventButtonsKeyList);
+  //     const eventPriorities = this.#data.eventPriorities.map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
+  //     const eventMappings = VersionTransmuter.#v3_getEventMappingsArr(this.#data.eventMappings, eventNamesList);
+  //     const events = VersionTransmuter.#v3_getEventsArr(this.#data.events, eventNamesList);
       
-      this.#data = JSON.stringify({
-        majorVer: 3,
-        minorVer: 0,
-        compressed: this.#data.compressed,
-        hasAddlUncompressedEvents: false,
-        eventNamesList,
-        eventButtonsKeyList,
-        eventButtons,
-        eventPriorities,
-        eventMappings,
-        events,
-      });
-    } else {
-      throw new Error('Version not recognized');
-    }
+  //     this.#data = JSON.stringify({
+  //       majorVer: 3,
+  //       minorVer: 0,
+  //       compressed: this.#data.compressed,
+  //       hasAddlUncompressedEvents: false,
+  //       eventNamesList,
+  //       eventButtonsKeyList,
+  //       eventButtons,
+  //       eventPriorities,
+  //       eventMappings,
+  //       events,
+  //     });
+  //   } else {
+  //     throw new Error('Version not recognized');
+  //   }
     
-    this.#format = 'json';
-  }
+  //   this.#format = 'json';
+  // }
   
-  #transmuteJSONToJSONUTF8() {
-    const codePoints = utf16BEStringToCodePointArray(this.#data);
-    const bytes = codePointArrayToUtf8Bytes(codePoints);
-    const packedString = uint8ArrayToPackedUtf16BE(bytes);
-    this.#data = packedString;
-  }
+  // #transmuteJSONToJSONUTF8() {
+  //   const codePoints = utf16BEStringToCodePointArray(this.#data);
+  //   const bytes = codePointArrayToUtf8Bytes(codePoints);
+  //   const packedString = uint8ArrayToPackedUtf16BE(bytes);
+  //   this.#data = packedString;
+  // }
   
   #transmuteMemoryToBinary() {
     throw new Error('not implemented');
@@ -543,30 +533,30 @@ class VersionTransmuter {
     });
   }
   
-  #transmuteMemoryV2toV1() {
-    this.#data = this.#data.events;
+  // #transmuteMemoryV2toV1() {
+  //   this.#data = this.#data.events;
     
-    this.#setDataVersion({
-      major: 1,
-      minor: 0,
-      format: 'memory',
-    });
-  }
+  //   this.#setDataVersion({
+  //     major: 1,
+  //     minor: 0,
+  //     format: 'memory',
+  //   });
+  // }
   
-  #transmuteMemoryV3toV2() {
-    this.#data = {
-      eventButtons: this.#data.eventButtons,
-      eventPriorities: this.#data.eventPriorities,
-      eventMappings: this.#data.eventMappings,
-      events: this.#data.events,
-    };
+  // #transmuteMemoryV3toV2() {
+  //   this.#data = {
+  //     eventButtons: this.#data.eventButtons,
+  //     eventPriorities: this.#data.eventPriorities,
+  //     eventMappings: this.#data.eventMappings,
+  //     events: this.#data.events,
+  //   };
     
-    this.#setDataVersion({
-      major: 2,
-      minor: 0,
-      format: 'memory',
-    });
-  }
+  //   this.#setDataVersion({
+  //     major: 2,
+  //     minor: 0,
+  //     format: 'memory',
+  //   });
+  // }
   
   static #v3_getEventIndex(event, eventNamesList) {
     if (typeof event != 'string') {
@@ -592,17 +582,17 @@ class VersionTransmuter {
     }
   }
   
-  static #v3_getGroupIndex(group, groupNamesList) {
-    if (typeof group != 'string') {
-      throw new Error('cannot get group index of non string');
-    }
+  // static #v3_getGroupIndex(group, groupNamesList) {
+  //   if (typeof group != 'string') {
+  //     throw new Error('cannot get group index of non string');
+  //   }
     
-    if (group == EVENT_MAPPINGS_DEFAULT_EVENT_GROUP) {
-      return 0;
-    } else {
-      return groupNamesList.indexOf(group) + 1;
-    }
-  }
+  //   if (group == EVENT_MAPPINGS_DEFAULT_EVENT_GROUP) {
+  //     return 0;
+  //   } else {
+  //     return groupNamesList.indexOf(group) + 1;
+  //   }
+  // }
   
   static #v3_getGroupByIndex(groupIndex, groupNamesList) {
     if (typeof groupIndex != 'number') {
@@ -882,125 +872,121 @@ class VersionTransmuter {
     });
   }
   
-  static #v3_getColorParameters(cssColor) {
-    const colorsListIndex = CSS_COLORS_LIST.indexOf(cssColor);
+  // static #v3_getColorParameters(cssColor) {
+  //   const colorsListIndex = CSS_COLORS_LIST.indexOf(cssColor);
     
-    if (colorsListIndex >= 0) {
-      return [0, colorsListIndex];
-    }
+  //   if (colorsListIndex >= 0) {
+  //     return [0, colorsListIndex];
+  //   }
     
-    const rgbExec = /^rgb\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
+  //   const rgbExec = /^rgb\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
     
-    if (rgbExec) {
-      return [
-        1,
-        parseInt(rgbExec[1]),
-        parseInt(rgbExec[2]),
-        parseInt(rgbExec[3]),
-      ];
-    }
+  //   if (rgbExec) {
+  //     return [
+  //       1,
+  //       parseInt(rgbExec[1]),
+  //       parseInt(rgbExec[2]),
+  //       parseInt(rgbExec[3]),
+  //     ];
+  //   }
     
-    const rgbaExec = /^rgba\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
+  //   const rgbaExec = /^rgba\((0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2}), (0|[1-9]\d{0,2})\)$/.exec(cssColor);
     
-    if (rgbaExec) {
-      return [
-        2,
-        parseInt(rgbaExec[1]),
-        parseInt(rgbaExec[2]),
-        parseInt(rgbaExec[3]),
-        parseInt(rgbaExec[4]),
-      ];
-    }
+  //   if (rgbaExec) {
+  //     return [
+  //       2,
+  //       parseInt(rgbaExec[1]),
+  //       parseInt(rgbaExec[2]),
+  //       parseInt(rgbaExec[3]),
+  //       parseInt(rgbaExec[4]),
+  //     ];
+  //   }
     
-    return [3, cssColor];
-  }
+  //   return [3, cssColor];
+  // }
   
-  static #v3_getEventMappingsArr(eventMappings, eventNamesList) {
-    return Object.entries(eventMappings).map(entry => {
-      const mappingName = entry[0];
-      const groupNamesList = Array.from(new Set([
-        ...Object.values(entry[1].eventToGroup),
-        ...Object.keys(entry[1].groupToColor),
-      ]));
-      const eventToGroup = Object.entries(entry[1].eventToGroup).map(evtEntry => {
-        return [
-          VersionTransmuter.#v3_getEventIndex(evtEntry[0], eventNamesList),
-          VersionTransmuter.#v3_getGroupIndex(evtEntry[1], groupNamesList),
-        ];
-      });
-      const groupToColor = Object.entries(entry[1].groupToColor).map(grpEntry => {
-        return [
-          VersionTransmuter.#v3_getGroupIndex(grpEntry[0], groupNamesList),
-          ...VersionTransmuter.#v3_getColorParameters(grpEntry[1]),
-        ];
-      });
+  // static #v3_getEventMappingsArr(eventMappings, eventNamesList) {
+  //   return Object.entries(eventMappings).map(entry => {
+  //     const mappingName = entry[0];
+  //     const groupNamesList = Array.from(new Set([
+  //       ...Object.values(entry[1].eventToGroup),
+  //       ...Object.keys(entry[1].groupToColor),
+  //     ]));
+  //     const eventToGroup = Object.entries(entry[1].eventToGroup).map(evtEntry => {
+  //       return [
+  //         VersionTransmuter.#v3_getEventIndex(evtEntry[0], eventNamesList),
+  //         VersionTransmuter.#v3_getGroupIndex(evtEntry[1], groupNamesList),
+  //       ];
+  //     });
+  //     const groupToColor = Object.entries(entry[1].groupToColor).map(grpEntry => {
+  //       return [
+  //         VersionTransmuter.#v3_getGroupIndex(grpEntry[0], groupNamesList),
+  //         ...VersionTransmuter.#v3_getColorParameters(grpEntry[1]),
+  //       ];
+  //     });
       
-      return [
-        mappingName,
-        groupNamesList,
-        eventToGroup,
-        groupToColor,
-      ];
-    });
-  }
+  //     return [
+  //       mappingName,
+  //       groupNamesList,
+  //       eventToGroup,
+  //       groupToColor,
+  //     ];
+  //   });
+  // }
   
-  static #v3_getEventsArr(events, eventNamesList) {
-    return events.map(entry => {
-      const visible = entry[2];
-      const manual = entry[3] ?? false;
-      const hasAnnotation = entry.length > 4;
+  // static #v3_getEventsArr(events, eventNamesList) {
+  //   return events.map(entry => {
+  //     const visible = entry[2];
+  //     const manual = entry[3] ?? false;
+  //     const hasAnnotation = entry.length > 4;
       
-      const timestampString = entry[0];
-      const timestamp = dateStringToDate(timestampString).getTime() - EVENT_INITIAL_TIMESTAMP;
-      const timestampOffset = dateStringToTZOffset(timestampString);
+  //     const timestampString = entry[0];
+  //     const timestamp = dateStringToDate(timestampString).getTime() - EVENT_INITIAL_TIMESTAMP;
+  //     const timestampOffset = dateStringToTZOffset(timestampString);
       
-      const eventString = entry[1];
+  //     const eventString = entry[1];
       
-      const eventsArr = eventString.split(MULTI_EVENT_SPLIT).filter(x => x != EVENT_NOTHING).map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
+  //     const eventsArr = eventString.split(MULTI_EVENT_SPLIT).filter(x => x != EVENT_NOTHING).map(x => VersionTransmuter.#v3_getEventIndex(x, eventNamesList));
       
-      if (hasAnnotation) {
-        const annotation = entry[4];
+  //     if (hasAnnotation) {
+  //       const annotation = entry[4];
         
-        return [
-          visible,
-          manual,
-          hasAnnotation,
-          timestamp,
-          timestampOffset,
-          eventsArr,
-          annotation,
-        ];
-      } else {
-        return [
-          visible,
-          manual,
-          hasAnnotation,
-          timestamp,
-          timestampOffset,
-          eventsArr,
-        ];
-      }
-    });
-  }
+  //       return [
+  //         visible,
+  //         manual,
+  //         hasAnnotation,
+  //         timestamp,
+  //         timestampOffset,
+  //         eventsArr,
+  //         annotation,
+  //       ];
+  //     } else {
+  //       return [
+  //         visible,
+  //         manual,
+  //         hasAnnotation,
+  //         timestamp,
+  //         timestampOffset,
+  //         eventsArr,
+  //       ];
+  //     }
+  //   });
+  // }
   
   static transitionHasDataLoss(oldVersion, newVersion) {
     let oldVersionIndex = VersionTransmuter.#getVersionIndex(oldVersion.major, oldVersion.minor);
     const newVersionIndex = VersionTransmuter.#getVersionIndex(newVersion.major, newVersion.minor);
     
+    if (oldVersionIndex > newVersionIndex) {
+      throw new Error('cannot convert version downward');
+    }
+    
     let worstPossibleDataLossNum = 0;
     
-    if (oldVersionIndex < newVersionIndex) {
-      while (oldVersionIndex < newVersionIndex) {
-        const newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].up;
-        worstPossibleDataLossNum = Math.max(worstPossibleDataLossNum, newDataLoss);
-        oldVersionIndex++;
-      }
-    } else if (oldVersionIndex > newVersionIndex) {
-      while (oldVersionIndex > newVersionIndex) {
-        const newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].down;
-        worstPossibleDataLossNum = Math.max(worstPossibleDataLossNum, newDataLoss);
-        oldVersionIndex--;
-      }
+    while (oldVersionIndex < newVersionIndex) {
+      const newDataLoss = this.#possibleDataLossTransitions[oldVersionIndex].up;
+      worstPossibleDataLossNum = Math.max(worstPossibleDataLossNum, newDataLoss);
+      oldVersionIndex++;
     }
     
     return worstPossibleDataLossNum;
@@ -1026,3 +1012,21 @@ export function convertToV3MemoryFormat(data) {
   
   return convertedData;
 }
+
+// function getDataFormatInMedium() {
+//   const dataString = await this.getDataAsUtf16();
+  
+//   if (dataString == null) {
+//     return null;
+//   } else if (dataString[0] == '0' || dataString[0] == '1') {
+//     const firstChar = String.fromCharCode(Math.floor(dataString.charCodeAt(1) / 256));
+    
+//     if (firstChar == '[' || firstChar == '{') {
+//       return 'utf-8';
+//     } else {
+//       return 'binary';
+//     }
+//   } else {
+//     return 'text';
+//   }
+// }
