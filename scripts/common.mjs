@@ -1,5 +1,6 @@
 import { EVENT_MAPPINGS_SELECT } from './constant_elems.mjs';
 import {
+  EDIT_PRETTIFY_LINE_LIMIT,
   EVENT_MAPPINGS_DEFAULT_EVENT_GROUP,
   EVENT_MAPPINGS_DEFAULT_EVENT_GROUP_COLOR,
   EVENT_NOTHING,
@@ -80,7 +81,7 @@ function getEvents(eventName) {
 }
 
 function getEventGroups(eventName) {
-  const eventToGroupMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].eventToGroup;
+  const eventToGroupMapping = eventMappings.get(EVENT_MAPPINGS_SELECT.value).eventToGroup;
   
   return getEvents(eventName).map(eventNameEntry => {
     if (eventNameEntry in eventToGroupMapping) {
@@ -92,7 +93,7 @@ function getEventGroups(eventName) {
 }
 
 function getEventGroup(eventNameSingle) {
-  const eventToGroupMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].eventToGroup;
+  const eventToGroupMapping = eventMappings.get(EVENT_MAPPINGS_SELECT.value).eventToGroup;
   
   if (eventNameSingle in eventToGroupMapping) {
     return eventToGroupMapping[eventNameSingle];
@@ -115,7 +116,7 @@ function getEventGroupColors(groupNames) {
 }
 
 export function getEventGroupColor(groupName) {
-  const groupToColorMapping = eventMappings[EVENT_MAPPINGS_SELECT.value].groupToColor;
+  const groupToColorMapping = eventMappings.get(EVENT_MAPPINGS_SELECT.value).groupToColor;
   
   if (groupName in groupToColorMapping) {
     return groupToColorMapping[groupName];
@@ -200,15 +201,30 @@ export function prettifyJson(jsonValue, depth) {
   
   const newJsonString = JSON.stringify(json);
   
-  if (newJsonString.length > RAW_DATA_PRETTIFY_LINE_LIMIT) {
+  if (newJsonString.length > EDIT_PRETTIFY_LINE_LIMIT) {
     if (Array.isArray(json)) {
       return '[\n' +
-        json.map(x => '  '.repeat(depth + 1) + prettifyJson(typeof x == 'string' ? '+' + x : x, depth + 1)).join(',\n') +
-        '\n' + '  '.repeat(depth) + ']';
+        json.map(
+          x =>
+            '  '.repeat(depth + 1) +
+              prettifyJson(typeof x == 'string' ? '+' + x : x, depth + 1)
+        )
+          .join(',\n') +
+        '\n' +
+        '  '.repeat(depth) +
+        ']';
     } else if (typeof json == 'object') {
       return '{\n' +
-        Object.entries(json).map(([k, v]) => '  '.repeat(depth + 1) + `${JSON.stringify(k)}: ${prettifyJson(typeof v == 'string' ? '+' + v : v, depth + 1)}`).join(',\n') +
-        '\n' + '  '.repeat(depth) + '}';
+        Object.entries(json)
+          .map(
+            ([k, v]) =>
+              '  '.repeat(depth + 1) +
+            `${JSON.stringify(k)}: ${prettifyJson(typeof v == 'string' ? '+' + v : v, depth + 1)}`
+          )
+          .join(',\n') +
+        '\n' +
+        '  '.repeat(depth) +
+        '}';
     } else {
       return newJsonString;
     }

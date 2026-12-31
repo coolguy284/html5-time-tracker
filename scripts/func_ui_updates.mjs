@@ -383,7 +383,7 @@ function updateChartsSectionMappingSelect() {
   
   removeAllChildren(EVENT_MAPPINGS_SELECT);
   
-  for (const eventMapping in eventMappings) {
+  for (const eventMapping of eventMappings.keys()) {
     const mappingOption = document.createElement('option');
     mappingOption.textContent = eventMapping;
     mappingOption.setAttribute('value', eventMapping);

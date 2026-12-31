@@ -993,6 +993,10 @@ class VersionTransmuter {
   }
 }
 
+export function getDefaultMemoryContents() {
+  return VersionTransmuter.getDefaultContents();
+}
+
 export function convertToV3MemoryFormat(data) {
   const versionLoader = new VersionTransmuter();
   

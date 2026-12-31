@@ -9,6 +9,10 @@ import {
   STORAGE_VERSION,
 } from '../constants.mjs';
 import { deepClone } from './deep_obj_funcs.mjs';
+import {
+  convertToV3MemoryFormat,
+  getDefaultMemoryContents,
+} from './storage_lib.mjs';
 
 export class EventManager {
   // instance fields
@@ -24,16 +28,16 @@ export class EventManager {
   
   // helper functions
   
-  static async #oldLocalStorageToDB(otherData, eventsStore) {
+  static async #memoryDataToDB(memoryData, otherDataStore, eventsStore) {
     const {
       eventButtons,
       eventPriorities,
       eventMappings,
       events,
-    } = convertToV3MemoryFormat(getLocalStorageDataOld());
+    } = memoryData;
     
     await EventManager.#awaitDBTransaction(
-      otherData.put(
+      otherDataStore.put(
         {
           eventButtons,
           eventPriorities,
@@ -87,6 +91,18 @@ export class EventManager {
     }
   }
   
+  static async #oldLocalStorageToDB(otherDataStore, eventsStore) {
+    const data = convertToV3MemoryFormat(getLocalStorageDataOld());
+    
+    EventManager.#memoryDataToDB(data, otherDataStore, eventsStore);
+  }
+  
+  static async #defaultValuesToDB(otherDataStore, eventsStore) {
+    const data = getDefaultMemoryContents();
+    
+    EventManager.#memoryDataToDB(data, otherDataStore, eventsStore);
+  }
+  
   static async #awaitDBTransaction(request) {
     return await new Promise((r, j) => {
       request.onerror = evt => { j(evt.target.error); };
@@ -107,16 +123,18 @@ export class EventManager {
     request.onupgradeneeded = async evt => {
       const db = evt.target.result;
       
-      const otherData = db.createObjectStore('otherData');
+      const otherDataStore = db.createObjectStore('otherData');
       
       const eventsStore = db.createObjectStore('events');
       
       eventsStore.createIndex('eventNames', 'activeEvents');
       
       if (localStorageDataOldPresent()) {
-        await EventManager.#oldLocalStorageToDB(otherData, eventsStore);
+        await EventManager.#oldLocalStorageToDB(otherDataStore, eventsStore);
         
         localStorageTransferOccurred = true;
+      } else {
+        await EventManager.#defaultValuesToDB(otherDataStore, eventsStore);
       }
       
       upgradeOccurred = true;
@@ -186,7 +204,7 @@ export class EventManager {
   
   // fill events with default option
   #fillWithDefault() {
-    const defaultContents = VersionTransmuter.getDefaultContents();
+    const defaultContents = getDefaultMemoryContents();
     
     this.#eventButtons = defaultContents.data.eventButtons;
     this.#eventPriorities = defaultContents.data.eventPriorities;

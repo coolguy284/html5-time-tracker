@@ -33,6 +33,7 @@ export const DATA_VIEW_ADDL_INFO_BIG_INDENT = false;
 
 // page constants > edit page
 export const EDIT_PAGE_TEXT_MODE_MAX_EVTS_PER_DAY = 15;
+export const EDIT_PRETTIFY_LINE_LIMIT = 140;
 
 // page constants > extras > main & storage pages
 export const STORAGE_METER_STEPS = [
@@ -40,7 +41,3 @@ export const STORAGE_METER_STEPS = [
   { max: 0.8, color: 'var(--meter-half)' },
   { max: 1.0, color: 'var(--meter-full)' },
 ];
-
-// page constants > extras > raw data page
-export const RAW_DATA_PRETTIFY_LINE_LIMIT = 140;
-export const RAW_DATA_HIDDEN_TEXT = '<hidden (click checkbox to unhide)>';

@@ -57,7 +57,7 @@ const getPseudoRawDataFromStorage = asyncManager.wrapAsyncFunction({
         {
           eventButtons: await eventManager.getEventButtons(),
           eventPriorities: await eventManager.getEventPriorities(),
-          eventMappings: await eventManager.getEventMappings(),
+          eventMappings: Array.from((await eventManager.getEventMappings()).entries()),
         } :
         {}
     ),
@@ -92,7 +92,7 @@ const setPseudoRawDataInStorage = asyncManager.wrapAsyncFunction({
   }
   
   if ('eventMappings' in pseudoRawData) {
-    await eventManager.setEventMappings(pseudoRawData.eventMappings);
+    await eventManager.setEventMappings(new Map(pseudoRawData.eventMappings));
     
     otherDataChecked = true;
   }
