@@ -44,13 +44,45 @@ export class EventManager {
       ),
     );
     
-    for (const event of eventsStore) {
+    let pastTimestamp = null;
+    let index = 0;
+    
+    for (const event of events) {
+      const [
+        visible,
+        manual,
+        annotationExists,
+        timestamp,
+        timestampOffset,
+        activeEvents,
+        annotation,
+      ] = event;
+      
+      if (timestamp == pastTimestamp) {
+        index++;
+      } else {
+        index = 0;
+      }
+      
+      pastTimestamp = timestamp;
+      
       await EventManager.#awaitDBTransaction(
         eventsStore.put(
           {
-            // TODO
+            visible,
+            manual,
+            annotationExists,
+            timestampOffset,
+            activeEvents,
+            ...(
+              annotationExists ?
+                {
+                  annotation,
+                } :
+                {}
+            ),
           },
-          [event[0], index],
+          [timestamp, index],
         ),
       );
     }
