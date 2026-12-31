@@ -59,7 +59,7 @@ database:
               mappingName: string,
               eventToGroup: array [
                 zero or more entries of the following format:
-                array: object {
+                object {
                   eventIndex: string,
                   groupName: string,
                 },
@@ -67,7 +67,7 @@ database:
               ],
               groupToColor: array [
                 zero or more entries of the following format:
-                array: object {
+                object {
                   groupName: number,
                   colorType: number,
                   color type 0:

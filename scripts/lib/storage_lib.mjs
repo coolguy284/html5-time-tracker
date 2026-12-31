@@ -7,7 +7,6 @@ import {
   EVENT_INITIAL_TIMESTAMP,
   EVENT_MAPPINGS_DEFAULT_EVENT_GROUP,
   EVENT_NOTHING,
-  LOCALSTORAGE_MAIN_STORAGE_KEY,
   MULTI_EVENT_SPLIT,
   PERSISTENT_STORAGE_COMPRESS_BY_DEFAULT,
 } from '../constants.mjs';
@@ -21,7 +20,7 @@ import {
   utf8BytesToCodePointArray,
 } from './binary.mjs';
 
-export class VersionTransmuter {
+class VersionTransmuter {
   #data = null;
   
   /*
@@ -48,7 +47,6 @@ export class VersionTransmuter {
     { major: 3, minor: 0, format: 'memory' },
     { major: 3, minor: 0, format: 'json' },
     { major: 3, minor: 0, format: 'json utf-8' },
-    //{ major: 3, minor: 0, format: 'binary' },
   ];
   static #possibleDataLossTransitions = {
     /*
@@ -1009,8 +1007,22 @@ export class VersionTransmuter {
   }
 }
 
-// TODO: fixup stuff above this^
-
-function convertToV3MemoryFormat(data) {
-  // TODO
+export function convertToV3MemoryFormat(data) {
+  const versionLoader = new VersionTransmuter();
+  
+  const successfulRead = versionLoader.setData(data);
+  
+  if (!successfulRead) {
+    throw new Error('Error reading old data');
+  }
+  
+  versionLoader.transmuteVersion({
+    major: 3,
+    minor: 0,
+    format: 'memory',
+  });
+  
+  const convertedData = versionLoader.getData();
+  
+  return convertedData;
 }

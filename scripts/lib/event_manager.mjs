@@ -9,7 +9,6 @@ import {
   STORAGE_VERSION,
 } from '../constants.mjs';
 import { deepClone } from './deep_obj_funcs.mjs';
-import { VersionTransmuter } from './storage_lib.mjs';
 
 export class EventManager {
   // instance fields
@@ -206,43 +205,11 @@ export class EventManager {
       return false;
     }
     
-    const versionLoader = new VersionTransmuter();
-    
     const mediumText = await this.#storageManager.getDataAsUtf16();
     
-    const successfulRead = versionLoader.setData(mediumText);
-    
-    if (successfulRead) {
-      const storageVersion = versionLoader.getVersion();
-      
-      versionLoader.transmuteVersion({
-        major: 3,
-        minor: 0,
-        format: 'memory',
-      });
-      
-      const data = versionLoader.getData();
-      
-      this.#eventButtons = data.eventButtons;
-      this.#eventPriorities = data.eventPriorities;
-      this.#eventMappings = data.eventMappings;
-      this.#events = data.events;
-      this.#compressed = data.compressed;
-      
-      this.#setMediumVer({
-        major: storageVersion.major,
-        minor: storageVersion.minor,
-        format: storageVersion.format,
-      });
-      
-      this.#jsDispatchEvent(new CustomEvent('eventMappingsPrioritiesUpdate'));
-      this.#jsDispatchEvent(new CustomEvent('eventButtonsUpdate'));
-      this.#jsDispatchEvent(new CustomEvent('eventsUpdate'));
-      
-      return true;
-    } else {
-      return false;
-    }
+    this.#jsDispatchEvent(new CustomEvent('eventMappingsPrioritiesUpdate'));
+    this.#jsDispatchEvent(new CustomEvent('eventButtonsUpdate'));
+    this.#jsDispatchEvent(new CustomEvent('eventsUpdate'));
   }
   
   // returns true on success, false on failure
