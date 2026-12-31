@@ -398,9 +398,11 @@ function updateChartsSectionMappingSelect() {
   
   EVENT_MAPPINGS_SELECT.value = oldValue;
   
-  if (EVENT_MAPPINGS_SELECT.value == '' && oldValue != '') {
-    if (eventMappings.size > 0) {
-      EVENT_MAPPINGS_SELECT.value = eventMappings.keys().next();
+  if (EVENT_MAPPINGS_SELECT.value == '') {
+    const eventMappingsArr = Array.from(eventMappings.keys());
+    
+    if (eventMappingsArr.length > 0) {
+      EVENT_MAPPINGS_SELECT.value = eventMappingsArr[0];
     }
   }
 }
