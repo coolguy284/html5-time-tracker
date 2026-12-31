@@ -399,7 +399,7 @@ function updateChartsSectionMappingSelect() {
   EVENT_MAPPINGS_SELECT.value = oldValue;
   
   if (EVENT_MAPPINGS_SELECT.value == '' && oldValue != '') {
-    const eventMappingsArr = Object.keys(eventMappings);
+    const eventMappingsArr = Array.from(eventMappings.keys());
     
     if (eventMappingsArr.length > 0) {
       EVENT_MAPPINGS_SELECT.value = eventMappingsArr[0];
